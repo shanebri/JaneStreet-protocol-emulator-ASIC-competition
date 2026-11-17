@@ -21,6 +21,7 @@ def main(argv=None):
     p.add_argument('--out', type=Path)
     mode = p.add_mutually_exclusive_group()
     mode.add_argument('--i2c-only', action='store_true', help='prepare a Nano 33 IoT I2C fixture using only the Arty control port')
+    mode.add_argument('--ps2-only', action='store_true', help='prepare a PS/2 fixture using the Arty and Nano 33 IoT USB ports')
     mode.add_argument('--baseline', action='store_true', help='prepare the complete revision-0x21 8x4 board checklist')
     p.add_argument('--nano-board', choices=NANO_PEERS)
     p.add_argument('--list-ports', action='store_true')
@@ -32,10 +33,16 @@ def main(argv=None):
         return 0
     if not all((a.image, a.bridge_port, a.out)):
         p.error('provide image, bridge port and a fresh output directory')
-    if not a.i2c_only and not all((a.nano_port, a.uart_peer_port)):
-        p.error('provide image, three distinct ports and a fresh output directory')
-    if not a.i2c_only and len(set(map(port_key, (a.bridge_port, a.nano_port, a.uart_peer_port)))) != 3:
-        p.error('bridge, Nano and UART peer ports must differ')
+    if a.ps2_only:
+        if not a.nano_port or port_key(a.bridge_port) == port_key(a.nano_port):
+            p.error('PS/2 requires distinct bridge and Nano USB ports')
+        if a.nano_board not in (None, 'nano33iot'):
+            p.error('PS/2 requires a Nano 33 IoT')
+    elif not a.i2c_only:
+        if not all((a.nano_port, a.uart_peer_port)):
+            p.error('provide image, three distinct ports and a fresh output directory')
+        if len(set(map(port_key, (a.bridge_port, a.nano_port, a.uart_peer_port)))) != 3:
+            p.error('bridge, Nano and UART peer ports must differ')
     image = a.image.resolve()
     image_hash = sha(image)
     if a.baseline:
@@ -47,6 +54,11 @@ def main(argv=None):
     base = dict(bridge_protocol=2, clock_hz=50_000_000, port=a.bridge_port,
                 baud=115200, image=str(image), expected_image_sha256=image_hash,
                 capture=dict(mode='none'))
+    if a.ps2_only:
+        fixture = out/'ps2.json'
+        save_json(fixture, dict(base, nano_port=a.nano_port, nano_board='nano33iot'))
+        print(f'Prepared {fixture}; see docs/ps2.md for wiring and the run command.')
+        return 0
     if a.i2c_only:
         config = json.loads(Path(__file__).with_name('fixture.example.json').read_text())['i2c']
         fixture = out/'i2c.json'

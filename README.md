@@ -129,8 +129,16 @@ and protocol pins against both RTL and the generated gate netlist. FPGA bring-up
 exercises the host and firmware with physical protocol peers.
 [Verification instructions](test/README.md) · [Qualification results](docs/project_status.md)
 
-Before submitting, run the [March shuttle precheck](https://github.com/TinyTapeout/tt-gds-action/blob/ttihp27a/precheck/action.yml)
-on the GDS for the release commit and link the passing GDS and precheck results.
+Submission candidate `7dd05b6f512b63e2fd21dde00664d5fe303819ca` passed the
+CMOS5L GDS build, all-corner timing and electrical checks, the pinned Tiny
+Tapeout precheck, and all 39 functional gate-level tests.
+[GDS build](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130089886221) ·
+[GDS artifact](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/artifacts/13812074130) ·
+[Precheck](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200977) ·
+[Gate tests](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200862)
+
+Before submitting, rerun precheck on the release GDS with the March shuttle
+action and link its result. [March shuttle precheck](https://github.com/TinyTapeout/tt-gds-action/blob/ttihp27a/precheck/action.yml)
 
 Codex assisted with comparing the shuttle configuration and drafting the
 submission documentation. The timing-closure work plan records how AI was

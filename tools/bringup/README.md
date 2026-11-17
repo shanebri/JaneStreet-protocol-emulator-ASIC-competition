@@ -177,6 +177,9 @@ The functional baseline verifies these peer profiles on the Arty and Nano setup.
 Electrical characterization and I2C physical waveform qualification require
 separate measurements.
 
+The optional [PS/2 receive demo](../../docs/ps2.md) uses the existing Arty bridge
+and a Nano 33 IoT to exercise valid frames and framing/parity errors on both PIO engines.
+
 ## Validation and CI
 
 ```sh

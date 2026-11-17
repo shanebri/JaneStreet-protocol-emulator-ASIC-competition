@@ -18,7 +18,7 @@ from bringup.capture import Recorder, save_json
 from bringup.artifacts import asic_inputs, seal
 from spi_hardware.peers import nano_peer
 
-SUITES = ('smoke', 'uart', 'uart_rx', 'spi', 'i2c', 'dual_engine_stress', 'boundaries', 'recovery', 'pads', 'concurrent')
+SUITES = ('smoke', 'uart', 'uart_rx', 'spi', 'i2c', 'ps2', 'dual_engine_stress', 'boundaries', 'recovery', 'pads', 'concurrent')
 EXTENDED = ('uart_rx', 'dual_engine_stress', 'boundaries', 'recovery', 'pads', 'concurrent')
 
 
@@ -45,6 +45,8 @@ def main(argv=None):
         p.error('requires bridge_protocol 1/2 and clock_hz=50000000')
     if a.suite in EXTENDED and fixture['bridge_protocol'] != 2:
         p.error('extended suites require a new bridge v2 image and fixture')
+    if a.suite == 'ps2' and (fixture['bridge_protocol'] != 2 or not fixture.get('nano_port')):
+        p.error('PS/2 requires the bridge v2 image and a Nano 33 IoT port')
     if a.suite == 'i2c' and fixture.get('capture', {}).get('mode', 'none') != 'none':
         p.error('use an external instrument for the full I2C transaction')
     image = Path(fixture['image'])
@@ -81,6 +83,10 @@ def main(argv=None):
         manifest['peer_sketch_sha256'] = hashlib.sha256(
             (ROOT/'tools/bringup/nano33iot_i2c_target/nano33iot_i2c_target.ino').read_bytes()).hexdigest()
         manifest['peer_sketch_identity_scope'] = 'fixture-selected source; target firmware is not read back'
+    elif a.suite == 'ps2':
+        from bringup.ps2 import SKETCH
+        manifest['peer_sketch_sha256'] = hashlib.sha256(SKETCH.read_bytes()).hexdigest()
+        manifest['peer_sketch_identity_scope'] = 'expected source; peer handshake checks protocol, not firmware bytes'
     save_json(out/'manifest.json', manifest)
     code, recorder, records = 1, None, []
     with (out/'results.jsonl').open('w', encoding='utf-8') as results, (out/'transport.jsonl').open('w', encoding='utf-8') as raw:
@@ -116,6 +122,9 @@ def main(argv=None):
                     elif a.suite in ('uart', 'uart_rx', 'spi', 'i2c'):
                         from bringup import protocols
                         await getattr(protocols, a.suite)(io, fixture, emit, trace)
+                    elif a.suite == 'ps2':
+                        from bringup.ps2 import ps2
+                        await ps2(io, fixture, emit, trace)
                     elif a.suite == 'concurrent':
                         from bringup.concurrent_protocols import concurrent
                         await concurrent(io, fixture, a.seed, emit, trace, recorder=recorder)
