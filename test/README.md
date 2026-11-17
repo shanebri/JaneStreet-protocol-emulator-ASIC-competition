@@ -203,6 +203,7 @@ The differential workloads complement the functional and dual-engine tests.
 | EXEC and control flow | Nested OUT/MOV EXEC, injected waits and acknowledgment, taken and untaken injected branches, injected HALT/fault, delay freeze, PC writes overriding wrap |
 | Shifts and timing | All 32 FIFO threshold settings, exact and overshooting shifts, independent shift directions, maximum divider rollover and maximum branch delay |
 | Same-edge arbitration | Empty TX with no bypass, full TX replacement, full/empty RX snapshot with simultaneous autopush, IRQ set/clear priority, and a sticky error during clear |
+| Cross-engine FIFO stalls | Service an empty blocking PULL while the peer remains blocked on a full RX FIFO. Read the oldest RX word on the edge that retires the peer's PUSH, then verify order and held-read behavior. |
 | Random programs | Two independently generated 32-word images per seed, randomized mapping/ownership/filters, FIFO and IRQ traffic, lifecycle commands, host phase abandonment and IMEM retention |
 
 The random run defaults to 16 consecutive seeds starting at `0x21c0ffee`.

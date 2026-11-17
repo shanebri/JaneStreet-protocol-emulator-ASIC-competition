@@ -121,6 +121,36 @@ capture procedures for dual-engine stress, FIFO boundaries, recovery, pad
 ownership and concurrent SPI/UART. See the [v2 implementation report](docs/fpga_bringup_v2_20261101.md)
 for the FPGA build and timing results.
 
+## Competition submission
+
+Entries are due January 18, 2027. See the [competition FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq).
+
+- [Architecture and host interface](docs/dual_pio.md), [pinout and board setup](docs/info.md),
+  and [instruction set](docs/isa.md).
+- [Python assembler](tools/pioasm.py) and [UART](examples/uart_v0.asm),
+  [SPI](examples/spi_mode0.asm), and [I2C](examples/i2c.asm) firmware.
+
+Unit tests exercise FIFO and pad behavior. Pin-level tests drive the host bus
+and protocol pins against both RTL and the generated gate netlist. FPGA bring-up
+exercises the host and firmware with physical protocol peers.
+[Verification instructions](test/README.md) · [Qualification results](docs/project_status.md)
+
+Submission candidate `7dd05b6f512b63e2fd21dde00664d5fe303819ca` passed the
+CMOS5L GDS build, all-corner timing and electrical checks, the pinned Tiny
+Tapeout precheck, and all 39 functional gate-level tests.
+[GDS build](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130089886221) ·
+[GDS artifact](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/artifacts/13812074130) ·
+[Precheck](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200977) ·
+[Gate tests](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200862)
+
+Before submitting, rerun precheck on the release GDS with the March shuttle
+action and link its result. [March shuttle precheck](https://github.com/TinyTapeout/tt-gds-action/blob/ttihp27a/precheck/action.yml)
+
+Codex assisted with comparing the shuttle configuration and drafting the
+submission documentation. The timing-closure work plan records how AI was
+asked to diagnose and repair timing failures, and which measured checks were
+required to accept a repair. [Archived Astra brief](docs/astra_timing_closure_prompt_20261027.md)
+
 ## Origin and licensing
 
 The project started from

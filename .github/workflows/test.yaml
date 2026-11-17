@@ -36,6 +36,7 @@ jobs:
           python tools/bringup/simulate.py --default-baud-link
           python tools/bringup/simulate.py --extended
           python tools/bringup/simulate.py --packet-feeder
+          python tools/bringup/simulate.py --ps2
 
       - name: Test Summary
         uses: test-summary/action@v2.4
@@ -47,6 +48,7 @@ jobs:
             test/bringup-default-baud.xml
             test/bringup-extended.xml
             test/bringup-feeder.xml
+            test/sim_build/bringup-ps2/**/results.xml
         if: always()
 
       - name: upload waveform and test results

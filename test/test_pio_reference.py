@@ -414,6 +414,56 @@ async def reference_same_edge_host_arbitration(dut):
     assert b.model.engines[0].debug == 8
 
 
+@cocotb.test()
+async def reference_blocked_fifo_service_across_engines(dut):
+    b = Bench(dut)
+    b.case = "Start both engines and establish blocking PULL/PUSH"
+    await b.reset()
+    tx_engine, rx_engine = b.model.engines
+    await b.write_word(SHIFT, 3)
+    await b.load([ins(Op.FIFO, 0xa0), ins(Op.OUT, 0xc0), ins(Op.FIFO, 0x20), HALT])
+
+    await b.write(SELECT, 1)
+    payload = (13, 3, 24, 6, 29)
+    program = []
+    for value in payload:
+        program.extend((ins(Op.SET, 0x20 | value), ins(Op.IN, 0x20), ins(Op.FIFO, 0x20)))
+    await b.load([*program, HALT])
+    await b.write_word(GROUP, 3)
+    await b.idle(len(program) + 1)
+    assert tx_engine.last_attempt[2].stall == "pull" and tx_engine.pc == 0
+    assert rx_engine.last_attempt[2].stall == "push" and rx_engine.pc == len(program) - 1
+    assert list(rx_engine.rx) == list(payload[:4])
+
+    b.case = "Service the empty TX FIFO while the other engine is blocked on a full RX FIFO"
+    tx_word = 0xf01284a7
+    await b.write(SELECT, 0)
+    await b.stage_word(TX, tx_word)
+    assert tx_engine.last_attempt[2].stall == "pull" and not tx_engine.tx
+    await b.write(DATA[-1], tx_word >> 24)
+    await b.idle(4)
+    assert not tx_engine.running and not tx_engine.tx and list(tx_engine.rx) == [tx_word]
+    assert rx_engine.last_attempt[2].stall == "push" and rx_engine.isr == payload[-1]
+    assert list(rx_engine.rx) == list(payload[:4])
+
+    b.case = "Pop from the full RX FIFO on the same edge as the blocked PUSH"
+    await b.write(SELECT, 1)
+    await b.write(DATA_ADDR, RX)
+    await b.step(DATA[0] | 32)
+    assert b.model.banks[1].snapshot == payload[0]
+    assert rx_engine.last_attempt[2].push_rx == payload[-1]
+    assert list(rx_engine.rx) == list(payload[1:])
+    await b.step(DATA[0] | 32)
+    assert list(rx_engine.rx) == list(payload[1:])  # A held strobe must not pop twice.
+    await b.step(DATA[0])
+    for value in payload[1:]:
+        await b.read_word(RX)
+        assert b.model.banks[1].snapshot == value
+    assert not rx_engine.running and not rx_engine.rx
+    assert list(tx_engine.rx) == [tx_word]
+    assert tx_engine.debug == rx_engine.debug == 0
+
+
 def random_program(rng, entry, sideset):
     """Build a complete memory image with weighted, valid operands and short branches."""
     counts = (0, 1, 2, 7, 8, 15, 16, 17, 24, 30, 31)
