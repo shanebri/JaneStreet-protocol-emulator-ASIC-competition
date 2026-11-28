@@ -218,14 +218,11 @@ $env:PIO_REF_SEEDS = '1'
 ./test/run.ps1 --isa-reference
 ```
 
-The model keeps the documented behavior for two baseline discrepancies. The
-default suite logs each exact mismatch as a warning and fails on any other
-difference. Set `PIO_REF_STRICT=1` to fail on the known mismatches as well.
+Every difference between the reference model and RTL fails the differential
+suite. Two directed cases cover fixes for previously observed discrepancies.
 
-- `reference_live_resume_atomicity` sends RESUME to an already running engine
-  on a blocking PULL's retirement edge. RTL advances PC and consumes the TX
-  word while leaving OSR and its count stale. The reference treats RESUME on a
-  running engine as idempotent and commits the PULL atomically.
-- `reference_legacy_route_side_set` leaves extended routing disabled but sets
-  ROUTE bit 27. RTL suppresses a legacy side-set to dedicated output 0. The
-  reference uses legacy PINCTRL value side-set while extended routing is off.
+- `reference_live_resume_atomicity` issues RESUME to a running engine on a
+  blocking PULL retirement edge. It checks that PULL advances PC, consumes the
+  TX word, and updates OSR and its shift count in the same cycle.
+- `reference_legacy_route_side_set` sets ROUTE bit 27 with extended routing
+  disabled and checks that side-set writes the legacy PINCTRL output value.

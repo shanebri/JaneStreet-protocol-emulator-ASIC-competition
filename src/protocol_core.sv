@@ -46,7 +46,8 @@ module protocol_core (
     wire abort_release = control_command[5];
     wire stop = control_command[1] || abort_release;
     wire start = control_command[0] && !stop;
-    wire resume = control_command[4] && !stop && !start && !fault;
+    // A live RESUME must not interrupt an instruction's atomic retirement.
+    wire resume = control_command[4] && !running && !stop && !start && !fault;
     wire fifo_clear = control_command[2] && (!running || stop);
     wire clear_errors = control_command[3];
     wire config_write = word_write && !running;
@@ -381,7 +382,7 @@ module protocol_core (
                         end
                         // Side-set occurs even on a blocked instruction and wins pin overlap.
                         if (side_write && side_pin < 12) begin
-                            if (route[27]) begin
+                            if (route[0] && route[27]) begin
                                 if (side_pin >= 8) directions[side_pin - 4'd8] <= side_value;
                             end else pins[side_pin] <= side_value;
                         end
