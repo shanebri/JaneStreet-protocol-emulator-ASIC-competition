@@ -101,7 +101,7 @@ class Bench:
                 "Recent edges (edge, ui, uio, ena, rst_n, pre-PCs, attempts):\n"
                 + "\n".join(map(str, self.history)))
 
-    async def step(self, bus=0, nibble=0, *, ena=True, rst_n=True, baseline_difference=None):
+    async def step(self, bus=0, nibble=0, *, ena=True, rst_n=True):
         ui = bus | ((self.inputs & 3) << 6)
         uio = nibble | ((self.inputs >> 2) << 4)
         dut = self.dut
@@ -131,10 +131,7 @@ class Bench:
         await Timer(2, unit="ns")
         differences = self.compare(pins)
         if differences:
-            diagnostic = self.diagnostic(differences)
-            if os.getenv("PIO_REF_STRICT") or differences != baseline_difference:
-                raise AssertionError(diagnostic)
-            dut._log.warning("Known baseline discrepancy\n%s", diagnostic)
+            raise AssertionError(self.diagnostic(differences))
 
     async def idle(self, count=1, *, ena=True):
         for _ in range(count):
@@ -624,7 +621,7 @@ async def reference_maximum_divider_and_delay(dut):
 
 @cocotb.test()
 async def reference_legacy_route_side_set(dut):
-    """Exact baseline counterexample. PIO_REF_STRICT=1 makes it a test error."""
+    """Legacy side-set ignores extended direction routing while ROUTE.bit0 is clear."""
     b = Bench(dut)
     b.case = "legacy SET PINDIRS clips at dedicated output 7"
     await b.reset()
@@ -640,12 +637,14 @@ async def reference_legacy_route_side_set(dut):
     await b.load([ins(Op.MOV, 0x42, side=0), HALT])
     await b.stage_byte(CONTROL, START)
     await b.step(CONTROL | 16)
-    await b.step(CONTROL, baseline_difference={"uo": (0, 1), "0.pins": (0xf00, 0xf01)})
+    await b.step(CONTROL)
+    await b.idle()
+    assert not b.model.engines[0].running
 
 
 @cocotb.test()
 async def reference_live_resume_atomicity(dut):
-    """Exact baseline counterexample. PIO_REF_STRICT=1 makes it a test error."""
+    """A live RESUME preserves atomic PULL retirement, including OSR and its count."""
     b = Bench(dut)
     b.case = "RESUME issued to a running engine on a PULL retirement edge"
     await b.reset()
@@ -653,7 +652,8 @@ async def reference_live_resume_atomicity(dut):
     await b.write_word(TX, 0x12345678)
     await b.write(CONTROL, START)
     await b.stage_byte(CONTROL, RESUME)
-    await b.step(CONTROL | 16, RESUME >> 4, baseline_difference={
-        "0.osr": (0x12345678, 0), "0.out_count": (0, 32),
-    })
-    await b.reset()
+    await b.step(CONTROL | 16, RESUME >> 4)
+    await b.step(CONTROL)
+    e = b.model.engines[0]
+    assert not e.running and e.pc == 2 and not e.tx
+    assert e.osr == 0x12345678 and e.out_count == 0

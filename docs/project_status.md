@@ -1,7 +1,19 @@
 # Project status and qualification
 
-Updated 2026-11-04 (America/Phoenix). This page is the current status reference; dated experiment
-reports retain their original measurements and checkpoint decisions.
+## Active ASIC release on the engine-link release branch
+
+The December 2, 2026 Engine 0 RX to Engine 1 TX GDS is the qualified layout
+selected on this branch. The original CI release's six setup and hold
+margins are the approved floors. The repaired layout passes each floor
+at 50 MHz and completes the full local physical and functional qualification.
+[Active artifact and verification](../releases/engine-link-20261202/README.md),
+[cycle contract and setup](engine_link_prototype.md),
+[repair results and approved budget](engine_link_physical_repair.md).
+
+## Archived project status
+
+The November 4 and October 31 sections below record the predecessor builds
+and their original qualification decisions.
 
 ## Implemented design
 

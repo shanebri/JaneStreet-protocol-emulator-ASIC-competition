@@ -14,6 +14,10 @@ ifneq ($(GATES),yes)
 # RTL simulation:
 SIM_BUILD				= sim_build/rtl
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+ifeq ($(ENGINE_LINK),yes)
+SIM_BUILD = sim_build/engine_link_make
+COMPILE_ARGS += -DENGINE_LINK_RTL
+endif
 
 else
 
@@ -41,6 +45,9 @@ TOPLEVEL = tb
 
 # List test modules to run, separated by commas and without the .py suffix:
 COCOTB_TEST_MODULES = test,test_pio21,test_i2c,test_dual_pio
+ifeq ($(ENGINE_LINK),yes)
+COCOTB_TEST_MODULES := $(COCOTB_TEST_MODULES),test_engine_link
+endif
 
 # include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim

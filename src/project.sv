@@ -5,7 +5,9 @@
 
 `default_nettype none
 
-module tt_um_shanebri_top (
+module tt_um_shanebri_top #(
+    parameter bit ENABLE_ENGINE_LINK = 1'b0
+) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -33,7 +35,7 @@ module tt_um_shanebri_top (
       .write_data(host_write_data), .data_out(uio_out[3:0]), .data_oe(uio_oe[3:0])
   );
 
-  pio_subsystem pio (
+  pio_subsystem #(.ENABLE_ENGINE_LINK(ENABLE_ENGINE_LINK)) pio (
       .clk(clk), .rst_n(rst_n), .enable(ena),
       .host_address(host_address), .host_write_en(host_write_en), .host_read_en(host_read_en),
       .host_write_data(host_write_data), .host_read_data(host_read_data),

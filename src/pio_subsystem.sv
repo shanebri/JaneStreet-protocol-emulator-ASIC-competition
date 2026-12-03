@@ -1,6 +1,8 @@
 `default_nettype none
 // Two independent execution/memory banks behind the existing byte transport.
-module pio_subsystem (
+module pio_subsystem #(
+    parameter bit ENABLE_ENGINE_LINK = 1'b0
+) (
     input wire clk, rst_n, enable,
     input wire [3:0] host_address,
     input wire host_write_en, host_read_en,
@@ -30,6 +32,27 @@ module pio_subsystem (
     wire [1:0] group_write, owner_write;
     wire [11:0] owner_word = ({12{owner_write[0]}} & write_word[0][11:0]) |
                             ({12{owner_write[1]}} & write_word[1][11:0]);
+    wire [1:0] fifo_clear, rx_empty, tx_full, tx_empty;
+    wire [31:0] rx_data [0:1];
+    wire link_enabled, link_transfer;
+
+    generate if (ENABLE_ENGINE_LINK) begin: engine_link
+        reg mode;
+        wire write_mode0 = word_write[0] && data_address[0] == 8'h1f;
+        wire write_mode1 = word_write[1] && data_address[1] == 8'h1f;
+        always @(posedge clk) begin
+            if (!rst_n) mode <= 0;
+            else if ((write_mode0 || write_mode1) && running == 0 && rx_empty[0] && tx_empty[1])
+                mode <= (write_mode0 && write_word[0][0]) || (write_mode1 && write_word[1][0]);
+        end
+        assign link_enabled = mode;
+        // Only pre-edge TX space is used, so TX retirement has no feedback
+        // into Engine 0's full-RX room decision.
+        assign link_transfer = rst_n && enable && mode && !(|fifo_clear) && !rx_empty[0] && !tx_full[1];
+    end else begin: no_engine_link
+        assign link_enabled = 1'b0;
+        assign link_transfer = 1'b0;
+    end endgenerate
 
     always @(posedge clk) begin
         if (!rst_n) selected_engine <= 0;
@@ -62,7 +85,8 @@ module pio_subsystem (
              {write_word[1][6+e], write_word[1][4+e], write_word[1][10+e],
               write_word[1][8+e], write_word[1][2+e], write_word[1][e]});
         wire [7:0] selector = data_address[e];
-        wire common_selector = selector >= 8'h1a && selector <= 8'h1e;
+        wire common_selector = selector >= 8'h1a &&
+                               selector <= (ENABLE_ENGINE_LINK ? 8'h1f : 8'h1e);
         always @* begin
             bank_selected_data = core_selected_data;
             case (selector)
@@ -71,6 +95,7 @@ module pio_subsystem (
                 8'h1c: bank_selected_data = 0;
                 8'h1d: bank_selected_data = global_status;
                 8'h1e: bank_selected_data = {31'd0, selected_engine};
+                8'h1f: if (ENABLE_ENGINE_LINK) bank_selected_data = {1'b1, 30'd0, link_enabled};
                 default: ;
             endcase
         end
@@ -92,6 +117,10 @@ module pio_subsystem (
             .imem_address(imem_address), .imem_write_data(imem_write_data),
             .imem_read_data(imem_read_data), .selected_data(core_selected_data),
             .status(status[e]), .irq_flags(irq[e]), .running(running[e]),
+            .rx_link_owned(e == 0 && link_enabled), .rx_link_pop(e == 0 && link_transfer),
+            .tx_link_owned(e == 1 && link_enabled), .tx_link_push(e == 1 && link_transfer),
+            .tx_link_data(e == 1 ? rx_data[0] : 32'd0), .fifo_clear(fifo_clear[e]),
+            .rx_data(rx_data[e]), .rx_empty(rx_empty[e]), .tx_full(tx_full[e]), .tx_empty(tx_empty[e]),
             .pins(values[e]), .directions(dirs[e]), .open_drain(od[e]));
     end endgenerate
 

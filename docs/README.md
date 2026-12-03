@@ -1,6 +1,7 @@
 # Documentation guide
 
-Start with [project status and qualification](project_status.md) for the current
+Start with the [qualified engine-link release](../releases/engine-link-20261202/README.md)
+or [project status and qualification](project_status.md) for the current
 design, exact passing ASIC build, timing margins and outstanding hardware work.
 The root [README](../README.md) is the entry point for users.
 
@@ -33,6 +34,9 @@ The root [README](../README.md) is the entry point for users.
 - [Previous host-control and hold timing increments](control_refactor_20261030.md)
 
 ## Historical records and design proposals
+
+- [Opt-in Engine 0 RX to Engine 1 TX prototype](engine_link_prototype.md)
+- [Engine-link physical repair](engine_link_physical_repair.md)
 
 The revision-0x20 [optimization report](pio_v0_optimization_report.md),
 single-engine [revision-0x21 verification matrix](pio21_verification.md),

@@ -92,7 +92,7 @@ and all **39 functional gate-level tests** in
 At that CI baseline, core utilization excluding filler is **31.52%**, worst
 overall setup margin is **0.303 ns**, and worst hold margin is **0.0128 ns**.
 
-The active physical recipe includes the
+The November 4 predecessor incorporated the
 [November 4 timing-headroom repair](docs/timing_headroom_20261104.md), following
 the [qualified control/hold increments](docs/control_refactor_20261030.md).
 The fresh production build passes all required checks, all nine prechecks and
@@ -129,7 +129,11 @@ and protocol pins against both RTL and the generated gate netlist. FPGA bring-up
 exercises the host and firmware with physical protocol peers.
 [Verification instructions](test/README.md) · [Qualification results](docs/project_status.md)
 
-Submission candidate `7dd05b6f512b63e2fd21dde00664d5fe303819ca` passed the
+The active layout on the engine-link release branch is the qualified
+December 2, 2026 GDS. Its six approved timing floors come from the fixed CI
+reference `bb7c5ef`. [Exact release archive and verification](releases/engine-link-20261202/README.md).
+
+The prior submission candidate `7dd05b6f512b63e2fd21dde00664d5fe303819ca` passed the
 CMOS5L GDS build, all-corner timing and electrical checks, the pinned Tiny
 Tapeout precheck, and all 39 functional gate-level tests.
 [GDS build](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130089886221) ·

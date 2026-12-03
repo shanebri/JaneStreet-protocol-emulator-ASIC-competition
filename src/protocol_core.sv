@@ -15,6 +15,10 @@ module protocol_core (
     input wire [7:0] data_address,
     input wire [4:0] imem_address,
     input wire [15:0] imem_write_data,
+    input wire rx_link_owned, rx_link_pop, tx_link_owned, tx_link_push,
+    input wire [31:0] tx_link_data,
+    output wire fifo_clear, rx_empty, tx_full, tx_empty,
+    output wire [31:0] rx_data,
     output wire [15:0] imem_read_data,
     output reg [31:0] selected_data,
     output wire [7:0] status, irq_flags,
@@ -46,8 +50,9 @@ module protocol_core (
     wire abort_release = control_command[5];
     wire stop = control_command[1] || abort_release;
     wire start = control_command[0] && !stop;
-    wire resume = control_command[4] && !stop && !start && !fault;
-    wire fifo_clear = control_command[2] && (!running || stop);
+    // A live RESUME must not interrupt an instruction's atomic retirement.
+    wire resume = control_command[4] && !running && !stop && !start && !fault;
+    assign fifo_clear = control_command[2] && (!running || stop);
     wire clear_errors = control_command[3];
     wire config_write = word_write && !running;
 
@@ -90,24 +95,26 @@ module protocol_core (
     wire [5:0] pull_threshold = shiftctrl[8:4] == 0 ? 6'd32 : {1'b0, shiftctrl[8:4]};
     wire [5:0] push_threshold = shiftctrl[13:9] == 0 ? 6'd32 : {1'b0, shiftctrl[13:9]};
     wire osr_empty = out_count >= pull_threshold;
-    wire [31:0] tx_data, rx_data;
-    wire tx_full, tx_empty, rx_full, rx_empty;
+    wire [31:0] tx_data;
+    wire rx_full;
     wire [2:0] tx_level, rx_level;
-    wire host_tx_push = word_write && data_address == 8;
-    wire host_rx_pop = snapshot_read && data_address == 9;
+    wire host_tx_push = word_write && data_address == 8 && !tx_link_owned;
+    wire host_rx_pop = snapshot_read && data_address == 9 && !rx_link_owned;
     reg tx_pop_request, rx_push_request;
     reg [31:0] rx_push_data;
     wire tx_pop = retire && tx_pop_request;
     wire rx_push = retire && rx_push_request;
-    wire rx_room = !rx_full || (host_rx_pop && !rx_empty);
+    wire rx_pop = host_rx_pop || rx_link_pop;
+    wire rx_room = !rx_full || (rx_pop && !rx_empty);
     pio_fifo tx_fifo (
         .clk(clk), .rst(!rst_n), .clear(fifo_clear),
-        .push(host_tx_push), .pop(tx_pop), .write_data(write_word),
+        .push(host_tx_push || tx_link_push), .pop(tx_pop),
+        .write_data(tx_link_owned ? tx_link_data : write_word),
         .read_data(tx_data), .full(tx_full), .empty(tx_empty), .level(tx_level)
     );
     pio_fifo rx_fifo (
         .clk(clk), .rst(!rst_n), .clear(fifo_clear),
-        .push(rx_push), .pop(host_rx_pop), .write_data(rx_push_data),
+        .push(rx_push), .pop(rx_pop), .write_data(rx_push_data),
         .read_data(rx_data), .full(rx_full), .empty(rx_empty), .level(rx_level)
     );
 
@@ -276,7 +283,7 @@ module protocol_core (
             3: selected_data = isr;
             4: selected_data = {20'd0, pins};
             5: selected_data = {18'd0, in_count, 2'b0, out_count};
-            9: selected_data = rx_data;
+            9: selected_data = rx_link_owned ? 32'd0 : rx_data;
             8'h10: selected_data = {18'd0, shiftctrl};
             8'h11: selected_data = {16'd0, execctrl};
             8'h12: selected_data = {11'd0, pinctrl};
@@ -381,7 +388,7 @@ module protocol_core (
                         end
                         // Side-set occurs even on a blocked instruction and wins pin overlap.
                         if (side_write && side_pin < 12) begin
-                            if (route[27]) begin
+                            if (route[0] && route[27]) begin
                                 if (side_pin >= 8) directions[side_pin - 4'd8] <= side_value;
                             end else pins[side_pin] <= side_value;
                         end

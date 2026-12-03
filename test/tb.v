@@ -26,7 +26,11 @@ module tb ();
   wire [7:0] uio_oe;
 
   // All regression stimulus and observations use the external project pins.
-  tt_um_shanebri_top user_project (
+  tt_um_shanebri_top
+`ifdef ENGINE_LINK_RTL
+      #(.ENABLE_ENGINE_LINK(1'b1))
+`endif
+  user_project (
       .ui_in  (ui_in),    // Dedicated inputs
       .uo_out (uo_out),   // Dedicated outputs
       .uio_in (uio_in),   // IOs: Input path

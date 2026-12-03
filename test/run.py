@@ -48,7 +48,9 @@ def run_units(sources):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--isa-reference", action="store_true", help="run only the RTL ISA differential suite")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--isa-reference", action="store_true", help="run only the RTL ISA differential suite")
+    suite.add_argument("--engine-link", action="store_true", help="run the pin regressions with the link compiled in")
     args = parser.parse_args()
     # Read the actual submission manifest so this runner cannot omit a source.
     source_list = (ROOT / "info.yaml").read_text().split("  source_files:\n", 1)[1]
@@ -59,14 +61,22 @@ def main():
         sources.append(ROOT / "src" / line.split('"')[1])
 
     test_dir = ROOT / "test"
+    defines = {"COCOTB_RUNNER": 1}
+    modules = "test,test_pio21,test_i2c,test_dual_pio"
     if args.isa_reference:
         build_dir = test_dir / "sim_build" / "isa_reference"
         modules, results_xml = "test_pio_reference", build_dir / "results.xml"
         dumpfile = (build_dir / "tb.fst").as_posix()
+    elif args.engine_link:
+        defines["ENGINE_LINK_RTL"] = 1
+        modules += ",test_engine_link"
+        build_dir = test_dir / "sim_build" / "engine_link_rtl"
+        results_xml = build_dir / "results.xml"
+        dumpfile = (build_dir / "tb.fst").as_posix()
     else:
         run_units(sources)
         build_dir = test_dir / "sim_build" / "rtl"
-        modules, results_xml = "test,test_pio21,test_i2c,test_dual_pio", test_dir / "results.xml"
+        results_xml = test_dir / "results.xml"
         dumpfile = "tb.fst"
     runner = get_runner("icarus")
     runner.build(
@@ -74,7 +84,7 @@ def main():
         hdl_toplevel="tb",
         build_dir=build_dir,
         build_args=["-Wall", "-Wno-timescale"],
-        defines={"COCOTB_RUNNER": 1},
+        defines=defines,
         always=True,
         timescale=("1ns", "1ps"),
         waves=True,

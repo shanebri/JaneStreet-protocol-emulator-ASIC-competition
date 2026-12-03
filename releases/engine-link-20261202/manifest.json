@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "release": "engine-link-20261202",
+  "status": "active",
+  "approval_date": "2026-12-02",
+  "scope": "Qualified ASIC release branch",
+  "synthesis_parameters": {
+    "ENABLE_ENGINE_LINK": 1
+  },
+  "clock_period_ns": 20,
+  "fixed_release": {
+    "source_commit": "bb7c5ef3c54a7ae2733bbfae82aa940016375007",
+    "ci_run": 40938542430,
+    "state_path": "docs/timing/20261030-control-refactor/qualified-parent/69-openroad-stapostpnr/state_out.json",
+    "state_sha256": "af8ced2439790ea47598651acacfbb0eb9d9848a858972a1124358e074ec0ae5"
+  },
+  "prior_qualified_parent": {
+    "activation": "docs/timing/20261104-headroom/activation.json",
+    "state_sha256": "aecf268e7bda1242683b19d238f0f99ea469bf9b00b6df963e042b2d71802062"
+  },
+  "approved_floors_ns": {
+    "nom_slow_1p08V_125C": {
+      "setup": 0.30343373117436395,
+      "hold": 0.37312010093259845
+    },
+    "nom_typ_1p20V_25C": {
+      "setup": 6.1209865575302596,
+      "hold": 0.1457503048394956
+    },
+    "nom_fast_1p32V_m40C": {
+      "setup": 9.516461665829743,
+      "hold": 0.012811418954993667
+    }
+  },
+  "endpoint_floors_ns": {},
+  "parent_tie_tolerance_ns": 1e-06,
+  "slack_ns": {
+    "nom_slow_1p08V_125C": {
+      "setup": 1.3199468558427543,
+      "hold": 0.6013564261209284
+    },
+    "nom_typ_1p20V_25C": {
+      "setup": 6.749809791034926,
+      "hold": 0.2811030376924058
+    },
+    "nom_fast_1p32V_m40C": {
+      "setup": 9.932991599275201,
+      "hold": 0.09914785939557902
+    }
+  },
+  "archive": "qualified-layout.zip",
+  "archive_sha256": "d5d466482174d785a9254d6f904da4070ce8a051762e5a4d6dde0e776d0ebb6e",
+  "files_sha256": {
+    "evidence/clock_audit.json": "1abedac1413bd00d181be4528878606fe5620d4cf3d1fd8b40ff581ddd50b0e4",
+    "evidence/extracted_state.json": "0f7e4a7b5cfaa849700a928ef8638374df8ea4215b3f5d0eb44f48a6d5000542",
+    "evidence/extraction_config.json": "1d09ff122523aec26d1b1e51ef515d02ab10c38fd9753baae649f0dfd7b16881",
+    "evidence/extraction_input.json": "f96a6903b6bcc1be1659a0bfce9821f63ebca42e28c7cdfad8a6bc7b81fbd9c6",
+    "evidence/final_metrics.json": "3ce296fc2312e3beb2b76dca3b2816ec42f671dba557b70b4cd6be93d54190f4",
+    "evidence/finalization_audit.json": "c058ab544053d358e19fb3001c1a54b1a6d4244d08acb92641ef2f9d8ef00425",
+    "evidence/gates.xml": "9b830c7d797ff642cba3943da2acc2c28df5b7da4ea05c02ed3108726cdb9694",
+    "evidence/gates_proof.json": "36de4d77a7d1d71f2ede9047dce9a09531cce965e1fe3d648a73d1452107af74",
+    "evidence/initial_link.json": "0d615eb0305620408bcb91d0615cc1956b26ffb2e737dbb5e21fb7a38c96520b",
+    "evidence/link_paths.json": "26202eb9e67b3624cb20df0808f826099affc45a39e8485ea60dcf6884545a86",
+    "evidence/lvs.rpt": "53991e4c0af2d70ca65137ad36e197aa0b918bd16b91fce0eed28cb43f52cbb2",
+    "evidence/precheck.xml": "889f2d082fcee828fccf1f231bd6529b38a89227ca5821197da9d018c9622b74",
+    "evidence/precheck_proof.json": "0a3523eb45fcd16310bd5d2bd3fa288a06651b4975678b2d153b2a6bf94a90b7",
+    "evidence/qualification.json": "8df92cf29116d1198bed425633b936a83f5a7fea898e98a3260b9970eab05a93",
+    "evidence/repair_measurements.json": "40a5d3f993dd3d6a2151302f76660722f9e18d6e3d6cd553257b3e60fcd8c5c7",
+    "evidence/replay.json": "11783b2450a12217cad4818956b77f1072f08f608aadb0dbfd4fd90a06c08ef6",
+    "evidence/resolved_config.json": "80027a606ebe4b2ff36351f0c469a3f1fe20ae5672db56d40bc59d63d731d5b3",
+    "evidence/route_acceptance.json": "9f902edd4c639e4a88e3a0ebf01da259b047150f71911ca80b87839d25371942",
+    "evidence/seed_eco_audit.json": "3c49477f44b7aa35b0d66041bbe9c6b17b1caa56d3cdf09c1bc7291eda95a221",
+    "evidence/seed_recipe.json": "9bb978be4f7367bb09bd6bb5e44a5f30bd748661f8f8d688134022035c3ece9c",
+    "evidence/tail_eco_audit.json": "2ff686f3c454aa7d175474f49ef7bef43f19a57a5e1aaf5404be0742c0f50cd1",
+    "evidence/tail_recipe.json": "6892fa1e1e92a77bf5e025663e5c301926ae06db72a3304cf6f3064d0c633aff",
+    "evidence/wire_contacts.json": "7189f40cec11220111ff2d0585b70656bb32f7b44f889933bca1a7829fc961d4",
+    "implementation/tt_um_shanebri_top.def": "ff023138bde3fcace57ab0f89a2aa501ece2a36eb7f684cc9a2246a9fb8656c3",
+    "implementation/tt_um_shanebri_top.nom.spef": "c1c6e095e258a79f587c3358e23fb79e8c233b1bbb45509068de2a9d3c9e4446",
+    "implementation/tt_um_shanebri_top.odb": "27079b773a0c51130fd7328a48340b0c9d940f3d2c6198085e1615c114994ce4",
+    "implementation/tt_um_shanebri_top.pnl.v": "698fcacec135d47ba543dfc26207775d96ce0a1e638d50ad2c65d6b84de155f5",
+    "layout/info.yaml": "10b0ddcd0b4ac7b748e076062c8e89dcff3da3bbc63b16622e369393dd44c562",
+    "layout/tt_um_shanebri_top.gds": "b40bc93fa854a494ec476a22446fbb0c2cebb9d3331ccaf01df9ac01fd24130d",
+    "layout/tt_um_shanebri_top.lef": "7b355e9b5be05aa98bf339659a9441035f00107560246f6a43e2d3bac33998d7",
+    "layout/tt_um_shanebri_top.sdc": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59",
+    "layout/tt_um_shanebri_top.v": "3db48bea2219588e52d914c7eec2804dbb25a09555ddae52a5e92079a3273782",
+    "source/info.yaml": "10b0ddcd0b4ac7b748e076062c8e89dcff3da3bbc63b16622e369393dd44c562",
+    "source/src/config.json": "82802c114a93c0c37e16874f282d78c7243adece3972858f9e5a562352a31d48",
+    "source/src/execution_unit.sv": "dbf598d1b82c94c65261e372c2386e70905a187d3e8662d9715d86cfb8ad90ac",
+    "source/src/frontend/decoder.sv": "0c3cc5b807c5028959599d70f8ace0b10e3d79f840efdc82a04febcfc723ce7f",
+    "source/src/frontend/instruction_fetch.sv": "e4a85b9018d5c6d91fef936442e13d0835012e5121b6bd0bb5ee5028a79eb47c",
+    "source/src/frontend/pc.sv": "ea9f1bc1e4040ae8f3c2edb5249cc219c547b7a85ea5bed57688f6b4a12192f3",
+    "source/src/host_interface.sv": "c94f32f5358b9b61feaae0d0478f3f20cb768f617c244b1ca67becef14c152bc",
+    "source/src/packet/packet_sram.sv": "01ac16a4f48998b0651a5ed3f67c4708a4373e73cceedaee5bd619e45fc6dcab",
+    "source/src/pio_fifo.sv": "a39d186a08ed1f4dfafadcc575e200b418116915f84149e4a4824ac1962b9a55",
+    "source/src/pio_gpio_owner.sv": "629b0060c8c72c76a995a2dd47eacff7790b1ff104c6e614cd2c94bf839b418b",
+    "source/src/pio_host_bank.sv": "1da7a525ac3f359e22ec8641e0dd12cc614bec9235c06b9fbe9d478d22601953",
+    "source/src/pio_inputs.sv": "3a2bb4f6757622edb840a33ac30ae868bb3f9f042cca8242bf3a5bee6b799077",
+    "source/src/pio_pads.sv": "a11b6234e54f3307bba31651bb5973ddcf50e7ceb8946fdbd8ad243d1fb0b043",
+    "source/src/pio_subsystem.sv": "e4d90740b767debd9311894f7eaf4d4ed1dd28da90237bed12e70fa2f5431533",
+    "source/src/project.sv": "00127e197a2db1e4f7576e42d1335c686c55fc6127b96b63937b766478556f9d",
+    "source/src/protocol_core.sv": "81eeaf52bfa1f6239d2788875b9c8fc041ae8615ae923b9c64871c04ea56eb02"
+  },
+  "qualification_bindings": {
+    "layout/tt_um_shanebri_top.gds": "/final/gds/tt_um_shanebri_top.gds",
+    "layout/tt_um_shanebri_top.v": "/final/nl/tt_um_shanebri_top.nl.v",
+    "layout/tt_um_shanebri_top.lef": "/final/lef/tt_um_shanebri_top.lef",
+    "layout/tt_um_shanebri_top.sdc": "/final/sdc/tt_um_shanebri_top.sdc",
+    "implementation/tt_um_shanebri_top.nom.spef": "/final/spef/nom/tt_um_shanebri_top.nom.spef",
+    "evidence/extracted_state.json": "/21-openroad-stapostpnr/state_out.json",
+    "evidence/extraction_config.json": "/09-magic-spiceextraction/config.json",
+    "evidence/extraction_input.json": "/09-magic-spiceextraction/state_in.json",
+    "evidence/final_metrics.json": "/final/metrics.json",
+    "evidence/resolved_config.json": "/accepted_view/resolved.json",
+    "evidence/route_acceptance.json": "/00-pio-routeacceptance/qualification/manifest.json"
+  }
+}
