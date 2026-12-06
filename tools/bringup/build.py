@@ -62,6 +62,7 @@ def main(argv=None):
     p.add_argument('--out',type=Path,help='new output directory; never overwrites a build')
     p.add_argument('--check',action='store_true',help='check prerequisites only')
     p.add_argument('--packet-feeder', action='store_true', help='enable the autonomous two-slot packet interface')
+    p.add_argument('--engine-link', action='store_true', help='enable the Engine 0 RX to Engine 1 TX hardware link')
     a=p.parse_args(argv)
     if a.jobs<1: p.error('--jobs must be positive')
     try:
@@ -76,13 +77,15 @@ def main(argv=None):
         manifest.write_text(''.join(path.resolve().as_posix()+'\n' for path in inputs))
         command=[str(vivado),'-mode','batch','-notrace','-source',str(ROOT/'fpga/build_bringup.tcl'),
                  '-tclargs',str(manifest),str(a.jobs)]
-        if a.packet_feeder:
+        if a.engine_link:
+            command.extend((str(int(a.packet_feeder)), str(int(a.engine_link))))
+        elif a.packet_feeder:
             command.append('1')
         # Windows batch launch involves cmd.exe; reject shell metacharacters.
         if vivado.suffix.lower() in ('.bat','.cmd') and any(re.search(r'[&|<>^%!\r\n"]',s) for s in command):
             raise ValueError('Batch launcher paths must not contain shell metacharacters')
         record=dict(status='RUNNING',command=command,started=datetime.now(timezone.utc).isoformat(),
-                    packet_feeder=a.packet_feeder,
+                    packet_feeder=a.packet_feeder, engine_link=a.engine_link,
                     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                     sources_sha256={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest()
                                     for f in [*inputs,ROOT/'fpga/arty_bringup.xdc',ROOT/'fpga/build_bringup.tcl']})
@@ -98,8 +101,13 @@ def main(argv=None):
                 fixture.update(packet_feeder=True,expected_image_sha256=record['image_sha256'],capture=dict(mode='none'))
             (out/'fixture.json').write_text(json.dumps(fixture,indent=2)+'\n')
             print(f'Build passed. Program this file in Hardware Manager:\n{image}\n')
-            print('After programming, run:\n'+subprocess.list2cmdline([sys.executable,str(ROOT/'tools/bringup/run.py'),
-                  '--fixture',str(out/'fixture.json'),'--suite','smoke','--out',str(out/'smoke-001')]))
+            if a.engine_link:
+                trial = [str(ROOT/'tools/bringup/engine_link_demo.py'),
+                         '--port', a.port, '--out', str(out/'board-demo-001')]
+            else:
+                trial = [str(ROOT/'tools/bringup/run.py'), '--fixture', str(out/'fixture.json'),
+                         '--suite', 'smoke', '--out', str(out/'smoke-001')]
+            print('After programming, run:\n'+subprocess.list2cmdline([sys.executable, *trial]))
             print('Review timing_summary.rpt, check_timing.rpt, cdc.rpt and exceptions.rpt before board use.')
         except BaseException as exc:
             record.update(status='FAIL',error=str(exc)); raise

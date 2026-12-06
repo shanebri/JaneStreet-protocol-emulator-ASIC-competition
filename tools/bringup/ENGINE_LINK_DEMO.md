@@ -1,0 +1,40 @@
+# Engine-link demo on the Arty A7-100T
+
+Engine 0 sends twelve bytes on JA1 and samples them back from JA4. Its RX
+FIFO feeds Engine 1's TX FIFO through the enabled hardware link. Engine 1 sends
+the same bytes on JB1, and JA7 provides physical input readback. Each byte
+uses eight rising clock edges, least significant bit first. JA2 carries the
+ingress clock and JB2 carries the egress clock.
+
+1. Power the Arty off and disconnect any existing Pmod wiring. Connect two
+   passive jumpers, JA1 to JA4 and JB1 to JA7. Power the board using its normal
+   USB programming cable. An external logic analyzer is optional.
+2. Program the link-enabled `arty_bringup_top.bit` in Vivado Hardware
+   Manager. The build's `build.json` records the bitstream SHA-256.
+3. From this checkout, run the demo with the Arty's serial port and a new
+   output directory. Install the Python dependencies in
+   `tools/bringup/requirements.txt` if needed.
+
+   ```powershell
+   python tools/bringup/engine_link_demo.py --port COM3 --out .bringup/engine-link-board-01
+   ```
+
+The run records three captures. The first checks that both pins carry the
+ordered sequence `F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF`. The second holds
+Engine 1 stopped until both four-word link queues fill and Engine 0 blocks.
+The third starts Engine 1 and checks that Engine 0 resumes and all twelve
+bytes come out in order. The FPGA observer checks for zero host read and
+write strobes in each capture window. The runner also checks that both
+engines halt, both queues drain, and reset disables the link mode.
+
+Each capture contains binary samples, CSV, VCD and decoded JSON. `in0`
+and `in1` are the sampled JA4 and JA7 inputs. `out1` and `out4` are
+the matching clock signals. Samples are taken at 50 MHz. Open the VCD
+to view both buses and the host strobes on one time axis.
+
+To rebuild or run the same scenario through simulated UART and modeled jumpers:
+
+```powershell
+python tools/bringup/build.py --engine-link
+python tools/bringup/simulate.py --engine-link
+```

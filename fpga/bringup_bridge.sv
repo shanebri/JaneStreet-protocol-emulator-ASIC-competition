@@ -2,7 +2,8 @@
 // FPGA-only serial control plane. Core clock runs continuously at 50 MHz.
 // No retries, one command at a time. Bridge reset also resets the ASIC.
 module bringup_bridge #(parameter integer BIT_CYCLES=434, TRACE_DEPTH=8192,
-                       parameter integer FEEDER_ENABLED=0, FEEDER_TIMEOUT_CYCLES=500000)(
+                       parameter integer FEEDER_ENABLED=0, FEEDER_TIMEOUT_CYCLES=500000,
+                       parameter bit ENABLE_ENGINE_LINK=0)(
     input wire clk, reset, uart_rx,
     output wire uart_tx,
     input wire [1:0] dedicated_in,
@@ -58,7 +59,8 @@ module bringup_bridge #(parameter integer BIT_CYCLES=434, TRACE_DEPTH=8192,
     byte_nibble_host host(.clk(clk),.reset(reset|core_reset),.request(adapter_request),
         .write_data(adapter_write),.nibble_in(data[3:0]),.control(control),
         .nibble_out(nibble),.read_data(read_data),.done(done));
-    tt_um_shanebri_top emulator(.clk(clk),.rst_n(!(reset|core_reset)),.ena(enabled),
+    tt_um_shanebri_top #(.ENABLE_ENGINE_LINK(ENABLE_ENGINE_LINK))
+        emulator(.clk(clk),.rst_n(!(reset|core_reset)),.ena(enabled),
         .ui_in({dedicated_in,core_control}),.uio_in({protocol_pad,core_nibble}),
         .uio_out(data),.uio_oe(oe),.uo_out(dedicated_out));
     genvar p;

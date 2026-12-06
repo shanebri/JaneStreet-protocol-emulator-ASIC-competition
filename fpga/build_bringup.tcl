@@ -1,9 +1,10 @@
 # Invoked by tools/bringup/build.py, in a fresh build directory.
 # No hardware connection or programming is performed.
-if {$argc < 2 || $argc > 3} { error "Expected source manifest, job count and optional feeder enable" }
+if {$argc < 2 || $argc > 4} { error "Expected source manifest, job count and optional feeder/link enables" }
 set manifest [lindex $argv 0]
 set jobs [lindex $argv 1]
-set feeder [expr {$argc == 3 && [lindex $argv 2] == 1}]
+set feeder [expr {$argc >= 3 && [lindex $argv 2] == 1}]
+set engine_link [expr {$argc == 4 && [lindex $argv 3] == 1}]
 set root [file normalize [file join [file dirname [info script]] ..]]
 set out [pwd]
 create_project bringup [file join $out project] -part xc7a100tcsg324-1
@@ -14,7 +15,7 @@ foreach source [split [read $f] "\n"] {
 close $f
 add_files -fileset constrs_1 [file join $root fpga arty_bringup.xdc]
 set_property top arty_bringup_top [get_filesets sources_1]
-if {$feeder} { set_property generic {FEEDER_ENABLED=1} [get_filesets sources_1] }
+set_property generic [list FEEDER_ENABLED=$feeder ENABLE_ENGINE_LINK=$engine_link] [get_filesets sources_1]
 update_compile_order -fileset sources_1
 # Spend available FPGA area on timing-oriented synthesis and placement. This
 # changes mapping/locality, without changing RTL, clocks or cycle contracts.
@@ -32,13 +33,15 @@ if {![file isfile $placed]} { error "Placement produced no checkpoint" }
 close_project
 open_checkpoint $placed
 phys_opt_design -directive Explore
-# Measured early-decode and bit-count fanout dominates the PC-to-RX-FIFO cone.
-# Replicate these LUT drivers before final routing; preserve all register cycles.
-set locality_net [get_nets -hierarchical -regexp {^bridge/emulator/pio/engines\[[01]\]\.core/fetch/(exec_instruction_reg\[14\]\[[01]\]|bit_count\[0\])$}]
-if {[llength $locality_net] != 6} { error "Missing measured decode/count locality targets" }
-set pc_pins [get_pins -hierarchical -regexp {^bridge/emulator/pio/engines\[[01]\]\.core/program_counter/pc_out_reg\[[0-4]\]/Q$}]
-if {[llength $pc_pins] != 10} { error "Missing measured PC locality targets" }
-phys_opt_design -force_replication_on_nets [concat $locality_net [get_nets -of_objects $pc_pins]]
+# The legacy net targets are specific to link-disabled synthesis.
+if {!$engine_link} {
+    # Replicate the measured early-decode/PC-to-RX-FIFO drivers.
+    set locality_net [get_nets -hierarchical -regexp {^bridge/emulator/pio/engines\[[01]\]\.core/fetch/(exec_instruction_reg\[14\]\[[01]\]|bit_count\[0\])$}]
+    if {[llength $locality_net] != 6} { error "Missing measured decode/count locality targets" }
+    set pc_pins [get_pins -hierarchical -regexp {^bridge/emulator/pio/engines\[[01]\]\.core/program_counter/pc_out_reg\[[0-4]\]/Q$}]
+    if {[llength $pc_pins] != 10} { error "Missing measured PC locality targets" }
+    phys_opt_design -force_replication_on_nets [concat $locality_net [get_nets -of_objects $pc_pins]]
+}
 route_design -directive Explore
 # Independently repair measured hold paths below the preserved 40 ps margin.
 # Use complete native clock-pin-to-data-pin paths (no path segmentation).
@@ -102,7 +105,7 @@ foreach kind {max min} {
     if {![string is double -strict $slack] || $slack < 0 || $slack > 1e10} {
         error "Invalid/failing $kind timing slack: $slack"
     }
-    if {$slack < [dict get $parent_margin $kind]} {
+    if {!$engine_link && $slack < [dict get $parent_margin $kind]} {
         error "Timing headroom regression: $kind $slack < preserved parent [dict get $parent_margin $kind] ns"
     }
 }

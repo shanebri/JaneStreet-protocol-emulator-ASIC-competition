@@ -19,6 +19,7 @@ def main():
     mode.add_argument('--extended', action='store_true')
     mode.add_argument('--packet-feeder', action='store_true')
     mode.add_argument('--ps2', action='store_true', help='run the PS/2 firmware and bring-up checks')
+    mode.add_argument('--engine-link', action='store_true', help='run the engine-link demo with modeled jumpers')
     parser.add_argument('--out', type=Path, help='fresh simulation directory')
     parser.add_argument('--test-filter', help='explicit diagnostic subset, recorded in run.json')
     args=parser.parse_args()
@@ -34,7 +35,10 @@ def main():
     kind='feeder' if args.packet_feeder else ('extended' if args.extended else ('default-baud' if args.default_baud_link else 'smoke'))
     if args.ps2:
         kind='ps2'
-    modules = {'feeder': 'test_bringup_feeder', 'extended': 'test_bringup_extended', 'ps2': 'test_bringup_ps2'}
+    if args.engine_link:
+        kind='engine-link'
+    modules = {'feeder': 'test_bringup_feeder', 'extended': 'test_bringup_extended',
+               'ps2': 'test_bringup_ps2', 'engine-link': 'test_bringup_engine_link'}
     out=(args.out or ROOT/'test/sim_build'/('bringup-'+kind)/datetime.now().strftime('%Y%m%d-%H%M%S-%f')).resolve()
     out.mkdir(parents=True, exist_ok=False)
     (out/'.gitignore').write_text('*\n')
@@ -46,8 +50,8 @@ def main():
     try:
         runner=get_runner('icarus')
         runner.build(sources=sources, hdl_toplevel='bringup_bridge_tb',
-                     parameters={'BIT_CYCLES':cycles, 'TRACE_DEPTH':8192 if args.packet_feeder else (1024 if args.extended else 256),
-                                 'FEEDER_ENABLED':int(args.packet_feeder)},
+                     parameters={'BIT_CYCLES':cycles, 'TRACE_DEPTH':8192 if args.packet_feeder else (1024 if args.extended or args.engine_link else 256),
+                                 'FEEDER_ENABLED':int(args.packet_feeder), 'ENABLE_ENGINE_LINK':int(args.engine_link)},
                      build_args=['-Wall','-Wno-timescale'], build_dir=out,
                      timescale=('1ns','1ps'), always=True,log_file=out/'build.log')
         report=runner.test(hdl_toplevel='bringup_bridge_tb',
@@ -74,7 +78,7 @@ def main():
     finally:
         metadata['finished']=datetime.now(timezone.utc).isoformat()
         (out/'run.json').write_text(json.dumps(metadata,indent=2)+'\n')
-        if (out/'results.xml').exists() and not args.ps2:
+        if (out/'results.xml').exists() and not (args.ps2 or args.engine_link):
             name='bringup-feeder.xml' if args.packet_feeder else ('bringup-extended.xml' if args.extended else ('bringup-default-baud.xml' if args.default_baud_link else 'bringup-serial.xml'))
             shutil.copy2(out/'results.xml',ROOT/'test'/name)
 
