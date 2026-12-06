@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   publish:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -27,3 +27,35 @@ jobs:
             qualified-gds/
             releases/engine-link-20261202/manifest.json
           if-no-files-found: error
+      - name: Package the qualified views for Tiny Tapeout
+        uses: TinyTapeout/tt-gds-action/custom_gds@ttihp27a
+        with:
+          pdk: ihp-sg13cmos5l
+          top_module: tt_um_shanebri_top
+          gds_path: qualified-gds/tt_um_shanebri_top.gds
+          lef_path: qualified-gds/tt_um_shanebri_top.lef
+          verilog_path: qualified-gds/tt_um_shanebri_top.v
+
+  precheck:
+    needs: publish
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run Tiny Tapeout precheck on the submission artifact
+        uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
+      - name: Verify the prechecked views match the qualified release
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path('releases/engine-link-20261202/manifest.json').read_text())
+          for extension in ('gds', 'lef', 'v'):
+              name = f'tt_um_shanebri_top.{extension}'
+              actual = hashlib.sha256((Path('tt_submission') / name).read_bytes()).hexdigest()
+              expected = manifest['files_sha256'][f'layout/{name}']
+              if actual != expected:
+                  raise SystemExit(f'Submission hash mismatch for {name}: {actual} != {expected}')
+              print(f'{name} SHA-256 {actual}')
+          PY
