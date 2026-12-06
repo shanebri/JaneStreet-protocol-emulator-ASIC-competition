@@ -38,3 +38,32 @@ To rebuild or run the same scenario through simulated UART and modeled jumpers:
 python tools/bringup/build.py --engine-link
 python tools/bringup/simulate.py --engine-link
 ```
+
+## December 5, 2026 board result
+
+**PASS** on the Arty A7-100T with the two jumpers above. Vivado 2026.1
+programmed the XC7A100T over JTAG and reported DONE high and zero
+configuration CRC errors. The runner used COM3 at 115200 baud, confirmed
+bridge protocol 2 and PIO revision `0x21`, and read back the link enable.
+
+| Check | Observed result |
+| --- | --- |
+| Both engines started together | JA4 and JA7 each carried all twelve bytes, `F4` through `FF`, in order. |
+| Engine 1 held stopped | JA4 carried the first nine bytes and JA7 had no frames. Engine 0 RX and Engine 1 TX each held four words, and Engine 0 reported a stall. |
+| Engine 1 started after the stall | JA4 carried the final three bytes, `FD FE FF`. JA7 carried all twelve bytes in their original order. |
+| Host idle during forwarding | Zero host read or write strobes in each of the three 1,024-sample captures. |
+| End state and reset | Both engines halted without faults, FIFO levels and debug flags were zero, and reset returned the link mode to disabled. |
+
+The first egress clock edge followed the first ingress clock edge by 70
+samples (1.40 µs) in the simultaneous-start capture. This is the measured
+frame-to-frame delay for this firmware and loopback wiring. The three
+captures use the Arty's 50 MHz digital pin observer.
+
+The run used demo source `c7be8416c4b8223c8a866caced2bbd49c0bf22c4` and
+bitstream SHA-256
+`f00114895cfe9952f4775182b7af40620c4e8ba38c7f448283bc408d8f61113e`.
+The project workspace stores the run in
+`.bringup/engine-link-demo-20261205/board-20261205-01/`.
+Its `board-receipt.json` records programming and runner results, an
+independent decode of all three binary traces, and hashes for the retained
+JTAG log and binary, CSV, VCD, and JSON capture files.
