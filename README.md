@@ -23,6 +23,10 @@ their meaning. The [dual-PIO extension](docs/dual_pio.md) adds engine selection,
 ownership and group control while retaining VERSION=0x21. FIFO joining, fractional
 clock division and external DMA are not implemented.
 
+[Qualified ASIC release](releases/engine-link-20261202/README.md) ·
+[Arty engine-link results](tools/bringup/ENGINE_LINK_DEMO.md#december-5-2026-board-result) ·
+[PS/2 board results](docs/ps2.md#december-1-2026-board-results)
+
 ## Run the firmware UART demo
 
 Load [uart_v0.hex](examples/uart_v0.hex), configure `DIVIDER=31`,
@@ -69,7 +73,9 @@ covering UART, SPI, 100 kHz I2C and dual-engine operation.
 
 The opt-in [autonomous FPGA packet feeder](docs/fpga_packet_feeder.md) uploads
 complete USB logical-line scripts and feeds both PIO engines without PC service
-after launch. Its routed FPGA image is built; physical validation is pending.
+after launch. The validated Arty image sent two overlapping streams while the
+PC stayed idle. The [USB SETUP/ACK bench](docs/usb_ls_setup_ack.md) has a separate
+opt-in build.
 
 ```sh
 python tools/pioasm.py examples/uart_v0.asm
@@ -129,9 +135,9 @@ and protocol pins against both RTL and the generated gate netlist. FPGA bring-up
 exercises the host and firmware with physical protocol peers.
 [Verification instructions](test/README.md) · [Qualification results](docs/project_status.md)
 
-The active layout on the engine-link release branch is the qualified
-December 2, 2026 GDS. Its six approved timing floors come from the fixed CI
-reference `bb7c5ef`. [Exact release archive and verification](releases/engine-link-20261202/README.md).
+The active December 2, 2026 engine-link layout passed its six approved timing
+floors, 42 exact-netlist gate tests, and Tiny Tapeout precheck for the March
+shuttle. [Exact release archive and verification](releases/engine-link-20261202/README.md).
 
 The prior submission candidate `7dd05b6f512b63e2fd21dde00664d5fe303819ca` passed the
 CMOS5L GDS build, all-corner timing and electrical checks, the pinned Tiny
@@ -141,8 +147,9 @@ Tapeout precheck, and all 39 functional gate-level tests.
 [Precheck](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200977) ·
 [Gate tests](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200862)
 
-Before submitting, rerun precheck on the release GDS with the March shuttle
-action and link its result. [March shuttle precheck](https://github.com/TinyTapeout/tt-gds-action/blob/ttihp27a/precheck/action.yml)
+The [release workflow](.github/workflows/gds.yaml) packages the archived views
+with the March shuttle action and checks their hashes after precheck. See the
+[release runs](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/workflows/gds.yaml) for the submission artifact.
 
 Codex assisted with comparing the shuttle configuration and drafting the
 submission documentation. The timing-closure work plan records how AI was

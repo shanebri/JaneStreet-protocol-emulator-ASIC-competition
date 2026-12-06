@@ -1,9 +1,9 @@
 # Project status and qualification
 
-## Active ASIC release on the engine-link release branch
+## Active ASIC release
 
 The December 2, 2026 Engine 0 RX to Engine 1 TX GDS is the qualified layout
-selected on this branch. The original CI release's six setup and hold
+selected for submission. The original CI release's six setup and hold
 margins are the approved floors. The repaired layout passes each floor
 at 50 MHz and completes the full local physical and functional qualification.
 [Active artifact and verification](../releases/engine-link-20261202/README.md),

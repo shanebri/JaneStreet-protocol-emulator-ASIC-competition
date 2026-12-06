@@ -26,6 +26,9 @@ jobs:
       - name: Run tests
         run: python test/run.py
 
+      - name: Run the link-enabled RTL regression
+        run: python test/run.py --engine-link
+
       - name: Compare the Python ISA reference against RTL
         run: python test/run.py --isa-reference
 
@@ -37,6 +40,7 @@ jobs:
           python tools/bringup/simulate.py --extended
           python tools/bringup/simulate.py --packet-feeder
           python tools/bringup/simulate.py --ps2
+          python tools/bringup/simulate.py --engine-link
 
       - name: Test Summary
         uses: test-summary/action@v2.4
@@ -44,11 +48,13 @@ jobs:
           paths: |
             test/results.xml
             test/sim_build/isa_reference/results.xml
+            test/sim_build/engine_link_rtl/results.xml
             test/bringup-serial.xml
             test/bringup-default-baud.xml
             test/bringup-extended.xml
             test/bringup-feeder.xml
             test/sim_build/bringup-ps2/**/results.xml
+            test/sim_build/bringup-engine-link/**/results.xml
         if: always()
 
       - name: upload waveform and test results
@@ -61,6 +67,8 @@ jobs:
             test/results.xml
             test/sim_build/isa_reference/results.xml
             test/sim_build/isa_reference/tb.fst
+            test/sim_build/engine_link_rtl/results.xml
+            test/sim_build/engine_link_rtl/tb.fst
             test/output/*
             test/bringup-serial.xml
             test/bringup-default-baud.xml

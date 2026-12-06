@@ -57,6 +57,41 @@ along with the raw USB command traffic. Check `manifest.json` for the
 functional result. The board run uses digital FIFO and pin readback, so it can
 run without a scope.
 
+## December 1, 2026 board results
+
+**PASS, 24 of 24 frame checks** on the Arty A7-100T with a Nano 33 IoT. The
+runner read back all 32 instructions on each engine before testing.
+
+| Engine | Valid RX words (including recovery) | Bad parity rejected | Bad stop rejected | Bad start rejected | Recovery after rejection |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 8/8 | 2/2 | 1/1 | 1/1 | 4/4 |
+| 1 | 8/8 | 2/2 | 1/1 | 1/1 | 4/4 |
+
+Both engines received `00 FF 55 AA 1C F0 01 80` in order as zero-extended
+32-bit words. For each malformed frame the RX FIFO stayed empty and the IRQ
+byte reported `0x01` for parity, `0x02` for stop, or `0x04` for start.
+The next valid frame arrived with the IRQ clear. DATA and CLK read high with
+the Arty outputs released after every frame.
+
+Windows identified the Arty on `COM3` (FTDI `0403:6010`) and the Nano on
+`COM4` (Arduino `2341:8057`). During initial preflight, the Arty reply failed
+bridge packet validation and the Nano identified itself as the SPI peer.
+Vivado loaded the preserved `20261101-v2-18` bitstream over JTAG and the Arduino
+uploader verified the PS/2 firmware after writing it to the Nano. Before sending
+any frames, the Arty reported bridge protocol 2 and PIO revision `0x21`,
+JC1 and JC2 both read high with their drivers released, and the Nano returned
+`PIO_PS2_NANO_V1`.
+
+The Arty image SHA-256 was
+`624e969ab52f0a32527cfea3c4c325e51bf328d14dce2d9d64d0fa7bdac271e9`.
+Offline analysis verified the run bundle and all 782 Arty command/reply pairs.
+The Nano log matched all 24 frame commands and acknowledgments. This run
+scored digital readback. FIFO overflow and truncated-frame recovery are
+covered by the simulation cases below.
+[Per-frame results](board_evidence/ps2_frames_20261201.jsonl).
+
+## Simulation checks
+
 Run the pre-board simulation with cocotb installed and Icarus on PATH. It
 replays the functional cases and checks two additional cases on each engine.
 Five valid frames with no host reads retain the first four bytes in order,

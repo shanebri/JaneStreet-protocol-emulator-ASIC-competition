@@ -57,7 +57,9 @@ bridge protocol 2 and PIO revision `0x21`, and read back the link enable.
 The first egress clock edge followed the first ingress clock edge by 70
 samples (1.40 µs) in the simultaneous-start capture. This is the measured
 frame-to-frame delay for this firmware and loopback wiring. The three
-captures use the Arty's 50 MHz digital pin observer.
+captures use the Arty's 50 MHz digital pin observer. The saved
+[forwarding waveform](../../docs/board_evidence/engine_link_forwarding_20261205.vcd)
+shows both sampled inputs and the host strobes.
 
 The run used demo source `c7be8416c4b8223c8a866caced2bbd49c0bf22c4` and
 bitstream SHA-256
