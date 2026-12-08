@@ -2,7 +2,7 @@
 import random
 import cocotb
 from cocotb.utils import get_sim_time
-from test import Host
+from test import EXPECTED_VERSION, Host
 from i2c_driver import I2C, Result, bits_command, read_command, START, STOP, write_command
 from i2c_model import Bus
 
@@ -73,7 +73,7 @@ async def i2c_busy_clear_timeout_abort_and_recovery(dut):
         bus.stretches[bus.falls+1]=10_000_000
         assert (await i.transfer(0x48,b"x")).status=="timeout"
         assert int(dut.uio_oe.value)&0xf0==0
-        assert await h.read(15)==0x21  # host still accessible
+        assert await h.read(15)==EXPECTED_VERSION  # host still accessible
         bus.release_at=0; await i.configure(400_000)
         assert (await i.transfer(0x48,b"\xaa")).status=="success"
     finally: bus.close()
@@ -142,7 +142,7 @@ async def i2c_reset_mid_byte_and_permanent_scl_clear_rejected(dut):
         assert (await i.transfer(0x48,b'\x55')).status=='bus_busy'
         assert (await i.bus_clear()).status=='bus_clear_failed'
         assert int(dut.uio_oe.value)&0xf0==0
-        assert await h.read(15)==0x21
+        assert await h.read(15)==EXPECTED_VERSION
         bus.stuck_scl=False
         await i.configure(400_000)
         assert (await i.transfer(0x48,read=2)).data==b'\x12\x34'

@@ -6,7 +6,8 @@ from cocotb.triggers import Timer
 from cocotb.utils import get_sim_time
 from test import (Host, ROOT, DATA_BYTES, CTRL, STATUS, PC, IRQ, DEBUG, INPUT,
                   IM_ADDR, IM_LO, IM_HI, DATA_ADDR, X, Y, OSR, ISR, PINS,
-                  TX, RX, SHIFT, EXEC, PINCTRL, DIVIDER, LEVEL, check_frames)
+                  TX, RX, SHIFT, EXEC, PINCTRL, DIVIDER, LEVEL, IMEM_DEPTH,
+                  EXPECTED_VERSION, check_frames)
 from test_pio21 import route
 from i2c_driver import I2C, Result
 from i2c_model import Bus
@@ -29,7 +30,7 @@ async def setup(h, engine, program, *, base=0, divider=1):
 async def dual_discovery_and_banked_transactions(dut):
     h = Host(dut)
     await h.reset()
-    assert await h.read(15) == 0x21
+    assert await h.read(15) == EXPECTED_VERSION
     assert await h.read_word(CAPS) == 0x50490102
     assert await h.read_word(GLOBAL) == 0x1010
     assert await h.read_word(OWNER) == 0
@@ -37,7 +38,7 @@ async def dual_discovery_and_banked_transactions(dut):
     await select(h, 1)
     await select(h, 255)  # Invalid values do not alias bit zero.
     assert await h.read_word(SELECTED) == 1
-    assert await h.read(15) == 0x21
+    assert await h.read(15) == EXPECTED_VERSION
     rng = random.Random(2201)
     for _ in range(12):
         words = [rng.getrandbits(32), rng.getrandbits(32)]
@@ -72,7 +73,7 @@ async def dual_discovery_and_banked_transactions(dut):
     for e in (1, 0):
         await select(h, e)
         await h.write(IM_HI, 0xa0 + e, held=3)
-        assert await h.read(IM_ADDR) == 0
+        assert await h.read(IM_ADDR) == 32 % IMEM_DEPTH
         assert await h.read_instruction(31) == ((0xa0+e) << 8) | (0x31+e)
     # All common read-only registers ignore commits; GROUP reads zero.
     for address in (CAPS, GLOBAL, SELECTED):

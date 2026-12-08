@@ -2,6 +2,8 @@
 
 Usage: python tools/pioasm.py examples/uart_v0.asm
 Labels and [delay] are supported; optional side-set is written `side 0/1`.
+With --imem64, labels use absolute addresses and JMP stays in its 32-word page.
+Numeric JMP operands are encoded page offsets (0–31). Output starts at --origin.
 """
 import argparse
 import re
@@ -26,7 +28,10 @@ def encode(op, arg=0, delay=0, side=None, sideset=False):
     return (op << 13) | (field << 8) | arg
 
 
-def assemble(text):
+def assemble(text, *, imem64=False, origin=0):
+    depth = 64 if imem64 else 32
+    if not 0 <= origin < depth:
+        raise ValueError(f"origin must be in 0..{depth - 1}")
     labels, lines = {}, []
     sideset = False
     for line in text.splitlines():
@@ -42,14 +47,14 @@ def assemble(text):
             line = line[label_match.end():]
             if label in labels:
                 raise ValueError(f"duplicate label: {label}")
-            labels[label] = len(lines)
+            labels[label] = origin + len(lines)
             line = line.strip()
         if line:
             lines.append(line)
-    if len(lines) > 32:
-        raise ValueError("program exceeds 32 words")
+    if origin + len(lines) > depth:
+        raise ValueError(f"program exceeds {depth} words")
     words = []
-    for line in lines:
+    for address, line in enumerate(lines, origin):
         original = line
         try:
             delay = 0
@@ -73,8 +78,16 @@ def assemble(text):
             elif mnemonic == "jmp":
                 assert len(operands) in (1, 2)
                 condition = CONDS[operands[0]] if len(operands) == 2 else 0
-                target = labels[operands[-1]] if operands[-1] in labels else int(operands[-1], 0)
-                assert 0 <= target < 32
+                operand = operands[-1]
+                if operand in labels:
+                    target = labels[operand]
+                    assert 0 <= target < depth
+                    if target // 32 != address // 32:
+                        raise ValueError(f"JMP from {address} to {operand} ({target}) crosses a 32-word page")
+                    target %= 32
+                else:
+                    target = int(operand, 0)
+                    assert 0 <= target < 32
                 op, arg = 0, (condition << 5) | target
             elif mnemonic == "wait":
                 assert len(operands) == 3
@@ -116,7 +129,8 @@ def assemble(text):
                 raise ValueError("unknown mnemonic")
             words.append(encode(op, arg, delay, side, sideset))
         except (AssertionError, KeyError, ValueError) as exc:
-            raise ValueError(f"invalid instruction: {original}") from exc
+            detail = f" ({exc})" if isinstance(exc, ValueError) and str(exc) else ""
+            raise ValueError(f"invalid instruction: {original}{detail}") from exc
     return words
 
 
@@ -124,9 +138,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("-o", "--output", type=Path)
+    parser.add_argument("--imem64", action="store_true", help="assemble for 64-word instruction memory")
+    parser.add_argument("--origin", type=lambda value: int(value, 0), default=0,
+                        help="load address of the first emitted word")
     args = parser.parse_args()
     output = args.output or args.source.with_suffix(".hex")
-    output.write_text("".join(f"{word:04X}\n" for word in assemble(args.source.read_text())))
+    words = assemble(args.source.read_text(), imem64=args.imem64, origin=args.origin)
+    output.write_text("".join(f"{word:04X}\n" for word in words))
     print(output)
 
 

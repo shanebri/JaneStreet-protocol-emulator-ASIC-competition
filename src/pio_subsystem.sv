@@ -1,7 +1,8 @@
 `default_nettype none
 // Two independent execution/memory banks behind the existing byte transport.
 module pio_subsystem #(
-    parameter bit ENABLE_ENGINE_LINK = 1'b0
+    parameter bit ENABLE_ENGINE_LINK = 1'b0,
+    parameter int IMEM_ADDR_W = 5
 ) (
     input wire clk, rst_n, enable,
     input wire [3:0] host_address,
@@ -74,7 +75,7 @@ module pio_subsystem #(
         wire [15:0] imem_read_data, imem_write_data;
         wire [31:0] core_selected_data;
         reg [31:0] bank_selected_data;
-        wire [4:0] imem_address;
+        wire [IMEM_ADDR_W-1:0] imem_address;
         wire imem_write, snapshot_read;
         wire [5:0] local_control;
         wire [5:0] group_control =
@@ -99,7 +100,7 @@ module pio_subsystem #(
                 default: ;
             endcase
         end
-        pio_host_bank bank (.clk(clk), .rst_n(rst_n), .running(running[e]),
+        pio_host_bank #(.IMEM_ADDR_W(IMEM_ADDR_W)) bank (.clk(clk), .rst_n(rst_n), .running(running[e]),
             .address(host_address), .write_en(byte_write), .read_en(byte_read),
             .write_data(host_write_data), .core_read_data(core_read_data),
             .imem_read_data(imem_read_data), .selected_data(bank_selected_data),
@@ -108,7 +109,7 @@ module pio_subsystem #(
             .data_address(data_address[e]), .word_write(word_write[e]),
             .snapshot_read(snapshot_read), .write_word(write_word[e]),
             .control_command(local_control));
-        protocol_core core (.clk(clk), .rst_n(rst_n), .enable(enable),
+        protocol_core #(.IMEM_ADDR_W(IMEM_ADDR_W)) core (.clk(clk), .rst_n(rst_n), .enable(enable),
             .host_address(host_address), .host_write_en(byte_write), .host_write_data(host_write_data),
             .host_read_data(core_read_data), .pins_sync(synchronized), .filtered(qualified),
             .control_command(local_control | group_control),

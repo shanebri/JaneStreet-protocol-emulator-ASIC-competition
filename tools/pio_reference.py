@@ -1,8 +1,9 @@
-"""Independent executable specification of the dual PIO 0x21 digital ISA.
+"""Independent executable specification of the dual PIO digital ISA.
 
 The contracts in docs/isa.md, docs/info.md and docs/dual_pio.md define the
 expected results. This module only uses the Python standard library. It can
 run a single Engine at the byte/word boundary or a Chip from pin samples.
+Pass imem_addr_w=6 to model the 0x22 candidate in docs/imem64_feasibility.md.
 """
 
 from collections import deque
@@ -108,7 +109,8 @@ CONFIG = {
 class Engine:
     """One engine. Directions and open drain use physical output bits 8–11."""
 
-    imem: list[int | None] = field(default_factory=lambda: [None] * 32)
+    imem: list[int | None] = field(default_factory=list)
+    imem_addr_w: int = field(default=5, kw_only=True)
     pc: int = 0
     running: bool = False
     fault: bool = False
@@ -136,6 +138,21 @@ class Engine:
     tx: deque[int] = field(default_factory=deque)
     rx: deque[int] = field(default_factory=deque)
     last_attempt: tuple[Instruction, bool, Outcome] | None = field(default=None, init=False)
+
+    def __post_init__(self):
+        if self.imem_addr_w not in (5, 6):
+            raise ValueError("imem_addr_w must be 5 or 6")
+        if not self.imem:
+            self.imem = [None] * (1 << self.imem_addr_w)
+        elif len(self.imem) != 1 << self.imem_addr_w:
+            raise ValueError("imem length must match imem_addr_w")
+
+    @property
+    def imem_mask(self):
+        return (1 << self.imem_addr_w) - 1
+
+    def _exec_address(self, low, high):
+        return bits(self.execctrl, low, 5) | (bits(self.execctrl, high, self.imem_addr_w - 5) << 5)
 
     def read_imem(self, address):
         word = self.imem[address]
@@ -198,7 +215,7 @@ class Engine:
         elif dest in (1, 2):
             effects.registers["x" if dest == 1 else "y"] = value
         elif dest == 5:
-            effects.target = value & 31
+            effects.target = value & self.imem_mask
         elif dest == 6:
             effects.registers.update(isr=value, in_count=width if op == Op.OUT else 0)
         elif op == Op.MOV and dest == 7:
@@ -229,7 +246,7 @@ class Engine:
                 conditions = (True, self.x == 0, self.x != 0, self.y == 0, self.y != 0,
                               self.x != self.y, bits(inputs, jump, 1), not osr_empty)
                 if conditions[selector]:
-                    result.target = operand
+                    result.target = (self.pc & ~31) | operand
                 if selector in (2, 4):
                     name = "x" if selector == 2 else "y"
                     result.registers[name] = (getattr(self, name) - 1) & U32
@@ -331,7 +348,7 @@ class Engine:
                 self.directions = 0
         elif control & START:
             self.running, self.fault = True, False
-            self.pc = bits(self.execctrl, 10, 5)
+            self.pc = self._exec_address(10, 18)
             self.x = self.y = self.isr = self.osr = 0
             self.out_count, self.in_count = 32, 0
             self.divider_left = self.delay_left = 0
@@ -363,8 +380,9 @@ class Engine:
                             if effects.target is not None:
                                 self.pc = effects.target
                             elif not injected:
-                                top, bottom = bits(self.execctrl, 5, 5), self.execctrl & 31
-                                self.pc = bottom if self.pc == top else (self.pc + 1) & 31
+                                top = self._exec_address(5, 17)
+                                bottom = self._exec_address(0, 16)
+                                self.pc = bottom if self.pc == top else (self.pc + 1) & self.imem_mask
                             self.pending_exec = effects.inject
                             self.irq_waiting = False
                             self.delay_left = instruction.delay
@@ -372,6 +390,8 @@ class Engine:
 
         if not was_running and selector in CONFIG:
             name, mask = CONFIG[selector]
+            if name == "execctrl" and self.imem_addr_w == 6:
+                mask = 0x7ffff
             setattr(self, name, ((value & mask) or 1) if name == "divider" else value & mask)
             if name == "osr":
                 self.out_count = 0
@@ -458,7 +478,8 @@ class Pins:
 class Chip:
     """Dual-engine PIO, shared input qualification, host transport and pad boundary."""
 
-    engines: tuple[Engine, Engine] = field(default_factory=lambda: (Engine(), Engine()))
+    engines: tuple[Engine, Engine] | None = None
+    imem_addr_w: int = field(default=5, kw_only=True)
     banks: tuple[Bank, Bank] = field(default_factory=lambda: (Bank(), Bank()))
     selected: int = 0
     owner: int = 0
@@ -467,6 +488,12 @@ class Chip:
     qualified: int = 0
     _input_delay: int = 0
     _history: deque[int] = field(default_factory=lambda: deque([0] * 4, maxlen=4))
+
+    def __post_init__(self):
+        if self.engines is None:
+            self.engines = (Engine(imem_addr_w=self.imem_addr_w), Engine(imem_addr_w=self.imem_addr_w))
+        elif any(engine.imem_addr_w != self.imem_addr_w for engine in self.engines):
+            raise ValueError("engine widths must match imem_addr_w")
 
     def inputs(self, index):
         mask = self.engines[index].filter_enable << 2
@@ -495,7 +522,10 @@ class Chip:
     def step(self, ui: int = 0, uio: int = 0, *, ena: bool = True, rst_n: bool = True) -> Pins:
         """Sample external pins at a rising edge and return settled output pins."""
         if not rst_n:
-            self.__init__(engines=(Engine(imem=self.engines[0].imem), Engine(imem=self.engines[1].imem)))
+            a, b = self.engines
+            self.__init__(imem_addr_w=self.imem_addr_w,
+                          engines=(Engine(imem=a.imem, imem_addr_w=self.imem_addr_w),
+                                   Engine(imem=b.imem, imem_addr_w=self.imem_addr_w)))
             return self.pins(ui, ena=ena, rst_n=rst_n)
 
         index = self.selected
@@ -517,7 +547,7 @@ class Chip:
                     events[index]["rx_read"] = bank.selector == 9
                 return bits(bank.snapshot, DATA_BYTES.index(address) * 8, 8)
             return {8: engine.pc, 11: engine.levels, 12: engine.irq, 13: engine.debug,
-                    14: self.inputs(index), 15: 0x21}.get(address, 0)
+                    14: self.inputs(index), 15: 0x22 if self.imem_addr_w == 6 else 0x21}.get(address, 0)
 
         if ena:
             byte = self.transport.step(ui, uio & 15, read_byte)
@@ -526,12 +556,12 @@ class Chip:
                 if address == 0:
                     events[index]["control"] = byte
                 elif address == 2:
-                    bank.imem_address = byte & 31
+                    bank.imem_address = byte & engine.imem_mask
                 elif address == 3 and not engine.running:
                     bank.imem_low = byte
                 elif address == 4 and not engine.running:
                     engine.imem[bank.imem_address] = bank.imem_low | (byte << 8)
-                    bank.imem_address = (bank.imem_address + 1) & 31
+                    bank.imem_address = (bank.imem_address + 1) & engine.imem_mask
                 elif address == 5:
                     bank.selector = byte
                 elif address in DATA_BYTES[:-1]:

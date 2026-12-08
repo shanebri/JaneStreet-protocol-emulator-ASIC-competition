@@ -18,6 +18,10 @@ ifeq ($(ENGINE_LINK),yes)
 SIM_BUILD = sim_build/engine_link_make
 COMPILE_ARGS += -DENGINE_LINK_RTL
 endif
+ifeq ($(IMEM64),yes)
+SIM_BUILD = sim_build/imem64$(if $(filter yes,$(ENGINE_LINK)),_engine_link)_make
+COMPILE_ARGS += -DIMEM64_RTL
+endif
 
 else
 
@@ -47,6 +51,13 @@ TOPLEVEL = tb
 COCOTB_TEST_MODULES = test,test_pio21,test_i2c,test_dual_pio
 ifeq ($(ENGINE_LINK),yes)
 COCOTB_TEST_MODULES := $(COCOTB_TEST_MODULES),test_engine_link
+endif
+export PIO_IMEM_ADDR_W := $(if $(filter yes,$(IMEM64)),6,5)
+ifeq ($(IMEM64),yes)
+COCOTB_TEST_MODULES := $(COCOTB_TEST_MODULES),test_imem64
+ifeq ($(ENGINE_LINK),yes)
+COCOTB_TEST_MODULES := $(COCOTB_TEST_MODULES),test_imem64_link
+endif
 endif
 
 # include cocotb's make rules to take care of the simulator setup

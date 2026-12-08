@@ -1,7 +1,9 @@
 `default_nettype none
 // One context per engine. Complete byte intent enters here. All stored context
 // has a dominant synchronous reset; the core locally guards unreset IMEM writes.
-module pio_host_bank (
+module pio_host_bank #(
+    parameter int IMEM_ADDR_W = 5
+) (
     input wire clk, rst_n, running,
     input wire [3:0] address,
     input wire write_en, read_en,
@@ -9,7 +11,7 @@ module pio_host_bank (
     input wire [15:0] imem_read_data,
     input wire [31:0] selected_data,
     output reg [7:0] read_data,
-    output reg [4:0] imem_address,
+    output reg [IMEM_ADDR_W-1:0] imem_address,
     output wire imem_write,
     output wire [15:0] imem_write_data,
     output reg [7:0] data_address,
@@ -30,7 +32,7 @@ module pio_host_bank (
         read_data = core_read_data;
         case (address)
             0: read_data = 0;
-            2: read_data = {3'd0, imem_address};
+            2: read_data = {{(8-IMEM_ADDR_W){1'b0}}, imem_address};
             3: read_data = imem_read_data[7:0];
             4: read_data = imem_read_data[15:8];
             5: read_data = data_address;
@@ -38,7 +40,7 @@ module pio_host_bank (
             7: read_data = data_snapshot[15:8];
             9: read_data = data_snapshot[23:16];
             10: read_data = data_snapshot[31:24];
-            15: read_data = 8'h21;
+            15: read_data = IMEM_ADDR_W == 6 ? 8'h22 : 8'h21;
             default: ;
         endcase
     end
@@ -50,7 +52,7 @@ module pio_host_bank (
             if (snapshot_read) data_snapshot <= selected_data;
             if (write_en) begin
                 case (address)
-                    2: imem_address <= write_data[4:0];
+                    2: imem_address <= write_data[IMEM_ADDR_W-1:0];
                     3: if (!running) imem_low <= write_data;
                     4: if (!running) imem_address <= imem_address + 1'b1;
                     5: data_address <= write_data;

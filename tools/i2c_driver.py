@@ -1,4 +1,4 @@
-"""PIO 0x21 FIFO I2C driver. The transport owns synchronous nibble handshakes.
+"""PIO 0x21/0x22 FIFO I2C driver. The transport owns synchronous nibble handshakes.
 
 Async ByteTransport implementations supply read(address), write(address, byte).
 No live pad writes occur during transfers. A monotonic deadline covers every
@@ -71,8 +71,8 @@ class I2C:
     async def configure(self, rate=100_000, sda=SDA_PAD, scl=SCL_PAD):
         if rate not in DIVIDERS or not 0 <= sda < 4 or not 0 <= scl < 4 or sda == scl:
             raise ValueError("unsupported rate or pad assignment")
-        if await self.io.read(15) != VERSION:
-            raise RuntimeError("PIO host transport revision 0x21 required")
+        if await self.io.read(15) not in (VERSION, 0x22):
+            raise RuntimeError("PIO host transport revision 0x21 or 0x22 required")
         self.sda, self.scl = sda, scl
         await self.io.write(CTRL, 2 | 4 | 8)
         source = (Path(__file__).resolve().parents[1] / "examples/i2c.asm").read_text()
