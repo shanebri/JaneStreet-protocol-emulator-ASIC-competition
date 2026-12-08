@@ -110,4 +110,61 @@ Results are recorded below as they arrive.
 
 ## 6. Results
 
-Pending.
+### RTL (commit `d15b81b`, Codex; reviewed by Claude)
+
+`IMEM_ADDR_W` threads from `tt_um_shanebri_top` to the PC, fetch, host bank and
+core. Yosys proves `IMEM_ADDR_W=5` + link equivalent to `a000486` + link
+(6,527 of 6,527 points). Windows Icarus 13 / cocotb 2.0.1:
+
+| Suite | Pass | Fail |
+| --- | ---: | ---: |
+| default (`test/run.py`) | 39 cocotb + 6 RTL benches + 72 Python | 0 |
+| `--engine-link` | 42 | 0 |
+| `--isa-reference` | 9 | 0 |
+| `--imem64 --engine-link` | 49 | 0 |
+| assembler/model unit tests | 7 | 0 |
+
+### Matched diagnostic routes (2026-12-08)
+
+Same parent configuration and flow (`tools/timing/imem_trial.py`), link enabled,
+fresh synthesis and route; no ECO repair. These are diagnostic screens, not
+qualified layouts. Runs retained in WSL at
+`/home/shane/imem_runs/pio-imem64-20261208-125047/`.
+
+The candidate's final DRT pass inserted three antenna diodes on
+`engines[0].core.tx_fifo.words[1][10]`, which the strict finalization audit
+rejects. `candidate_diag02` was rerun with the opt-in diagnostic allowance
+(`PIO_ALLOW_FINAL_ANTENNA_DIODES=1`) that accepts only diodes on existing nets.
+
+| Corner / check | Control (32 words) | Candidate (64 words) | Floor |
+| --- | ---: | ---: | ---: |
+| Slow setup | -1.595105 | -0.345343 | 0.303434 |
+| Slow hold | 0.644590 | 0.645935 | 0.373120 |
+| Typical setup | 4.902923 | 5.717080 | 6.120987 |
+| Typical hold | 0.304243 | 0.314363 | 0.145750 |
+| Fast setup | 8.803429 | 9.340563 | 9.516462 |
+| Fast hold | 0.112267 | 0.120830 | 0.012811 |
+| Slow reg-to-reg setup | 1.541805 | 0.820529 | (inside slow setup) |
+| Slew / cap / fanout violations (slow) | 22 / 0 / 10 | 24 / 1 / 16 | 0 |
+| Std-cell area um2 / utilization | 375,510 / 31.1% | 507,823 / 42.0% | |
+| Sequential cells | 2,422 | 3,448 | |
+
+State hashes: control `fa56d14fb1873a9545107c3d636d496932da80f187f5facb91deac9acb12d628`,
+candidate `da9e9c088938c5cd1ced1341a41f2cdfc05807ec633b34a02eaba116dcf8974f`.
+The control reproduces the December 2 unrepaired linked route (-1.648745 slow
+setup) to within routing variation.
+
+An independent OpenSTA session (Claude, `sta` from the pinned shell, nominal
+SPEF, the run's SDC) reproduces every flow worst slack exactly and splits them
+by path class:
+
+* Both routes are limited by host-strobe input paths (`ui_in[4]`/`ui_in[5]` to
+  engine `pins`/`dirs`), the cone the engine-link repair fixed. These are
+  placement-sensitive, so the candidate's better input slack is routing
+  variation, not an IMEM benefit.
+* The IMEM cost shows up in register-to-register setup. The candidate's worst
+  is `engines[0].core.current_pc[1] -> pins[8]` (PC, 64:1 fetch mux, decode,
+  execute) at 0.821 ns slow, versus 1.542 ns for the control's worst. That
+  is about 0.72 ns more, 0.517 ns above the slow floor before any repair.
+* Hold is unaffected: fast hold 0.121 ns versus 0.112 ns, both on
+  synchronizer/X-register paths far from IMEM.
