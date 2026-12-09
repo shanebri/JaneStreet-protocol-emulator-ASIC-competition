@@ -1,15 +1,17 @@
-# PIO V0 instruction set (revision 0x21)
+# PIO V0 instruction set (revision 0x22)
 
 This is the current ISA implemented by `src/frontend/decoder.sv`,
 `src/protocol_core.sv`, and `src/execution_unit.sv`, and assembled by
-`tools/pioasm.py`. The host VERSION register returns `0x21`. This is a local,
+`tools/pioasm.py`. The host VERSION register returns `0x22`. Revision 0x22 is
+revision 0x21 with a 64-word instruction memory; 0x21 programs run unchanged in
+words 0–31. This is a local,
 PIO-inspired ISA, not a binary-compatible RP2040 implementation. Earlier
 accumulator/UART programs cannot run on this engine.
 
 ## Machine state and timing
 
-Each of the two independent state machines has 32 words of 16-bit instruction
-memory, a five-bit PC,
+Each of the two independent state machines has 64 words of 16-bit instruction
+memory, a six-bit PC,
 four 32-bit registers (X, Y, OSR, ISR), and separate four-word, 32-bit TX/RX FIFOs.
 OSR serializes transmit data; ISR accumulates received data. IN and OUT counts
 saturate at 32 and are separate from register contents. Twelve programmed output values include eight dedicated outputs and four
@@ -60,7 +62,10 @@ disabled on an instruction still leaves only three delay bits.
 `0x80` is HALT for any timing field (for example `halt side 0` is `0xD080` when
 optional side-set is enabled). NOP is `MOV Y,Y` (`0xA042`). HALT ignores
 delay, applies enabled side-set, and retains output levels. Reserved encodings
-halt with fault before changing data. All encoded JMP targets are five bits.
+halt with fault before changing data. All encoded JMP targets are five bits and paged: a JMP lands at
+`{PC[5], target[4:0]}`, in the same 32-word half as the JMP itself (for an
+EXEC-injected JMP, the half of the already-advanced PC). Move between halves by
+sequential fall-through from word 31 to 32, wrap, ENTRY, `OUT PC` or `MOV PC`.
 
 JMP conditions: 0 always, 1 X==0, 2 X--, 3 Y==0, 4 Y--, 5 X!=Y, 6 configured
 input pin high, 7 OSR count below pull threshold. Decrement tests the old value for
@@ -94,7 +99,7 @@ still retire and apply delay/side-set.
 MOV sources: pins0, X1, Y2, null3, status5 (FIFO_LEVEL packing), ISR6, OSR7.
 Destinations: pins0, X1, Y2, EXEC4, PC5, ISR6, OSR7. Operation 0 copies, 1 inverts
 all 32 bits, 2 reverses all 32 bits; 3 faults. MOV ISR/OSR resets the corresponding
-shift count. MOV PC uses low five bits.
+shift count. MOV PC and OUT PC use the low six bits.
 
 MOV/OUT EXEC executes the low 16-bit result on the next eligible tick, after the
 originating instruction's delay. The original instruction advances PC once. An
@@ -167,14 +172,17 @@ GPIO/PIN indices6..31 fault. Capability masking preserves fixed output direction
 
 Run `python tools/pioasm.py examples/spi_mode0.asm` to produce one four-digit hex
 word per line. `-o path.hex` selects a different output. Programs may contain at
-most 32 instructions. The assembler accepts case-insensitive mnemonics, `;`
+most 32 instructions, or 64 with `--imem64`. With `--imem64`, `--origin N` places
+the program at word N (the `.hex` stays contiguous and is loaded at IMEM_ADDR=N),
+labels are absolute, and a JMP to a label in the other 32-word half is an
+assembler error. The assembler accepts case-insensitive mnemonics, `;`
 comments, labels (`name:`), comma- or whitespace-separated operands, and ordinary
 decimal or `0x` hexadecimal operand literals. Label names begin with a letter or
 underscore and contain letters, digits and underscores.
 
 | Instruction | Accepted forms |
 | --- | --- |
-| JMP | `jmp label` or `jmp condition, label`; condition: `always`, `!x`, `x--`, `!y`, `y--`, `x!=y`, `pin`, `!osre`. Numeric targets 0–31 also work. |
+| JMP | `jmp label` or `jmp condition, label`; condition: `always`, `!x`, `x--`, `!y`, `y--`, `x!=y`, `pin`, `!osre`. Numeric targets 0–31 also work and are page offsets. |
 | WAIT | `wait 0/1, gpio/pin/irq, index` |
 | IN / OUT | `in source, count` / `out destination, count`; counts 1–32 (write `32`, not encoded zero). |
 | PUSH | `push [iffull] [block/noblock]`; brackets here indicate optional operands, not delay syntax. Default is unconditional blocking. |

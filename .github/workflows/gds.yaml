@@ -1,15 +1,24 @@
 name: Qualified ASIC release
 
+# Packages the approved, locally qualified layout for Tiny Tapeout and runs the
+# submission checks on those exact views: precheck and gate-level tests.
+# The active release is the 64-word IMEM build (ABI 0x22,
+# ENABLE_ENGINE_LINK=1, IMEM_ADDR_W=6). See releases/imem64-20261209.
+
 on:
   push:
-    branches: [main, codex/engine-link-gds-release]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  RELEASE_DIR: releases/imem64-20261209
+  # The IHP PDK revision the release was hardened and gate-tested with.
+  IHP_PDK_REVISION: 2bbec755dc67ca3db0261c3d6163e15735d66710
+
 jobs:
-  publish:
+  gds:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v6
@@ -18,14 +27,14 @@ jobs:
           python-version: '3.12'
       - name: Verify approved floors and exact layout
         run: |
-          python tools/timing/verify_engine_link_release.py \
-            releases/engine-link-20261202 --extract-layout qualified-gds
+          python tools/timing/verify_imem64_release.py \
+            "$RELEASE_DIR" --extract-layout qualified-gds
       - uses: actions/upload-artifact@v7
         with:
-          name: qualified-engine-link-gds
+          name: qualified-imem64-gds
           path: |
             qualified-gds/
-            releases/engine-link-20261202/manifest.json
+            ${{ env.RELEASE_DIR }}/manifest.json
           if-no-files-found: error
       - name: Package the qualified views for Tiny Tapeout
         uses: TinyTapeout/tt-gds-action/custom_gds@ttihp27a
@@ -37,25 +46,86 @@ jobs:
           verilog_path: qualified-gds/tt_um_shanebri_top.v
 
   precheck:
-    needs: publish
+    needs: gds
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v6
       - name: Run Tiny Tapeout precheck on the submission artifact
         uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
       - name: Verify the prechecked views match the qualified release
-        run: |
-          python3 - <<'PY'
-          import hashlib
-          import json
-          from pathlib import Path
+        run: python3 .github/scripts/check_submission_hashes.py "$RELEASE_DIR/manifest.json" tt_submission
 
-          manifest = json.loads(Path('releases/engine-link-20261202/manifest.json').read_text())
-          for extension in ('gds', 'lef', 'v'):
-              name = f'tt_um_shanebri_top.{extension}'
-              actual = hashlib.sha256((Path('tt_submission') / name).read_bytes()).hexdigest()
-              expected = manifest['files_sha256'][f'layout/{name}']
-              if actual != expected:
-                  raise SystemExit(f'Submission hash mismatch for {name}: {actual} != {expected}')
-              print(f'{name} SHA-256 {actual}')
+  gl_test:
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Download the submission views
+        uses: actions/download-artifact@v8
+        with:
+          name: tt_submission
+
+      - name: Verify the submission views match the qualified release
+        run: python3 .github/scripts/check_submission_hashes.py "$RELEASE_DIR/manifest.json" tt_submission
+
+      # The stock TT gl_test action cannot be used: the custom GDS artifact has
+      # no PDK version, and the release needs the 64-word/link test selection.
+      - name: Fetch the pinned IHP cell simulation models
+        uses: actions/checkout@v6
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: ${{ env.IHP_PDK_REVISION }}
+          path: pdk
+          sparse-checkout: |
+            ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
+            ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/verilog
+          sparse-checkout-cone-mode: true
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install Python packages
+        run: pip install -r test/requirements.txt
+
+      - name: Install iverilog 13
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -y
+          sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+
+      - name: Run the release gate-level regression on the submitted netlist
+        env:
+          PDK_ROOT: ${{ github.workspace }}/pdk
+        run: |
+          cp tt_submission/tt_um_shanebri_top.v test/gate_level_netlist.v
+          cd test
+          rm -f tb.vcd tb.fst results.xml
+          make clean
+          GATES=yes ENGINE_LINK=yes IMEM64=yes make
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          tree = ET.parse('results.xml')
+          cases = tree.findall('.//testcase')
+          bad = [c.get('name') for c in cases
+                 if c.find('failure') is not None or c.find('error') is not None or c.find('skipped') is not None]
+          print(f'{len(cases)} gate-level tests, {len(bad)} failed or skipped')
+          if bad or len(cases) != 49:
+              raise SystemExit(f'Gate-level regression failed: {bad or len(cases)}')
           PY
+
+      - name: Test summary
+        if: always()
+        uses: test-summary/action@v2.4
+        with:
+          paths: test/results.xml
+
+      - name: Upload gate-level results
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gl-test-results
+          path: |
+            test/results.xml
+            test/tb.fst

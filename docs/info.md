@@ -1,15 +1,17 @@
 ## Current implementation status
 
-The dual-engine 8x4 CMOS5L baseline `bb7c5ef` is qualified at 50 MHz by extracted
-STA/electrical checks, physical checks and 39 functional gate tests. See
-[project status](project_status.md) for the exact run, margins and DRC scope.
+The submitted dual-engine 8x4 CMOS5L layout is release `imem64-20261209`
+(revision `0x22`: 64-word instruction memory per engine, engine link enabled).
+It is qualified at 50 MHz by extracted STA/electrical checks in three corners,
+physical checks, actual-GDS LVS, Tiny Tapeout precheck and 49 functional gate
+tests. See [project status](project_status.md) for the exact margins and DRC scope.
 Board interoperability and silicon operation are separate from that evidence.
 
 ## How it works
 
 PIO V0 replaces the accumulator/UART architecture with a programmable I/O state
 machine. The [dual-PIO extension](dual_pio.md) instantiates two independent
-engines; this section describes each engine. A 32-word instruction memory feeds a combinational decoder and 32-bit
+engines; this section describes each engine. A 64-word instruction memory feeds a combinational decoder and 32-bit
 shift/register datapath. OSR serializes TX FIFO data; ISR collects data for the RX
 FIFO. X and Y are independent 32-bit scratch registers for counters, comparisons,
 loop control and default output data. All protocol framing is firmware.
@@ -96,7 +98,7 @@ A word is 16 clocks, or 20 including selector (400 ns). Extra polling and host
 service add overhead. FIFO depth buffers bursts, not a sustained bandwidth deficit.
 
 Instruction writes stage the low byte and commit on the high byte, incrementing
-IMEM_ADDR modulo 32. Instruction writes/staging are ignored while running.
+IMEM_ADDR modulo 64. Instruction writes/staging are ignored while running.
 
 For a **32-bit data write**, select DATA_ADDR, write bytes in order to host registers
 `6, 7, 9, A` (little endian). Writing A commits all four bytes atomically. The shared
@@ -121,20 +123,20 @@ transaction state, GPIO ownership, and simultaneous group commands.
 | --- | --- | --- |
 | `0` | CONTROL | Reads zero. W: bit0 START, bit1 STOP, bit2 FIFO_CLEAR, bit3 CLEAR_ERRORS, bit4 RESUME, bit5 ABORT_RELEASE; bits7:6 ignored |
 | `1` | STATUS | R: bit0 running, bit1 delayed/stalled, bit2 fault, bit3 TX full, bit4 RX empty, bit5 any IRQ, bit6 TX overflow, bit7 RX underflow |
-| `2` | IMEM_ADDR | R/W low five bits |
+| `2` | IMEM_ADDR | R/W low six bits (words 0–63) |
 | `3` | IMEM_LO | R selected instruction low byte; W stage low byte while stopped |
 | `4` | IMEM_HI | R selected instruction high byte; W commit/increment while stopped |
 | `5` | DATA_ADDR | R/W 8-bit data-map selector |
 | `6` | DATA_0 | R snapshot low byte (RX pop); W stage byte 0 |
 | `7` | DATA_1 | R snapshot byte 1; W stage byte 1 |
-| `8` | PC | R current five-bit program-memory address |
+| `8` | PC | R current six-bit program-memory address |
 | `9` | DATA_2 | R snapshot byte 2; W stage byte 2 |
 | `A` | DATA_3 | R snapshot byte 3; W commit 32-bit word |
 | `B` | FIFO_LEVEL | R TX count[2:0], RX count[6:4], remaining bits zero |
 | `C` | IRQ | R eight flags; W one-to-clear, including while running |
 | `D` | DEBUG | R sticky bit0 TX overflow, bit1 RX underflow, bit2 nonblocking PUSH drop, bit3 empty nonblocking PULL fallback; W one-to-clear |
 | `E` | INPUT | R synchronized protocol inputs [5:0], filtered where enabled |
-| `F` | VERSION / SM_SELECT | R `0x21`; W 0/1 selects engine, other values ignored |
+| `F` | VERSION / SM_SELECT | R `0x22`; W 0/1 selects engine, other values ignored |
 
 ABORT_RELEASE stops and clears all four protocol direction bits, with priority
 over STOP/START/RESUME. It preserves values, dedicated outputs, configuration and
@@ -181,10 +183,14 @@ SHIFTCTRL: bit0 OUT right, bit1 IN right, bit2 autopull, bit3 autopush,
 bits[8:4] pull threshold, bits[13:9] push threshold. A zero threshold means 32.
 Both directions are independently configurable; reset uses right shifts.
 
-EXECCTRL: bits[4:0] wrap bottom, bits[9:5] wrap top, bits[14:10] ENTRY,
-bit15 optional single-bit side-set enable. Sequential retirement at wrap top jumps
-to wrap bottom without a tick penalty. A taken branch overrides wrap. Otherwise
-the five-bit PC increments modulo32. Configure a meaningful reachable wrap region.
+EXECCTRL: bits[4:0] wrap bottom[4:0], bits[9:5] wrap top[4:0], bits[14:10]
+ENTRY[4:0], bit15 optional single-bit side-set enable, bit16 wrap bottom[5],
+bit17 wrap top[5], bit18 ENTRY[5]; reset `0x000003E0` (bottom 0, top 31,
+ENTRY 0). Bits31:19 read zero and ignore writes. Sequential retirement at wrap
+top jumps to wrap bottom without a tick penalty. A taken branch overrides wrap.
+Otherwise the six-bit PC increments modulo 64. Configure a meaningful reachable
+wrap region. Software that leaves bits18:16 zero runs in words 0–31 exactly as
+on revision 0x21.
 
 PINCTRL: bits[2:0] OUT/MOV base, bits[6:3] OUT/MOV width; bits[10:8] SET base,
 bits[14:11] SET width; bit16 IN base (0/1); bits[19:17] side-set pin;
@@ -216,7 +222,7 @@ push-pull driver; atomic logical writes do not establish analog glitch freedom.
 
 The current [PIO V0 ISA reference](isa.md) defines the 16-bit encoding, all eight
 opcode groups, operands, shifts, delays, side-set, EXEC, HALT, reserved encodings,
-and assembler syntax. Host VERSION is `0x21`; use only programs for this revision.
+and assembler syntax. Host VERSION is `0x22`. Revision 0x21 programs run unchanged in words 0–31.
 
 ### Load and run UART
 

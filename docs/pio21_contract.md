@@ -1,3 +1,6 @@
+> Revision 0x22 (the active release) extends this contract only in instruction
+> memory depth: 64 words, six-bit PC, paged JMP and EXECCTRL bits 16–18. See
+> [isa.md](isa.md) and [imem64_feasibility.md](imem64_feasibility.md).
 > This contract defines the compatible per-engine revision 0x21 behavior.
 > The implemented [dual-PIO extension](dual_pio.md) adds a second independent
 > instance, bank selection, static output ownership and group commands.

@@ -2,13 +2,33 @@
 
 ## Active ASIC release
 
-The December 2, 2026 Engine 0 RX to Engine 1 TX GDS is the qualified layout
-selected for submission. The original CI release's six setup and hold
-margins are the approved floors. The repaired layout passes each floor
-at 50 MHz and completes the full local physical and functional qualification.
-[Active artifact and verification](../releases/engine-link-20261202/README.md),
-[cycle contract and setup](engine_link_prototype.md),
-[repair results and approved budget](engine_link_physical_repair.md).
+The December 9, 2026 **64-word IMEM** GDS (`releases/imem64-20261209`,
+revision `0x22`, engine link enabled) is the qualified layout selected for
+submission. Shane approved the ABI 0x22 change on December 9. Each engine's
+instruction memory doubles from 32 to 64 words. The original CI release's six
+setup and hold margins remain the approved floors, and the layout passes each
+one at 50 MHz with complete local physical and functional qualification:
+strict three-corner extracted timing and electrical checks, independent STA,
+routing and Magic DRC, antenna, actual-GDS LVS, Tiny Tapeout precheck (9/9)
+and 49 exact-netlist gate tests. GitHub Actions re-verifies the archive and runs
+precheck and the gate-level regression on the packaged submission views.
+[Decision record and budget](imem64_feasibility.md),
+[release archive](../releases/imem64-20261209/README.md).
+
+| Corner / check | Engine-link release | Active 64-word release | Approved floor |
+| --- | ---: | ---: | ---: |
+| Slow setup | 1.319946856 | 0.863952490 | 0.303433731 |
+| Slow hold | 0.601356426 | 0.645604255 | 0.373120101 |
+| Typical setup | 6.749809791 | 6.796804201 | 6.120986558 |
+| Typical hold | 0.281103038 | 0.314146495 | 0.145750305 |
+| Fast setup | 9.932991599 | 10.001016298 | 9.516461666 |
+| Fast hold | 0.099147859 | 0.120610358 | 0.012811419 |
+
+The December 2 engine-link release (revision `0x21`) is the previous qualified
+release and remains available for rollback in `releases/engine-link-20261202`
+([repair and budget](engine_link_physical_repair.md)). Its verifier checks its
+archived sources against the checkout, so run it from a checkout of `main` at
+`a000486` or earlier. No 0x22 FPGA image or board test has been run yet.
 
 ## Archived project status
 

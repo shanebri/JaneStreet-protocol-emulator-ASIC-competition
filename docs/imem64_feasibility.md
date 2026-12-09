@@ -1,8 +1,10 @@
-# 64-word IMEM feasibility (exploration, not a release)
+# 64-word IMEM feasibility and promotion
 
-Status: **in evaluation** on branch `claude/imem-feasibility`. Nothing here
-changes the qualified release `releases/engine-link-20261202` or its evidence.
-This study follows the budget-based regression policy given for the task.
+Status: **promoted** on 2026-12-09. Shane approved the ABI 0x22 contract and
+the `repair_06` layout is packaged as the active release
+`releases/imem64-20261209`. The engine-link release
+`releases/engine-link-20261202` and its evidence are unchanged and remain the
+rollback. This study follows the budget-based regression policy given for the task.
 
 ## 1. Reference
 
