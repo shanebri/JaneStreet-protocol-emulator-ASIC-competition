@@ -1,5 +1,6 @@
 """PIO V0 pin-only regression, also usable with a gate-level netlist."""
 from pathlib import Path
+import os
 import random
 import sys
 
@@ -16,6 +17,8 @@ PC, LEVEL, IRQ, DEBUG, INPUT, VERSION = 8, 11, 12, 13, 14, 15
 X, Y, OSR, ISR, PINS, COUNTS, TX, RX = 0, 1, 2, 3, 4, 5, 8, 9
 SHIFT, EXEC, PINCTRL, DIVIDER, IRQ_SET = 0x10, 0x11, 0x12, 0x13, 0x14
 MASK = 0xffffffff
+IMEM_DEPTH = 1 << int(os.environ.get("PIO_IMEM_ADDR_W", 5))
+EXPECTED_VERSION = 0x22 if IMEM_DEPTH == 64 else 0x21
 
 
 class Host:
@@ -125,20 +128,20 @@ def check_frames(samples, payload, clocks):
 async def host_bus_atomic_words_and_reset(dut):
     h = Host(dut)
     await h.reset()
-    assert await h.read(VERSION) == 0x21
+    assert await h.read(VERSION) == EXPECTED_VERSION
     assert await h.read(STATUS) == 0x10
     assert await h.read(LEVEL) == 0
     assert await h.read_word(COUNTS) == 32
     for address, value in ((X, 0xdeadbeef), (Y, 0x12345678), (OSR, MASK), (ISR, 0x81020408)):
         await h.write_word(address, value)
         assert await h.read_word(address) == value
-    await h.load([0xabcd], 31)
+    await h.load([0xabcd], IMEM_DEPTH - 1)
     assert await h.read(IM_ADDR) == 0
     await h.write(IM_LO, 0x34)
     await h.write(IM_HI, 0x12, held=5)
     assert await h.read(IM_ADDR) == 1
     assert await h.read_instruction(0) == 0x1234
-    assert await h.read_instruction(31) == 0xabcd
+    assert await h.read_instruction(IMEM_DEPTH - 1) == 0xabcd
     await h.write(DATA_ADDR, X)
     await h.write(6, 0x11)
     assert await h.read_word(X) == 0xdeadbeef  # no partial commit
@@ -156,7 +159,7 @@ async def host_bus_atomic_words_and_reset(dut):
     assert int(dut.uio_oe.value) == 0
     h.control(0)
     await h.tick()
-    assert await h.read(IM_ADDR) == 31
+    assert await h.read(IM_ADDR) == IMEM_DEPTH - 1
     await h.reset()
     assert await h.read_word(X) == 0
     assert await h.read_instruction(0) == 0x1234

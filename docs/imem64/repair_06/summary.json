@@ -1,0 +1,1550 @@
+{
+  "owner": "Codex",
+  "decision": "locally qualified",
+  "task": "64-word IMEM physical ECO and qualification",
+  "requested_base": "245fde8",
+  "checkout": "9842627a3170d395422a67133c686e5d2782e451",
+  "floors_ns": {
+    "nom_slow_1p08V_125C": {
+      "setup": 0.303433731,
+      "hold": 0.373120101
+    },
+    "nom_typ_1p20V_25C": {
+      "setup": 6.120986558,
+      "hold": 0.145750305
+    },
+    "nom_fast_1p32V_m40C": {
+      "setup": 9.516461666,
+      "hold": 0.012811419
+    }
+  },
+  "inputs": {
+    "candidate_diag02": {
+      "artifacts": {
+        "netlist": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/candidate_diag02/run/54-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+          "sha256": "72ccb2b4322606ea76b10b0759b0aa085d748f918b45168fdfdbc2ea0ba656cc"
+        },
+        "odb": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/candidate_diag02/run/55-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+          "sha256": "298e79ad8a448172a44628c83f4d5beb497efc4780b1c96b3b320bc19fdf2cc7"
+        },
+        "sdc": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/candidate_diag02/run/54-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+          "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+        },
+        "state": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/candidate_diag02/run/57-openroad-stapostpnr/state_out.json",
+          "sha256": "da9e9c088938c5cd1ced1341a41f2cdfc05807ec633b34a02eaba116dcf8974f"
+        },
+        "spef": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/candidate_diag02/run/56-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+          "sha256": "820f2a160ca22bc118fd0dab3d5e69471928c9f4d51c6ef6502aa6925980ce9e"
+        },
+        "gds": null,
+        "lef": null
+      },
+      "corners": {
+        "nom_slow_1p08V_125C": {
+          "setup_ws": -0.34534331927161815,
+          "setup_tns": -0.8674590180587772,
+          "hold_ws": 0.6459347684002541,
+          "hold_tns": 0,
+          "setup_violations": 6,
+          "hold_violations": 0,
+          "slew_violations": 24,
+          "cap_violations": 1,
+          "fanout_violations": 16,
+          "annotation_gaps": 0
+        },
+        "nom_typ_1p20V_25C": {
+          "setup_ws": 5.717080304321022,
+          "setup_tns": 0,
+          "hold_ws": 0.31436310000478507,
+          "hold_tns": 0,
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "slew_violations": 0,
+          "cap_violations": 1,
+          "fanout_violations": 16,
+          "annotation_gaps": 0
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup_ws": 9.340563253903905,
+          "setup_tns": 0,
+          "hold_ws": 0.12082984954590212,
+          "hold_tns": 0,
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "slew_violations": 0,
+          "cap_violations": 1,
+          "fanout_violations": 16,
+          "annotation_gaps": 0
+        }
+      },
+      "margins_above_floor_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -0.6487770502716181,
+          "hold": 0.2728146674002541
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -0.40390625367897837,
+          "hold": 0.16861279500478507
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.17589841209609425,
+          "hold": 0.10801843054590211
+        }
+      },
+      "strict_failures": [
+        "timing__setup__ws__corner:nom_slow_1p08V_125C: -0.34534331927161815 outside [0, inf]",
+        "timing__setup__tns__corner:nom_slow_1p08V_125C: -0.8674590180587772 outside [0, 0]",
+        "timing__setup_vio__count__corner:nom_slow_1p08V_125C: 6 outside [0, 0]",
+        "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 24 outside [0, 0]",
+        "design__max_cap_violation__count__corner:nom_slow_1p08V_125C: 1 outside [0, 0]",
+        "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 16 outside [0, 0]",
+        "design__max_cap_violation__count__corner:nom_typ_1p20V_25C: 1 outside [0, 0]",
+        "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 16 outside [0, 0]",
+        "design__max_cap_violation__count__corner:nom_fast_1p32V_m40C: 1 outside [0, 0]",
+        "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 16 outside [0, 0]"
+      ],
+      "standard_cell_area_um2": 507823,
+      "antenna_violating_nets": 1,
+      "antenna_violating_pins": 1,
+      "routing_drc_errors": 0,
+      "build_receipt": {
+        "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/candidate_diag02/inputs.json",
+        "sha256": "95bf05f4a3d03f4ab49e7fcf5d1b7424c391f0d86ad6b3694e34ec79428c9421"
+      },
+      "config": {
+        "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/candidate_diag02/run/resolved.json",
+        "sha256": "5884af6a6a4827ec849e9ac1fde6f38b50905fa6b4abffede5cbd7dc836cd3ef"
+      }
+    },
+    "control": {
+      "artifacts": {
+        "netlist": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/control/run/54-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+          "sha256": "0917615c7f3aad0050398a12696e341aa99d9546f7c766acfbce10623cc2edcc"
+        },
+        "odb": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/control/run/55-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+          "sha256": "3e141119a63d97d984c26922183c5d2daab6bc43cd21d941ea6b5f3c9d2ebb23"
+        },
+        "sdc": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/control/run/54-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+          "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+        },
+        "state": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/control/run/57-openroad-stapostpnr/state_out.json",
+          "sha256": "fa56d14fb1873a9545107c3d636d496932da80f187f5facb91deac9acb12d628"
+        },
+        "spef": {
+          "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/control/run/56-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+          "sha256": "e5b45a3511d575ad3f16814327c1cac5dcb17d6152913512a698506f0e803bfa"
+        },
+        "gds": null,
+        "lef": null
+      },
+      "corners": {
+        "nom_slow_1p08V_125C": {
+          "setup_ws": -1.5951045380478437,
+          "setup_tns": -60.2423017410851,
+          "hold_ws": 0.6445901772571029,
+          "hold_tns": 0,
+          "setup_violations": 128,
+          "hold_violations": 0,
+          "slew_violations": 22,
+          "cap_violations": 0,
+          "fanout_violations": 10,
+          "annotation_gaps": 0
+        },
+        "nom_typ_1p20V_25C": {
+          "setup_ws": 4.902922651092753,
+          "setup_tns": 0,
+          "hold_ws": 0.30424308378220577,
+          "hold_tns": 0,
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "slew_violations": 0,
+          "cap_violations": 0,
+          "fanout_violations": 10,
+          "annotation_gaps": 0
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup_ws": 8.803429345793292,
+          "setup_tns": 0,
+          "hold_ws": 0.11226736524861947,
+          "hold_tns": 0,
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "slew_violations": 0,
+          "cap_violations": 0,
+          "fanout_violations": 10,
+          "annotation_gaps": 0
+        }
+      },
+      "margins_above_floor_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -1.8985382690478436,
+          "hold": 0.2714700762571029
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -1.218063906907247,
+          "hold": 0.15849277878220577
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.7130323202067075,
+          "hold": 0.09945594624861946
+        }
+      },
+      "strict_failures": [
+        "timing__setup__ws__corner:nom_slow_1p08V_125C: -1.5951045380478437 outside [0, inf]",
+        "timing__setup__tns__corner:nom_slow_1p08V_125C: -60.2423017410851 outside [0, 0]",
+        "timing__setup_vio__count__corner:nom_slow_1p08V_125C: 128 outside [0, 0]",
+        "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 22 outside [0, 0]",
+        "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 10 outside [0, 0]",
+        "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 10 outside [0, 0]",
+        "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 10 outside [0, 0]"
+      ],
+      "standard_cell_area_um2": 375510,
+      "antenna_violating_nets": 0,
+      "antenna_violating_pins": 0,
+      "routing_drc_errors": 0,
+      "build_receipt": {
+        "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/control/inputs.json",
+        "sha256": "ea98a5d203e60b36d25445fd3a1be9c56fce238683bf5743de4a53636ffb6e56"
+      },
+      "config": {
+        "path": "/home/shane/imem_runs/pio-imem64-20261208-125047/control/run/resolved.json",
+        "sha256": "058c4c1a7ca76a4ec74396b6758926003b44c876821ded83ecdd383ad6844cdc"
+      }
+    },
+    "signoff_models": {
+      "liberty": {
+        "nom_slow_1p08V_125C": [
+          {
+            "path": "/home/shane/eda/pdk-2bbec755/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_slow_1p08V_125C.lib",
+            "sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c"
+          },
+          {
+            "path": "/home/shane/eda/pdk-2bbec755/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/lib/sg13cmos5l_io_slow_1p08V_3p0V_125C.lib",
+            "sha256": "0dbb628168f9855eb88aee0d557da25c4cefb8c6b727a496fa2a02fd40da5cdb"
+          }
+        ],
+        "nom_typ_1p20V_25C": [
+          {
+            "path": "/home/shane/eda/pdk-2bbec755/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib",
+            "sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad"
+          },
+          {
+            "path": "/home/shane/eda/pdk-2bbec755/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/lib/sg13cmos5l_io_typ_1p2V_3p3V_25C.lib",
+            "sha256": "e6b5adf1ce31db3a0c15e5ca069c62e7d9efb604a710b8f6582700f1721d2d98"
+          }
+        ],
+        "nom_fast_1p32V_m40C": [
+          {
+            "path": "/home/shane/eda/pdk-2bbec755/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_fast_1p32V_m40C.lib",
+            "sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d"
+          },
+          {
+            "path": "/home/shane/eda/pdk-2bbec755/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/lib/sg13cmos5l_io_fast_1p32V_3p6V_m40C.lib",
+            "sha256": "f25da27e4cc0c94ffbce99e0654814a3af48d00c4ec571c9db5915208a7bbe07"
+          }
+        ]
+      },
+      "extraction": {
+        "nom_*": {
+          "path": "/home/shane/eda/pdk-2bbec755/ihp-sg13cmos5l/libs.tech/librelane/IHP_rcx_patterns.rules",
+          "sha256": "ffda02d57a6ecb39b02268be9511d89ef072911f17bd2dcd095f3f3cbeb5a905"
+        }
+      },
+      "pin_template": {
+        "path": "/mnt/c/Users/shane/Projects/JaneStreet-protocol-emulator-ASIC-competition/test/sim_build/timing_headroom_20261104_01/production/tt/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def",
+        "sha256": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee"
+      }
+    },
+    "toolchain": {
+      "librelane": "3.1.0.dev3",
+      "openroad_commit": "dcf36133a369abc8f3c5e5738cd4d82e4903c0e0",
+      "pdk_root": "/home/shane/eda/pdk-2bbec755",
+      "flake_lock": {
+        "path": "/home/shane/eda/librelane-3.1.0.dev3/flake.lock",
+        "sha256": "2727a984120267e1aa28b1f5a29323331b0c407952f0d726220911d69d92c42c"
+      },
+      "environment": "Existing pinned Nix devshell closure, sourced directly after Nix daemon access failed"
+    }
+  },
+  "iterations": [
+    {
+      "directory": "/home/shane/imem_runs/repair_02",
+      "eco": {
+        "log": "/home/shane/imem_runs/repair_02/eco.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_02/eco/inputs.json",
+          "sha256": "d822196351d7066e0e643bfacd473b33a15b2e60f1997f9dd815b98b59bcf414"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_02/eco/recipe.json",
+          "sha256": "249f8d69daa85913a5956f4f68b05ae9094d9edcb722d2d88e12426c67db30dd"
+        },
+        "resized": 30,
+        "buffered_roots": 22,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_02/eco/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "2a00efb025dd0b73f49d753be663139ef09fe4cad8c33835bf9271b02b306ecc"
+        },
+        "buffers": 61,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_02/eco/routed_audit.json",
+          "sha256": "a871ba7adac728af88d74eb4066079d2973fd584d9ed661b3f8d260ea77bf15f"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 39,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_02/eco/run/19-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "bd878de9d508be61c4b83198abee3c8783d1b4b96b7966e8ba3e0b79d6e6c41c"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_02/eco/run/20-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "4519cde255f366187a1bf9df532fb0e13cf470ebb3730aa70c2d2c4cf3e4cd66"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_02/eco/run/19-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_02/eco/run/22-openroad-stapostpnr/state_out.json",
+            "sha256": "3ed87e1c4dc911af64830540e1943857b160686044b59ca9308c8fccb11be199"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_02/eco/run/21-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "b99870a175fcbcecc7c81455756de047406b4b321a8072a34f06166347991e24"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": 0.8840484150511163,
+            "setup_tns": 0,
+            "hold_ws": 0.6456036998849476,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 31,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 6.81650399863487,
+            "setup_tns": 0,
+            "hold_ws": 0.3141460513973323,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 10.016791235543923,
+            "setup_tns": 0,
+            "hold_ws": 0.12064338758364282,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": 0.5806146840511164,
+            "hold": 0.2724835988849476
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": 0.6955174406348696,
+            "hold": 0.16839574639733232
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": 0.5003295695439238,
+            "hold": 0.10783196858364281
+          }
+        },
+        "strict_failures": [
+          "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 31 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 3 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 3 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 3 outside [0, 0]"
+        ],
+        "standard_cell_area_um2": 509046,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "control": {
+        "log": "/home/shane/imem_runs/repair_02/control.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_02/control/inputs.json",
+          "sha256": "438dbfb32d82e6f3d950cc4d1d4664517dd94ae5809a7efd80e16d3801eb95cc"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_02/control/recipe.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "resized": 0,
+        "buffered_roots": 0,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_02/control/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "6efc7772cb65e66e1908ed2ff07c3ba88fc22114c907097993f42d2974ea3550"
+        },
+        "buffers": 0,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_02/control/routed_audit.json",
+          "sha256": "ff59aac75441761451e6525e72e9a4f2dcb110148f72cc982a10349d37bf91ff"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 27,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_02/control/run/19-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "d01afedb2859f046f9b6ca45e8d81d5b084a4ea4868f1e885953e93dd83db9ab"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_02/control/run/20-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "efb6350553f0b0f1fa1508732d70897670133ea1be0b3a1a4d20b68d35e450bc"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_02/control/run/19-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_02/control/run/22-openroad-stapostpnr/state_out.json",
+            "sha256": "d225df22b6b159305237718e5781862f27d9d6cb7002cb45ca7c4936a378a862"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_02/control/run/21-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "48ba5c67b26000f8b50928345a4b965e9aab78c5aa2105aa0a2d691ae8477a7b"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": -0.4057856387984766,
+            "setup_tns": -1.3038956949879756,
+            "hold_ws": 0.6448415317569868,
+            "hold_tns": 0,
+            "setup_violations": 7,
+            "hold_violations": 0,
+            "slew_violations": 34,
+            "cap_violations": 2,
+            "fanout_violations": 19,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 5.676024255709239,
+            "setup_tns": 0,
+            "hold_ws": 0.3136910819889735,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 2,
+            "fanout_violations": 19,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 9.314416168666863,
+            "setup_tns": 0,
+            "hold_ws": 0.12032758463535667,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 2,
+            "fanout_violations": 19,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": -0.7092193697984766,
+            "hold": 0.2717214307569868
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": -0.4449623022907616,
+            "hold": 0.1679407769889735
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": -0.20204549733313648,
+            "hold": 0.10751616563535667
+          }
+        },
+        "strict_failures": [
+          "timing__setup__ws__corner:nom_slow_1p08V_125C: -0.4057856387984766 outside [0, inf]",
+          "timing__setup__tns__corner:nom_slow_1p08V_125C: -1.3038956949879756 outside [0, 0]",
+          "timing__setup_vio__count__corner:nom_slow_1p08V_125C: 7 outside [0, 0]",
+          "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 34 outside [0, 0]",
+          "design__max_cap_violation__count__corner:nom_slow_1p08V_125C: 2 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 19 outside [0, 0]",
+          "design__max_cap_violation__count__corner:nom_typ_1p20V_25C: 2 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 19 outside [0, 0]",
+          "design__max_cap_violation__count__corner:nom_fast_1p32V_m40C: 2 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 19 outside [0, 0]"
+        ],
+        "standard_cell_area_um2": 507970,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "area_delta_um2": 1076,
+      "area_delta_vs_parent_um2": 1223,
+      "eco_minus_control_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": 1.289834053849593,
+          "hold": 0.0007621681279608161
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": 1.1404797429256313,
+          "hold": 0.0004549694083588185
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": 0.7023750668770603,
+          "hold": 0.00031580294828614797
+        }
+      },
+      "eco_minus_parent_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": 1.2293917343227345,
+          "hold": -0.0003310685153065096
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": 1.099423694313848,
+          "hold": -0.00021704860745275223
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": 0.6762279816400181,
+          "hold": -0.0001864619622592989
+        }
+      },
+      "eco_vs_parent": {
+        "nom_slow_1p08V_125C": {
+          "setup": "improved",
+          "hold": "regressed"
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": "improved",
+          "hold": "regressed"
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": "improved",
+          "hold": "regressed"
+        }
+      }
+    },
+    {
+      "directory": "/home/shane/imem_runs/repair_04",
+      "eco": {
+        "log": "/home/shane/imem_runs/repair_04/eco.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_04/eco/inputs.json",
+          "sha256": "777f415f8f9d1ff24cce4c1776c83ba1d2cc1473e750f194d65e9e80dc5fadf7"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_04/eco/recipe.json",
+          "sha256": "45f956f21ca3677275d7b63d389173e34984d3d6552cc69749fe41dc006251ca"
+        },
+        "resized": 0,
+        "buffered_roots": 12,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_04/eco/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "52dae8fa0937d5a531092b823a521225a33de42fdeaeff4e4653c23838eba326"
+        },
+        "buffers": 20,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_04/eco/routed_audit.json",
+          "sha256": "349c1e282f46ca3cd3c08f88b0f5b6c63862bcd0dc968b734e00d6b4b5158697"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 0,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_04/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "e8d1190ed8bbfb322b5f5d61f4393ab798ca429b27607a713b009d073cf1f151"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_04/eco/run/19-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "d1108958501c24befb58539cbd1b235601dcd0c68efda0703fc7e20f181bed3f"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_04/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_04/eco/run/21-openroad-stapostpnr/state_out.json",
+            "sha256": "164388da6a33bdceed36e59564ef9b9aace4579eb7d8035ed33ce3a14b269803"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_04/eco/run/20-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "3c40a44fa9b19cb88bb775f9eb84b2d65e9dadfd17b62bcfef4e3555dc5841df"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": 0.8018794744070826,
+            "setup_tns": 0,
+            "hold_ws": 0.6456039219295588,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 8,
+            "cap_violations": 0,
+            "fanout_violations": 0,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 6.78564690310495,
+            "setup_tns": 0,
+            "hold_ws": 0.3141464954865547,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 0,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 9.99434963077867,
+            "setup_tns": 0,
+            "hold_ws": 0.12062678974895526,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 0,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": 0.49844574340708264,
+            "hold": 0.27248382092955886
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": 0.6646603451049495,
+            "hold": 0.16839619048655471
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": 0.47788796477867024,
+            "hold": 0.10781537074895525
+          }
+        },
+        "strict_failures": [
+          "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 8 outside [0, 0]"
+        ],
+        "standard_cell_area_um2": 509337,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "control": {
+        "log": "/home/shane/imem_runs/repair_04/control.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_04/control/inputs.json",
+          "sha256": "0aae540db23d5f4d6a6d08bfc6bb50bdc3af74137267dd4a388a965e4c22e71c"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_04/control/recipe.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "resized": 0,
+        "buffered_roots": 0,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_04/control/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "a17ea8b232358b271a30df445e999a5d464bc33f9fe2dde5ee1392beec96bbe4"
+        },
+        "buffers": 0,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_04/control/routed_audit.json",
+          "sha256": "d8cab1e421a2787cfee4d52f99e1adcf182fc37f83a00cadd5d7ad7766fc8d0d"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 0,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_04/control/run/18-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "bd878de9d508be61c4b83198abee3c8783d1b4b96b7966e8ba3e0b79d6e6c41c"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_04/control/run/19-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "b661a323ce5acd6af80b8698eaaa136e6c60f58a544ebbcdb607817df36f83d6"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_04/control/run/18-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_04/control/run/21-openroad-stapostpnr/state_out.json",
+            "sha256": "2edffcb559e19776dc8b5ae2ac5764308e254a3a755e4b9855d292c6be7bce78"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_04/control/run/20-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "3493f191b641ebc2b9cca8c416770d38064e6291384be50b5a64aacdd818f1e0"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": 0.8857324013824942,
+            "setup_tns": 0,
+            "hold_ws": 0.6456051431749205,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 31,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 6.818443780358356,
+            "setup_tns": 0,
+            "hold_ws": 0.3141461624196379,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 10.018057778006238,
+            "setup_tns": 0,
+            "hold_ws": 0.12064211082712839,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": 0.5822986703824942,
+            "hold": 0.2724850421749205
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": 0.6974572223583557,
+            "hold": 0.1683958574196379
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": 0.5015961120062382,
+            "hold": 0.10783069182712839
+          }
+        },
+        "strict_failures": [
+          "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 31 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 3 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 3 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 3 outside [0, 0]"
+        ],
+        "standard_cell_area_um2": 509046,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "area_delta_um2": 291,
+      "area_delta_vs_parent_um2": 291,
+      "eco_minus_control_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -0.08385292697541158,
+          "hold": -1.2212453616156083e-06
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -0.03279687725340619,
+          "hold": 3.3306691682444267e-07
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.023708147227567977,
+          "hold": -1.532107817313333e-05
+        }
+      },
+      "eco_minus_parent_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -0.08216894064403368,
+          "hold": 2.2204461125330255e-07
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -0.03085709552992011,
+          "hold": 4.440892223955828e-07
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.022441604765253587,
+          "hold": -1.6597834687562263e-05
+        }
+      },
+      "eco_vs_parent": {
+        "nom_slow_1p08V_125C": {
+          "setup": "regressed",
+          "hold": "tie"
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": "regressed",
+          "hold": "tie"
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": "regressed",
+          "hold": "regressed"
+        }
+      }
+    },
+    {
+      "directory": "/home/shane/imem_runs/repair_05",
+      "eco": {
+        "log": "/home/shane/imem_runs/repair_05/eco.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_05/eco/inputs.json",
+          "sha256": "1bae81c42114c4e5b7d98e870897014f10fce83414018fd952e54071824baefb"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_05/eco/recipe.json",
+          "sha256": "b575834b69d4b69bcb1092031b54fdb642ff00d67104fd0aa5218c392395affd"
+        },
+        "resized": 2,
+        "buffered_roots": 10,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_05/eco/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "7fdffda6b1a37ddd42d1c780a0f197e38f5646a6eb046c88e0d3537716f524b7"
+        },
+        "buffers": 16,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_05/eco/routed_audit.json",
+          "sha256": "9a92e11dc19114631ee315b26fb602c751e5d2aca54009bb5b8efd5ca3baa31d"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 1,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_05/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "fc158435b6d7be92de32c31740b4f83f293e43b7d081145cb1fdf68170c126f8"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_05/eco/run/19-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "757f80d7f4c6d731f7f909c76f1bf344a2d46d6af02a78474bb0c6f33394b01e"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_05/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_05/eco/run/21-openroad-stapostpnr/state_out.json",
+            "sha256": "fc7d75f6ebda8aecbd46b50674db681e42b7b02cb732e2be87eb101b8c90ea42"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_05/eco/run/20-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "bfba15f7c6703ddd10144da894b13b9bac68c7487018357b81fae34fbbd726c9"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": 0.866441165561014,
+            "setup_tns": 0,
+            "hold_ws": 0.6456042549964756,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 7,
+            "cap_violations": 0,
+            "fanout_violations": 1,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 6.797705701850265,
+            "setup_tns": 0,
+            "hold_ws": 0.3141464954865547,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 1,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 10.00163269402619,
+            "setup_tns": 0,
+            "hold_ws": 0.12060897066890607,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 1,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": 0.5630074345610141,
+            "hold": 0.2724841539964756
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": 0.6767191438502644,
+            "hold": 0.16839619048655471
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": 0.4851710280261905,
+            "hold": 0.10779755166890606
+          }
+        },
+        "strict_failures": [
+          "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 7 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 1 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 1 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 1 outside [0, 0]"
+        ],
+        "standard_cell_area_um2": 509297,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "control": {
+        "log": "/home/shane/imem_runs/repair_05/control.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_05/control/inputs.json",
+          "sha256": "0aae540db23d5f4d6a6d08bfc6bb50bdc3af74137267dd4a388a965e4c22e71c"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_05/control/recipe.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "resized": 0,
+        "buffered_roots": 0,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_05/control/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "522d00e6bf5fbd35e0455fb820733c4a466b7c5d2c1abaf8ae7521497926958a"
+        },
+        "buffers": 0,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_05/control/routed_audit.json",
+          "sha256": "aacb20e7acbc6af5cd6ffc79461dd8925f21b25f06926c77cbaf9cadc3b5a688"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 0,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_05/control/run/18-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "bd878de9d508be61c4b83198abee3c8783d1b4b96b7966e8ba3e0b79d6e6c41c"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_05/control/run/19-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "b661a323ce5acd6af80b8698eaaa136e6c60f58a544ebbcdb607817df36f83d6"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_05/control/run/18-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_05/control/run/21-openroad-stapostpnr/state_out.json",
+            "sha256": "ab18a8d6e708e7b1cf61f9abd354ced56cd9d2e54712f36e4f2f54e40d470584"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_05/control/run/20-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "1cb5b21853c5d4ec659c7d405242cd872907f7b839d6710ae71257eef964aa78"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": 0.8857324013824942,
+            "setup_tns": 0,
+            "hold_ws": 0.6456051431749205,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 31,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 6.818443780358356,
+            "setup_tns": 0,
+            "hold_ws": 0.3141461624196379,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 10.018057778006238,
+            "setup_tns": 0,
+            "hold_ws": 0.12064211082712839,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 3,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": 0.5822986703824942,
+            "hold": 0.2724850421749205
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": 0.6974572223583557,
+            "hold": 0.1683958574196379
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": 0.5015961120062382,
+            "hold": 0.10783069182712839
+          }
+        },
+        "strict_failures": [
+          "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 31 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 3 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 3 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 3 outside [0, 0]"
+        ],
+        "standard_cell_area_um2": 509046,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "area_delta_um2": 251,
+      "area_delta_vs_parent_um2": 251,
+      "eco_minus_control_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -0.01929123582148018,
+          "hold": -8.881784449021879e-07
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -0.020738078508091284,
+          "hold": 3.3306691682444267e-07
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.016425083980047717,
+          "hold": -3.314015822232508e-05
+        }
+      },
+      "eco_minus_parent_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -0.017607249490102284,
+          "hold": 5.551115279667229e-07
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -0.018798296784605206,
+          "hold": 4.440892223955828e-07
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.015158541517733326,
+          "hold": -3.441691473675401e-05
+        }
+      },
+      "eco_vs_parent": {
+        "nom_slow_1p08V_125C": {
+          "setup": "regressed",
+          "hold": "tie"
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": "regressed",
+          "hold": "tie"
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": "regressed",
+          "hold": "regressed"
+        }
+      }
+    },
+    {
+      "directory": "/home/shane/imem_runs/repair_06",
+      "eco": {
+        "log": "/home/shane/imem_runs/repair_06/eco.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_06/eco/inputs.json",
+          "sha256": "1aaaed2deb3a13e2e7294f86b52fb19a6f688b186aa47301d214bcb83e4bedc9"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_06/eco/recipe.json",
+          "sha256": "10e729f363aa4a18ba66c866c0576f1511df894a35fd2ff3a45fb708618c3b75"
+        },
+        "resized": 1,
+        "buffered_roots": 1,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_06/eco/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "fabb6fcc312a76f483153f0a4bba8a29de2d25f969a286ee43687b390c5a19b2"
+        },
+        "buffers": 3,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_06/eco/routed_audit.json",
+          "sha256": "f1afca5c962cb27e7f8cbd904d021a0d26447ae0aa9bbc13240a0c3d86b328cb"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 0,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_06/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "fe6faacc2a9298a7c56d61d688cfed68784533f5d7b913510808c9f354cef296"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_06/eco/run/19-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "a62b478144bcc957c039d84304585e454913390a0cfdeffef7d05b88edd6fce4"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_06/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_06/eco/run/21-openroad-stapostpnr/state_out.json",
+            "sha256": "18952fdb446309e666094ca56c5468f6517a97bf11c926b7ee8d8b87ed1301a3"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_06/eco/run/20-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "ebdda37a77be49044ff9ca3c0a42fd3012cfca6addb6d0b18935d832b2b131d7"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": 0.8639524895586297,
+            "setup_tns": 0,
+            "hold_ws": 0.6456042549964756,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 0,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 6.796804200728773,
+            "setup_tns": 0,
+            "hold_ws": 0.3141464954865547,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 0,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 10.001016298185485,
+            "setup_tns": 0,
+            "hold_ws": 0.1206103584477261,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 0,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": 0.5605187585586298,
+            "hold": 0.2724841539964756
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": 0.6758176427287728,
+            "hold": 0.16839619048655471
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": 0.48455463218548545,
+            "hold": 0.10779893944772609
+          }
+        },
+        "strict_failures": [],
+        "standard_cell_area_um2": 509344,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "control": {
+        "log": "/home/shane/imem_runs/repair_06/control.log",
+        "input_receipt": {
+          "path": "/home/shane/imem_runs/repair_06/control/inputs.json",
+          "sha256": "2d73e0259c8a26b0daeb460548262bd2b6b13ac4515d2e16f0c8eb1a47cbfb4b"
+        },
+        "recipe": {
+          "path": "/home/shane/imem_runs/repair_06/control/recipe.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "resized": 0,
+        "buffered_roots": 0,
+        "placement_audit": {
+          "path": "/home/shane/imem_runs/repair_06/control/run/03-openroad-imemeco/eco_audit.json",
+          "sha256": "daebd580a45212014d1fb5709d86285b8cc6af6f778f7909d35a65086683a88f"
+        },
+        "buffers": 0,
+        "routed_audit": {
+          "path": "/home/shane/imem_runs/repair_06/control/routed_audit.json",
+          "sha256": "6a3e91bd38fd3dc1a17e3a44e62ea5bb4fd0ab1f25d19217d3fa445cc4af8353"
+        },
+        "final_drt_diodes": {},
+        "native_routing_diode_count": 0,
+        "artifacts": {
+          "netlist": {
+            "path": "/home/shane/imem_runs/repair_06/control/run/18-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+            "sha256": "fc158435b6d7be92de32c31740b4f83f293e43b7d081145cb1fdf68170c126f8"
+          },
+          "odb": {
+            "path": "/home/shane/imem_runs/repair_06/control/run/19-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+            "sha256": "8a63f0d7b04fea8afc558307287cc59f82e05ed878921f32613aca4a3c201b3d"
+          },
+          "sdc": {
+            "path": "/home/shane/imem_runs/repair_06/control/run/18-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+            "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+          },
+          "state": {
+            "path": "/home/shane/imem_runs/repair_06/control/run/21-openroad-stapostpnr/state_out.json",
+            "sha256": "4a398882459d88d2a376f4d21160bcf0e2547a29097e7727e71c340f95343cbc"
+          },
+          "spef": {
+            "path": "/home/shane/imem_runs/repair_06/control/run/20-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+            "sha256": "88f21f6bd4a8bb761d6339e1f4fa22cc8d0f779a589bc5b9edf804f9da199d44"
+          },
+          "gds": null,
+          "lef": null
+        },
+        "corners": {
+          "nom_slow_1p08V_125C": {
+            "setup_ws": 0.8664038620663316,
+            "setup_tns": 0,
+            "hold_ws": 0.6456042549964756,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 7,
+            "cap_violations": 0,
+            "fanout_violations": 1,
+            "annotation_gaps": 0
+          },
+          "nom_typ_1p20V_25C": {
+            "setup_ws": 6.79763287121779,
+            "setup_tns": 0,
+            "hold_ws": 0.3141464954865547,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 1,
+            "annotation_gaps": 0
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup_ws": 10.001566968821272,
+            "setup_tns": 0,
+            "hold_ws": 0.1206103584477261,
+            "hold_tns": 0,
+            "setup_violations": 0,
+            "hold_violations": 0,
+            "slew_violations": 0,
+            "cap_violations": 0,
+            "fanout_violations": 1,
+            "annotation_gaps": 0
+          }
+        },
+        "margins_above_floor_ns": {
+          "nom_slow_1p08V_125C": {
+            "setup": 0.5629701310663315,
+            "hold": 0.2724841539964756
+          },
+          "nom_typ_1p20V_25C": {
+            "setup": 0.6766463132177893,
+            "hold": 0.16839619048655471
+          },
+          "nom_fast_1p32V_m40C": {
+            "setup": 0.48510530282127284,
+            "hold": 0.10779893944772609
+          }
+        },
+        "strict_failures": [
+          "design__max_slew_violation__count__corner:nom_slow_1p08V_125C: 7 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C: 1 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 1 outside [0, 0]",
+          "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C: 1 outside [0, 0]"
+        ],
+        "standard_cell_area_um2": 509297,
+        "antenna_violating_nets": 0,
+        "antenna_violating_pins": 0,
+        "routing_drc_errors": 0
+      },
+      "area_delta_um2": 47,
+      "area_delta_vs_parent_um2": 47,
+      "eco_minus_control_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -0.0024513725077018877,
+          "hold": 0.0
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -0.0008286704890165808,
+          "hold": 0.0
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.0005506706357873981,
+          "hold": 0.0
+        }
+      },
+      "eco_minus_parent_ns": {
+        "nom_slow_1p08V_125C": {
+          "setup": -0.002488676002384338,
+          "hold": 0.0
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": -0.0009015011214916768,
+          "hold": 0.0
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": -0.0006163958407050529,
+          "hold": 1.3877788200278296e-06
+        }
+      },
+      "eco_vs_parent": {
+        "nom_slow_1p08V_125C": {
+          "setup": "regressed",
+          "hold": "tie"
+        },
+        "nom_typ_1p20V_25C": {
+          "setup": "regressed",
+          "hold": "tie"
+        },
+        "nom_fast_1p32V_m40C": {
+          "setup": "regressed",
+          "hold": "improved"
+        }
+      }
+    }
+  ],
+  "setup_attempts": [
+    {
+      "directory": "/home/shane/imem_runs/repair_01",
+      "status": "stopped before routing",
+      "logs": {
+        "eco": "/home/shane/imem_runs/repair_01/eco.log",
+        "control": "/home/shane/imem_runs/repair_01/control.log"
+      }
+    },
+    {
+      "directory": "/home/shane/imem_runs/repair_03",
+      "status": "stopped before routing",
+      "logs": {
+        "eco": "/home/shane/imem_runs/repair_03/eco.log",
+        "control": "/home/shane/imem_runs/repair_03/control.log"
+      }
+    }
+  ],
+  "final_artifacts": {
+    "netlist": {
+      "path": "/home/shane/imem_runs/repair_06/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.nl.v",
+      "sha256": "fe6faacc2a9298a7c56d61d688cfed68784533f5d7b913510808c9f354cef296"
+    },
+    "odb": {
+      "path": "/home/shane/imem_runs/repair_06/eco/run/19-odb-cellfrequencytables/tt_um_shanebri_top.odb",
+      "sha256": "a62b478144bcc957c039d84304585e454913390a0cfdeffef7d05b88edd6fce4"
+    },
+    "sdc": {
+      "path": "/home/shane/imem_runs/repair_06/eco/run/18-openroad-fillinsertion/tt_um_shanebri_top.sdc",
+      "sha256": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59"
+    },
+    "state": {
+      "path": "/home/shane/imem_runs/repair_06/eco/run/21-openroad-stapostpnr/state_out.json",
+      "sha256": "18952fdb446309e666094ca56c5468f6517a97bf11c926b7ee8d8b87ed1301a3"
+    },
+    "spef": {
+      "path": "/home/shane/imem_runs/repair_06/eco/run/20-openroad-rcx/nom/tt_um_shanebri_top.nom.spef",
+      "sha256": "ebdda37a77be49044ff9ca3c0a42fd3012cfca6addb6d0b18935d832b2b131d7"
+    },
+    "gds": {
+      "path": "/home/shane/imem_runs/repair_06/finish/native_gds/final/gds/tt_um_shanebri_top.gds",
+      "sha256": "11f440b10c2c8410b800d3f10d3bfef77af41248de167f2b544222c857571a56"
+    },
+    "lef": {
+      "path": "/home/shane/imem_runs/repair_06/finish/native_gds/final/lef/tt_um_shanebri_top.lef",
+      "sha256": "750cc8000ace4446dc35d269b358d0ea5b57063cd73120d5d737205625d05b54"
+    }
+  },
+  "final_sdc_matches_initial_candidate": true,
+  "qualification": {
+    "status": "complete",
+    "route_acceptance_status": "complete",
+    "route_acceptance_manifest": {
+      "path": "/home/shane/imem_runs/repair_06/finish/accepted_view/00-pio-routeacceptance/qualification/manifest.json",
+      "sha256": "3bff3f8bba9eb224e29850f8f92b89a470f24915629aea653e363bdb02000602"
+    },
+    "independent_sta_sessions": 9,
+    "independent_sta_manifest": {
+      "path": "/home/shane/imem_runs/repair_06/finish/accepted_view/00-pio-routeacceptance/qualification/replay/manifest.json",
+      "sha256": "b283d10734c4cd5e89fe3e31fd8d35abdadf2ae89dcdaf0a8e59fd579d1629e1"
+    },
+    "clock_sink_count": 3448,
+    "clock_report": {
+      "path": "/home/shane/imem_runs/repair_06/finish/accepted_view/00-pio-routeacceptance/qualification/clock_audit.json",
+      "sha256": "8876c3f8ee71799c076a82722ef056e42ae5abb42e3397324f82f7eff0dc2938"
+    },
+    "route_acceptance_log": "/home/shane/imem_runs/repair_06/finish/accepted_view/00-pio-routeacceptance/qualification.log",
+    "native_metrics": {
+      "route__drc_errors": 0,
+      "route__antenna_violation__count": 0,
+      "magic__drc_error__count": 0,
+      "magic__illegal_overlap__count": 0,
+      "design__lvs_device_difference__count": 0,
+      "design__lvs_net_difference__count": 0,
+      "design__lvs_property_fail__count": 0,
+      "design__lvs_error__count": 0,
+      "design__lvs_unmatched_device__count": 0,
+      "design__lvs_unmatched_net__count": 0,
+      "design__lvs_unmatched_pin__count": 0
+    },
+    "native_metrics_artifact": {
+      "path": "/home/shane/imem_runs/repair_06/finish/native_gds/final/metrics.json",
+      "sha256": "ce1f1da3c24c11fd832e9e4019f6e6df9543288794948454ba3bbb1cee31158a"
+    },
+    "native_flow_log": "/home/shane/imem_runs/repair_06/finish/native_gds/flow.log",
+    "native_check_logs": {
+      "magic_drc": [
+        "/home/shane/imem_runs/repair_06/finish/native_gds/07-magic-drc/magic-drc.log"
+      ],
+      "magic_gds_extraction": [
+        "/home/shane/imem_runs/repair_06/finish/native_gds/09-magic-spiceextraction/magic-spiceextraction.log"
+      ],
+      "actual_gds_lvs": [
+        "/home/shane/imem_runs/repair_06/finish/native_gds/11-netgen-lvs/netgen-lvs.log"
+      ]
+    },
+    "strict_route_finalization": {
+      "status": "pass",
+      "final_drt_added_diodes": {},
+      "unchanged_connectivity_and_placement": true,
+      "inter_net_contact_groups": 0,
+      "report": {
+        "path": "/home/shane/imem_runs/repair_06/strict_finalization/audit.json",
+        "sha256": "387e5192fe227ec2ea2faa73844a6bda2c8ee25a8b717c3b60b78b3438ef814e"
+      },
+      "log": "/home/shane/imem_runs/repair_06/strict_finalization/audit.log"
+    },
+    "parallel_actual_gds_lvs": {
+      "status": "pass",
+      "metrics": {
+        "design__lvs_device_difference__count": 0,
+        "design__lvs_net_difference__count": 0,
+        "design__lvs_property_fail__count": 0,
+        "design__lvs_error__count": 0,
+        "design__lvs_unmatched_device__count": 0,
+        "design__lvs_unmatched_net__count": 0,
+        "design__lvs_unmatched_pin__count": 0
+      },
+      "report": {
+        "path": "/home/shane/imem_runs/repair_06/lvs_exact/run/final/metrics.json",
+        "sha256": "5b7837a77b6ab8fbd9bc4b1b525214ad21d4f1a6a8db18e494459cc8caf460c7"
+      },
+      "streamed_inputs": {
+        "path": "/home/shane/imem_runs/repair_06/lvs_exact/inputs.json",
+        "sha256": "6f872fb1b9f2b4381820a672d1da5b75ce89b9b1e1b3b0989194c646f09c6de6"
+      },
+      "log": "/home/shane/imem_runs/repair_06/lvs_exact.log"
+    },
+    "commands": [],
+    "checks": {
+      "magic_drc": {
+        "status": "pass",
+        "errors": 0,
+        "step": "/home/shane/imem_runs/repair_06/finish/native_gds/07-magic-drc"
+      },
+      "strict_metrics": "pass",
+      "native_routing_drc_antenna": "pass",
+      "independent_gds_lvs": "pass",
+      "final_view_identity": "pass",
+      "pin_geometry": "pass",
+      "route_acceptance": "pass",
+      "tt_precheck": {
+        "status": "pass",
+        "tests": 9,
+        "proof": "/home/shane/imem_runs/repair_06/precheck_exact/manifest.json",
+        "proof_sha256": "5e802b58519a6c0379b94cb87bf5a9eee5f9078a576962067181515bca2ad69f"
+      },
+      "gate_tests": {
+        "status": "pass",
+        "tests": 49,
+        "proof": "/home/shane/imem_runs/repair_06/gates_retry/manifest.json",
+        "proof_sha256": "31e814347fc63a049974be82ba728bdf793e5cbced5310f0d6555315fca97349"
+      }
+    },
+    "sha256": {
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/final/gds/tt_um_shanebri_top.gds": "11f440b10c2c8410b800d3f10d3bfef77af41248de167f2b544222c857571a56",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/final/nl/tt_um_shanebri_top.nl.v": "fe6faacc2a9298a7c56d61d688cfed68784533f5d7b913510808c9f354cef296",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/final/lef/tt_um_shanebri_top.lef": "750cc8000ace4446dc35d269b358d0ea5b57063cd73120d5d737205625d05b54",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/final/sdc/tt_um_shanebri_top.sdc": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/final/spef/nom/tt_um_shanebri_top.nom.spef": "ebdda37a77be49044ff9ca3c0a42fd3012cfca6addb6d0b18935d832b2b131d7",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/21-openroad-stapostpnr/state_out.json": "18952fdb446309e666094ca56c5468f6517a97bf11c926b7ee8d8b87ed1301a3",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/09-magic-spiceextraction/config.json": "1d09ff122523aec26d1b1e51ef515d02ab10c38fd9753baae649f0dfd7b16881",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/09-magic-spiceextraction/state_in.json": "b37d6ad81f579498b185a228300d96857645ba72cff0881e6c8ae08d49c60a1c",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/final/metrics.json": "ce1f1da3c24c11fd832e9e4019f6e6df9543288794948454ba3bbb1cee31158a",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/resolved.json": "dc04158dca77d4f2aad9ecfd50b7be5c2b1caa03004cf22d29391b03207a98fc",
+      "/home/shane/imem_runs/repair_06/finish/accepted_view/00-pio-routeacceptance/qualification/manifest.json": "3bff3f8bba9eb224e29850f8f92b89a470f24915629aea653e363bdb02000602"
+    },
+    "log_directory": "/home/shane/imem_runs/repair_06/qualified",
+    "precheck": {
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "passed": 9,
+      "xml": {
+        "path": "/home/shane/imem_runs/repair_06/precheck_exact/precheck/reports/results.xml",
+        "sha256": "f180ad62574ceb9f967e9a720e7937320a8b1bdf3bba45106c6cb1e5e8e3facd"
+      },
+      "log": "/home/shane/imem_runs/repair_06/precheck_exact/precheck.log",
+      "receipt": {
+        "path": "/home/shane/imem_runs/repair_06/precheck_exact/manifest.json",
+        "sha256": "5e802b58519a6c0379b94cb87bf5a9eee5f9078a576962067181515bca2ad69f"
+      }
+    },
+    "gate": {
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "passed": 49,
+      "xml": {
+        "path": "/home/shane/imem_runs/repair_06/gates_retry/test/results.xml",
+        "sha256": "a3f65f2af31b73890513b1c0ddca199599b91e47dd789e3888e430e854815cc8"
+      },
+      "log": "/home/shane/imem_runs/repair_06/gates_retry/gate_tests.log",
+      "receipt": {
+        "path": "/home/shane/imem_runs/repair_06/gates_retry/manifest.json",
+        "sha256": "31e814347fc63a049974be82ba728bdf793e5cbced5310f0d6555315fca97349"
+      }
+    }
+  },
+  "execution_notes": [
+    "First gate launch could not load libexpat at VPI startup. The passing retry added the pinned Expat library to LD_LIBRARY_PATH and used the same netlist.",
+    "The passing precheck used the native Magic.WriteLEF state containing the exact GDS, LEF and netlist after an early precheck launch found no LEF."
+  ],
+  "open_issues": []
+}

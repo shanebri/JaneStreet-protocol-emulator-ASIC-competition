@@ -164,6 +164,23 @@ can also run with `python -m unittest discover -s test -p test_pio_host.py -v`.
 
 ## Python ISA reference and RTL differential suite
 
+The opt-in [64-word IMEM candidate](../docs/imem64_feasibility.md) adds
+pin tests for both program banks, PC and address rollover, wrap, and JMP
+paging. The combined suite also tests traffic between two upper-half
+programs with the engine link active.
+
+```sh
+python test/run.py --imem64 --engine-link --build-dir test/sim_build/imem64_trial
+make -C test IMEM64=yes ENGINE_LINK=yes
+python -m unittest discover -s test -p test_imem_tools.py -v
+```
+
+`python tools/pioasm.py --imem64 --origin 0x20 program.asm` assembles a
+contiguous image to load at address `0x20`. JMP labels must be in the
+same half as the instruction. Numeric JMP operands are page offsets
+`0` through `31`. The Python reference supports `Engine(imem_addr_w=6)`
+and `Chip(imem_addr_w=6)`.
+
 The reference model implements the documented 0x21 binary ISA using only the
 Python standard library. `Engine` runs one machine
 with optional accepted host operations. `Chip` adds the nibble bus, two banked

@@ -27,7 +27,13 @@ module tb ();
 
   // All regression stimulus and observations use the external project pins.
   tt_um_shanebri_top
+`ifdef IMEM64_RTL
+      #(.IMEM_ADDR_W(6)
 `ifdef ENGINE_LINK_RTL
+        , .ENABLE_ENGINE_LINK(1'b1)
+`endif
+      )
+`elsif ENGINE_LINK_RTL
       #(.ENABLE_ENGINE_LINK(1'b1))
 `endif
   user_project (

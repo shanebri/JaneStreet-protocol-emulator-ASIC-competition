@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "commands": [],
+  "checks": {
+    "magic_drc": {
+      "status": "pass",
+      "errors": 0,
+      "step": "/home/shane/imem_runs/repair_06/finish/native_gds/07-magic-drc"
+    },
+    "strict_metrics": "pass",
+    "native_routing_drc_antenna": "pass",
+    "independent_gds_lvs": "pass",
+    "final_view_identity": "pass",
+    "pin_geometry": "pass",
+    "route_acceptance": "pass",
+    "tt_precheck": {
+      "status": "pass",
+      "tests": 9,
+      "proof": "/home/shane/imem_runs/repair_06/precheck_exact/manifest.json",
+      "proof_sha256": "5e802b58519a6c0379b94cb87bf5a9eee5f9078a576962067181515bca2ad69f"
+    },
+    "gate_tests": {
+      "status": "pass",
+      "tests": 49,
+      "proof": "/home/shane/imem_runs/repair_06/gates_retry/manifest.json",
+      "proof_sha256": "31e814347fc63a049974be82ba728bdf793e5cbced5310f0d6555315fca97349"
+    }
+  },
+  "sha256": {
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/final/gds/tt_um_shanebri_top.gds": "11f440b10c2c8410b800d3f10d3bfef77af41248de167f2b544222c857571a56",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/final/nl/tt_um_shanebri_top.nl.v": "fe6faacc2a9298a7c56d61d688cfed68784533f5d7b913510808c9f354cef296",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/final/lef/tt_um_shanebri_top.lef": "750cc8000ace4446dc35d269b358d0ea5b57063cd73120d5d737205625d05b54",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/final/sdc/tt_um_shanebri_top.sdc": "7088ce29adb0f7213b0f3ed4b76177f104819061b87b32bf4f166ff50e055d59",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/final/spef/nom/tt_um_shanebri_top.nom.spef": "ebdda37a77be49044ff9ca3c0a42fd3012cfca6addb6d0b18935d832b2b131d7",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/21-openroad-stapostpnr/state_out.json": "18952fdb446309e666094ca56c5468f6517a97bf11c926b7ee8d8b87ed1301a3",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/09-magic-spiceextraction/config.json": "1d09ff122523aec26d1b1e51ef515d02ab10c38fd9753baae649f0dfd7b16881",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/09-magic-spiceextraction/state_in.json": "b37d6ad81f579498b185a228300d96857645ba72cff0881e6c8ae08d49c60a1c",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/final/metrics.json": "ce1f1da3c24c11fd832e9e4019f6e6df9543288794948454ba3bbb1cee31158a",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/resolved.json": "dc04158dca77d4f2aad9ecfd50b7be5c2b1caa03004cf22d29391b03207a98fc",
+    "/home/shane/imem_runs/repair_06/finish/accepted_view/00-pio-routeacceptance/qualification/manifest.json": "3bff3f8bba9eb224e29850f8f92b89a470f24915629aea653e363bdb02000602"
+  }
+}

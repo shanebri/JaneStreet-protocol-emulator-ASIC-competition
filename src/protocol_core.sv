@@ -2,7 +2,9 @@
 
 // One PIO-inspired state machine. There is no protocol-specific serializer.
 // All ordinary instructions retire in one SM tick; stalls are explicit.
-module protocol_core (
+module protocol_core #(
+    parameter int IMEM_ADDR_W = 5
+) (
     input wire clk, rst_n, enable,
     input wire [3:0] host_address,
     input wire host_write_en,
@@ -13,7 +15,7 @@ module protocol_core (
     input wire word_write, snapshot_read, imem_write,
     input wire [31:0] write_word,
     input wire [7:0] data_address,
-    input wire [4:0] imem_address,
+    input wire [IMEM_ADDR_W-1:0] imem_address,
     input wire [15:0] imem_write_data,
     input wire rx_link_owned, rx_link_pop, tx_link_owned, tx_link_push,
     input wire [31:0] tx_link_data,
@@ -33,7 +35,8 @@ module protocol_core (
     reg [4:0] delay_left;
     reg [15:0] divider, divider_left;
     reg [13:0] shiftctrl;
-    reg [15:0] execctrl;
+    localparam int EXECCTRL_W = IMEM_ADDR_W == 6 ? 19 : 16;
+    reg [EXECCTRL_W-1:0] execctrl;
     reg [20:0] pinctrl;
     reg [27:0] route;
     reg [3:0] filter_enable;
@@ -56,7 +59,7 @@ module protocol_core (
     wire clear_errors = control_command[3];
     wire config_write = word_write && !running;
 
-    wire [4:0] current_pc;
+    wire [IMEM_ADDR_W-1:0] current_pc;
     wire [15:0] fetched_instruction;
     wire [15:0] instruction = exec_pending ? exec_instruction : fetched_instruction;
     wire [2:0] opcode;
@@ -68,10 +71,24 @@ module protocol_core (
     wire sm_tick = enable && running && divider_left == 0 && !start && !stop;
     wire attempt = sm_tick && delay_left == 0;
     reg stall, branch;
-    reg [4:0] branch_target;
+    reg [IMEM_ADDR_W-1:0] branch_target;
     wire retire = attempt && !stall && !illegal && !halt;
 
-    instruction_fetch fetch (
+    wire [IMEM_ADDR_W-1:0] entry, wrap_bottom, wrap_top, jmp_target;
+    if (IMEM_ADDR_W == 6) begin: paged_imem
+        assign entry = {execctrl[18], execctrl[14:10]};
+        assign wrap_top = {execctrl[17], execctrl[9:5]};
+        assign wrap_bottom = {execctrl[16], execctrl[4:0]};
+        // For EXEC, current_pc already points to the next program instruction.
+        assign jmp_target = {current_pc[5], arg[4:0]};
+    end else begin: single_page_imem
+        assign entry = execctrl[14:10];
+        assign wrap_top = execctrl[9:5];
+        assign wrap_bottom = execctrl[4:0];
+        assign jmp_target = arg[4:0];
+    end
+
+    instruction_fetch #(.IMEM_ADDR_W(IMEM_ADDR_W)) fetch (
         .clk(clk), .pc_addr(current_pc),
         // IMEM has no reset branch: unlike architectural state/FIFO storage,
         // it must reject reset-edge intent explicitly to retain firmware.
@@ -79,11 +96,11 @@ module protocol_core (
         .load_addr(imem_address), .load_data(imem_write_data),
         .instr_out(fetched_instruction), .host_read_data(imem_read_data)
     );
-    pc program_counter (
-        .clk(clk), .rst(!rst_n), .restart(start), .entry(execctrl[14:10]),
+    pc #(.IMEM_ADDR_W(IMEM_ADDR_W)) program_counter (
+        .clk(clk), .rst(!rst_n), .restart(start), .entry(entry),
         .advance(retire && (!exec_pending || branch)), .branch(branch),
-        .target(branch_target), .wrap_bottom(execctrl[4:0]),
-        .wrap_top(execctrl[9:5]), .pc_out(current_pc)
+        .target(branch_target), .wrap_bottom(wrap_bottom),
+        .wrap_top(wrap_top), .pc_out(current_pc)
     );
     decoder decode (
         .instruction(instruction), .sideset_enable(execctrl[15]),
@@ -168,7 +185,7 @@ module protocol_core (
     always @* begin
         next_x = x; next_y = y; next_osr = osr; next_isr = isr;
         next_out_count = out_count; next_in = in_count;
-        stall = 0; branch = 0; branch_target = arg[4:0];
+        stall = 0; branch = 0; branch_target = jmp_target;
         tx_pop_request = 0; rx_push_request = 0; rx_push_data = isr;
         pin_write = 0; dir_write = 0; pin_value = 0; inject = 0; injected_word = 0;
         irq_set = 0; irq_clear = 0; wait_value = 0;
@@ -214,7 +231,7 @@ module protocol_core (
                     4: begin dir_write = 1; pin_value = out_value; end
                     1: next_x = out_value;
                     2: next_y = out_value;
-                    5: begin branch = 1; branch_target = out_value[4:0]; end
+                    5: begin branch = 1; branch_target = out_value[IMEM_ADDR_W-1:0]; end
                     6: begin next_isr = out_value; next_in = bit_count; end
                     7: begin inject = 1; injected_word = out_value[15:0]; end
                     default: ;
@@ -240,7 +257,7 @@ module protocol_core (
                     1: next_x = mov_value;
                     2: next_y = mov_value;
                     4: begin inject = 1; injected_word = mov_value[15:0]; end
-                    5: begin branch = 1; branch_target = mov_value[4:0]; end
+                    5: begin branch = 1; branch_target = mov_value[IMEM_ADDR_W-1:0]; end
                     6: begin next_isr = mov_value; next_in = 0; end
                     7: begin next_osr = mov_value; next_out_count = 0; end
                     default: ;
@@ -285,7 +302,7 @@ module protocol_core (
             5: selected_data = {18'd0, in_count, 2'b0, out_count};
             9: selected_data = rx_link_owned ? 32'd0 : rx_data;
             8'h10: selected_data = {18'd0, shiftctrl};
-            8'h11: selected_data = {16'd0, execctrl};
+            8'h11: selected_data = {{(32-EXECCTRL_W){1'b0}}, execctrl};
             8'h12: selected_data = {11'd0, pinctrl};
             8'h13: selected_data = {16'd0, divider};
             8'h14: selected_data = {24'd0, irq};
@@ -299,7 +316,7 @@ module protocol_core (
         host_read_data = 0;
         case (host_address)
             1: host_read_data = status;
-            8: host_read_data = {3'd0, current_pc};
+            8: host_read_data = {{(8-IMEM_ADDR_W){1'b0}}, current_pc};
             11: host_read_data = {1'b0, rx_level, 1'b0, tx_level};
             12: host_read_data = irq;
             13: host_read_data = {4'd0, debug_flags};
@@ -317,7 +334,7 @@ module protocol_core (
             x <= 0; y <= 0; osr <= 0; isr <= 0;
             out_count <= 32; in_count <= 0;
             delay_left <= 0; divider <= 1; divider_left <= 0;
-            shiftctrl <= 14'h0003; execctrl <= 16'h03e0; pinctrl <= 0;
+            shiftctrl <= 14'h0003; execctrl <= EXECCTRL_W'(16'h03e0); pinctrl <= 0;
             pins <= 12'hf01; directions <= 0; open_drain <= 0; route <= 0; filter_enable <= 0; irq <= 0; irq_waiting <= 0;
             debug_flags <= 0; exec_pending <= 0; exec_instruction <= 0;
         end else begin
@@ -346,7 +363,7 @@ module protocol_core (
                     8'h18: open_drain <= write_word[11:8];
                     8'h19: filter_enable <= write_word[3:0];
                     8'h10: shiftctrl <= write_word[13:0];
-                    8'h11: execctrl <= write_word[15:0];
+                    8'h11: execctrl <= write_word[EXECCTRL_W-1:0];
                     8'h12: pinctrl <= write_word[20:0] & 21'h1f7f7f;
                     8'h13: divider <= write_word[15:0] == 0 ? 16'd1 : write_word[15:0];
                     default: ;
