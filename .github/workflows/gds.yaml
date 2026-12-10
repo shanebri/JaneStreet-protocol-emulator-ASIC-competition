@@ -129,3 +129,19 @@ jobs:
           path: |
             test/results.xml
             test/tb.fst
+
+  viewer:
+    # GitHub Pages only accepts deployments from the default branch.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: gds
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the 3D layout viewer
+        id: deployment
+        uses: TinyTapeout/tt-gds-action/viewer@ttihp27a
