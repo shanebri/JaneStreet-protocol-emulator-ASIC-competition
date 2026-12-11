@@ -23,6 +23,11 @@ From the repository root, verify and extract the five submission files with
 python3 tools/timing/verify_imem64_release.py releases/imem64-20261209 --extract-layout qualified-gds
 ```
 
+On December 11, 2026 the archive was repacked to rename the project to
+Dioscuri. Only `source/info.yaml` and `layout/info.yaml` (title and description)
+changed; every other entry, including the GDS, LEF, netlist, SDC and all
+evidence, is byte-identical, and the manifest records the new archive hash.
+
 [Release manifest](manifest.json) · [Qualified archive](qualified-layout.zip) ·
 [Feasibility and repair report](../../docs/imem64_feasibility.md) ·
 [Previous qualified release](../engine-link-20261202/README.md) ·

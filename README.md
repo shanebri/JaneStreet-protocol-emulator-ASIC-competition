@@ -1,6 +1,8 @@
-# Programmable Protocol Emulator — dual PIO revision 0x22
+# Dioscuri — twin-engine programmable protocol emulator (revision 0x22)
 
-A PIO-inspired protocol engine for the Jane Street ASIC competition, targeting
+Dioscuri is named for the mythical twins Castor and Pollux: two independent
+firmware-programmable I/O engines that can also be chained through a hardware
+engine link. It is a PIO-inspired protocol engine for the Jane Street ASIC competition, targeting
 **8×4 Tiny Tapeout tiles on IHP CMOS5L**. Protocol timing and framing are firmware.
 The old accumulator and dedicated UART transmitter have been replaced.
 
@@ -94,30 +96,19 @@ button-triggered firmware UART demo; `./fpga/test.ps1` verifies its behavior.
 
 ## Qualified implementation and current work
 
-The 50 MHz dual-engine ASIC baseline at `bb7c5ef` passes extracted three-corner
-timing/electrical checks, routing/Magic DRC, antenna, LVS, Tiny Tapeout precheck
-and all **39 functional gate-level tests** in
-[Actions run 40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430).
-At that CI baseline, core utilization excluding filler is **31.52%**, worst
-overall setup margin is **0.303 ns**, and worst hold margin is **0.0128 ns**.
+The submission layout is [release `imem64-20261209`](releases/imem64-20261209/README.md)
+(revision `0x22`, engine link enabled, 50 MHz, GDS SHA-256 `11f440b1…`). It passes
+three-corner extracted timing and electrical checks, routing and Magic DRC, antenna,
+actual-GDS LVS, all nine Tiny Tapeout prechecks and **49 functional gate-level tests**
+on the exact netlist. It is held to the six setup/hold floors of the original CI
+release ([run 40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430)):
+worst slow-corner setup margin is **0.864 ns** against a **0.303 ns** floor.
 
-The November 4 predecessor incorporated the
-[November 4 timing-headroom repair](docs/timing_headroom_20261104.md), following
-the [qualified control/hold increments](docs/control_refactor_20261030.md).
-The fresh production build passes all required checks, all nine prechecks and
-all 39 gate tests. Worst setup/hold margins improve from **0.393477 / 0.048140 ns**
-to **0.532950 / 0.089366 ns**; all six corner minima improve. Local endpoint
-costs are itemized in the report. ASIC RTL and architectural cycles are unchanged.
-No new GitHub CI result is claimed. Native KLayout DRC remains disabled; the
-full SG13 KLayout deck passes through precheck. Implementation changes require
-comparison against the current passing parent, explicit margin budgets and
-complete requalification.
-
-See [project status](docs/project_status.md) for exact evidence, physical-check
-scope and timing margins; the [coverage audit](docs/timing_coverage_audit_20261029.md)
-explains the misleading native register-setup `Infinity` metric. The
-[documentation guide](docs/README.md) separates current contracts and commands
-from historical experiments and architecture proposals.
+See [project status](docs/project_status.md) for the full per-corner table, the
+[64-word IMEM decision record](docs/imem64_feasibility.md) for the budget and repair
+history, and the [documentation guide](docs/README.md), which separates current
+contracts from historical experiments. No 0x22 FPGA board run has been recorded yet;
+the Arty results above were taken on revision 0x21, whose programs run unchanged on 0x22.
 
 The [extended FPGA campaign](tools/bringup/EXTENDED.md) provides the test and
 capture procedures for dual-engine stress, FIFO boundaries, recovery, pad
@@ -138,17 +129,10 @@ and protocol pins against both RTL and the generated gate netlist. FPGA bring-up
 exercises the host and firmware with physical protocol peers.
 [Verification instructions](test/README.md) · [Qualification results](docs/project_status.md)
 
-The active December 2, 2026 engine-link layout passed its six approved timing
-floors, 42 exact-netlist gate tests, and Tiny Tapeout precheck for the March
-shuttle. [Exact release archive and verification](releases/engine-link-20261202/README.md).
-
-The prior submission candidate `7dd05b6f512b63e2fd21dde00664d5fe303819ca` passed the
-CMOS5L GDS build, all-corner timing and electrical checks, the pinned Tiny
-Tapeout precheck, and all 39 functional gate-level tests.
-[GDS build](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130089886221) ·
-[GDS artifact](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/artifacts/13812074130) ·
-[Precheck](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200977) ·
-[Gate tests](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/42890453050/job/130207200862)
+The submitted layout is the December 9, 2026 64-word IMEM release:
+[exact archive and verification](releases/imem64-20261209/README.md). The
+December 2 engine-link release (revision 0x21) remains archived for rollback in
+[releases/engine-link-20261202](releases/engine-link-20261202/README.md).
 
 The [release workflow](.github/workflows/gds.yaml) packages the archived views
 with the March shuttle action and checks their hashes after precheck. See the

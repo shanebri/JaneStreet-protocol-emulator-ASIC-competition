@@ -1,6 +1,6 @@
 # Documentation guide
 
-Start with the [qualified engine-link release](../releases/engine-link-20261202/README.md)
+Start with the [qualified 64-word IMEM release](../releases/imem64-20261209/README.md)
 or [project status and qualification](project_status.md) for the current
 design, exact passing ASIC build, timing margins and outstanding hardware work.
 The root [README](../README.md) is the entry point for users.

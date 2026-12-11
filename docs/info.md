@@ -1,6 +1,6 @@
 ## Current implementation status
 
-The submitted dual-engine 8x4 CMOS5L layout is release `imem64-20261209`
+Dioscuri is a twin-engine programmable protocol emulator. The submitted dual-engine 8x4 CMOS5L layout is release `imem64-20261209`
 (revision `0x22`: 64-word instruction memory per engine, engine link enabled).
 It is qualified at 50 MHz by extracted STA/electrical checks in three corners,
 physical checks, actual-GDS LVS, Tiny Tapeout precheck and 49 functional gate
