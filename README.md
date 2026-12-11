@@ -1,10 +1,10 @@
-# Programmable Protocol Emulator — dual PIO revision 0x21
+# Programmable Protocol Emulator — dual PIO revision 0x22
 
 A PIO-inspired protocol engine for the Jane Street ASIC competition, targeting
 **8×4 Tiny Tapeout tiles on IHP CMOS5L**. Protocol timing and framing are firmware.
 The old accumulator and dedicated UART transmitter have been replaced.
 
-- Two independent state machines, each with 32 words of 16-bit writable
+- Two independent state machines, each with 64 words of 16-bit writable
   instruction memory, programmable entry point and zero-overhead wrap.
 - 32-bit OSR, ISR, X and Y; shifts of 1–32 bits in either direction.
 - Per-engine independent four-word, 32-bit TX/RX FIFOs with blocking/nonblocking operations,
@@ -16,14 +16,17 @@ The old accumulator and dedicated UART transmitter have been replaced.
   Delays, input/IRQ waits and FIFO backpressure are explicit exceptions.
 - Synchronous four-bit host transport with byte registers, plus a small label-aware Python assembler.
 
-This is a **breaking ISA/host-map update** (revision register `0xF` reads `0x21`).
+Revision register `0xF` reads `0x22`: revision 0x21 with each engine's
+instruction memory doubled to 64 words (paged JMP, six-bit PC, three new
+EXECCTRL bits). Revision 0x21 programs run unchanged in words 0–31. Relative
+to the earlier accumulator V0 this is a **breaking ISA/host-map update**.
 Old accumulator firmware must be replaced. It is PIO-inspired, not a binary
 compatible RP2040 implementation. The host transport is low-nibble-first; existing PIO UART/SPI binaries retain
 their meaning. The [dual-PIO extension](docs/dual_pio.md) adds engine selection, exclusive GPIO
-ownership and group control while retaining VERSION=0x21. FIFO joining, fractional
+ownership and group control. FIFO joining, fractional
 clock division and external DMA are not implemented.
 
-[Qualified ASIC release](releases/engine-link-20261202/README.md) ·
+[Qualified ASIC release](releases/imem64-20261209/README.md) ·
 [Arty engine-link results](tools/bringup/ENGINE_LINK_DEMO.md#december-5-2026-board-result) ·
 [PS/2 board results](docs/ps2.md#december-1-2026-board-results)
 

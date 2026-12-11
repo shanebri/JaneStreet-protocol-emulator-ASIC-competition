@@ -18,7 +18,7 @@ a general-purpose RAM address space, stack, cache, or LOAD/STORE instructions.
 
 | Storage | Organization | Capacity | Access |
 | --- | --- | --- | --- |
-| Instruction memory | 32 x 16 bits | 64 bytes | Host writes while stopped; PC fetches instructions |
+| Instruction memory | 64 x 16 bits per engine (revision 0x22) | 128 bytes | Host writes while stopped; PC fetches instructions |
 | TX FIFO | 4 x 32 bits | 16 bytes | Host writes; PULL/autopull consume |
 | RX FIFO | 4 x 32 bits | 16 bytes | PUSH/autopush produce; host reads consume |
 | X, Y, OSR, ISR | Four 32-bit registers | 16 bytes | Instruction datapath and host debug access |

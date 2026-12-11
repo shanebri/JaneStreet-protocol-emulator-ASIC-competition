@@ -1,7 +1,7 @@
 # Dual PIO extension, revision 1
 
-The ASIC contains two independent PIO engines. Each has a 32x16 writable
-instruction store, four-word 32-bit TX and RX FIFOs, X/Y/OSR/ISR, five-bit PC,
+The ASIC contains two independent PIO engines. Each has a 64x16 writable
+instruction store, four-word 32-bit TX and RX FIFOs, X/Y/OSR/ISR, six-bit PC,
 divider, delay, EXEC state, routing/configuration, output latches, IRQs and errors.
 Both can execute an ordinary instruction on the same core edge at divider 1.
 The ISA and explicit stall/delay rules in [isa.md](isa.md) apply to each engine.
@@ -18,8 +18,9 @@ fractional divider, or USB/Ethernet logic in this extension.
 ## Discovery and engine selection
 
 The host byte transport and existing register addresses are unchanged. Reading
-byte address `F` returns `0x21`, the compatible ISA/transport revision. Existing
-engine-0 software, including the exact I2C version check, continues to work.
+byte address `F` returns `0x22` (revision 0x21 with 64-word IMEM; see
+[isa.md](isa.md)). Existing engine-0 software continues to work; the I2C driver
+accepts both 0x21 and 0x22.
 
 A complete byte write of 0 or 1 to address `F` selects that engine. Other values
 are ignored. Reset selects engine 0. Bytes `0..E` address the selected engine.
