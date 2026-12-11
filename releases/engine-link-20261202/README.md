@@ -15,7 +15,7 @@ November 4 qualification remains available for rollback.
 The archive contains the layout, physical implementation views, exact source
 inputs, and the qualification evidence. The [release workflow](../../.github/workflows/gds.yaml)
 packages these views into `tt_submission`, runs Tiny Tapeout precheck, and
-checks their hashes. The [first packaging run](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/47589409190)
+checks their hashes. The [first packaging run](https://github.com/shanebri/Dioscuri/actions/runs/47589409190)
 passed these checks. Fresh synthesis and routing produce a different artifact
 that requires its own qualification.
 

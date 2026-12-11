@@ -17,8 +17,8 @@ timing closure.
 
 ## Measured physical baseline
 
-Source: [GDS build log](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39379346181/job/118484607674)
-and [layout render](https://shanebri.github.io/JaneStreet-protocol-emulator-ASIC-competition/gds_render.png).
+Source: [GDS build log](https://github.com/shanebri/Dioscuri/actions/runs/39379346181/job/118484607674)
+and [layout render](https://shanebri.github.io/Dioscuri/gds_render.png).
 The logs, rather than colored-pixel coverage, establish utilization.
 
 | Measurement | Value |

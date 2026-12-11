@@ -112,7 +112,7 @@ reference remain documented in [the area budget](architecture_area_budget.md).
 ## Physical qualification and subsequent tooling
 
 The 2026-10-20 implementation session did not run a dual-engine physical flow.
-That limitation is historical: [run 40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430)
+That limitation is historical: [run 40938542430](https://github.com/shanebri/Dioscuri/actions/runs/40938542430)
 subsequently passed GDS, strict extracted STA/electrical checks, precheck and
 39 gate tests for `bb7c5ef`. The [status page](project_status.md) records exact
 corners, area, DRC scope and tight fast-corner hold margin. Earlier failing

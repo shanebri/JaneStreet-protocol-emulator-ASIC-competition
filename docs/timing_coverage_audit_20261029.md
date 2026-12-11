@@ -1,6 +1,6 @@
 # Timing coverage audit: successful GitHub GDS build
 
-Audited run: [40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430), commit `bb7c5ef3c54a7ae2733bbfae82aa940016375007`.
+Audited run: [40938542430](https://github.com/shanebri/Dioscuri/actions/runs/40938542430), commit `bb7c5ef3c54a7ae2733bbfae82aa940016375007`.
 Evidence: `GDS_logs` artifact 12938512721, SHA256
 `d4324384dc97112bf01ec3097c76cba63ce80cfb30319e702fa9ec5526bcf719`.
 

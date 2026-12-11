@@ -53,7 +53,7 @@ Ethernet implementation is present. See the [datasheet](info.md),
 
 ## Qualified ASIC baseline
 
-The completed [GitHub Actions run 40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430)
+The completed [GitHub Actions run 40938542430](https://github.com/shanebri/Dioscuri/actions/runs/40938542430)
 qualifies source commit `bb7c5ef3c54a7ae2733bbfae82aa940016375007`:
 
 | Check | Evidence/result |
@@ -98,8 +98,8 @@ artifact, not absent timing coverage; see the [coverage audit](timing_coverage_a
 | Reported routed wire length / vias | Approximately 1.436 m / 171646 |
 
 The [LVS closure record](timing_lvs_closure_20261029.md) explains the serialized
-route-short repair. [GDS reports](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430/artifacts/12938512721)
-and the [submission artifact](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430/artifacts/12937579269)
+route-short repair. [GDS reports](https://github.com/shanebri/Dioscuri/actions/runs/40938542430/artifacts/12938512721)
+and the [submission artifact](https://github.com/shanebri/Dioscuri/actions/runs/40938542430/artifacts/12937579269)
 identify the qualified output. Artifact retention is finite; preserve release
 copies and hashes. A source merge does not independently qualify a different
 merge commit's output: inspect the workflow for the exact revision being released.

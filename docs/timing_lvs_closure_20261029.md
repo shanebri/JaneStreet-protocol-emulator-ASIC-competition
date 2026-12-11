@@ -1,7 +1,7 @@
 # LVS closure of the 50 MHz production flow
 
 Status update, 2026-10-29: the production repair at `bb7c5ef` is qualified by
-[Actions run 40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430).
+[Actions run 40938542430](https://github.com/shanebri/Dioscuri/actions/runs/40938542430).
 GDS, strict three-corner extracted timing/electrical checks, routing/Magic DRC,
 antenna, LVS, Tiny Tapeout precheck, viewer and all 39 functional gate tests pass.
 KLayout DRC was disabled. The [project status page](project_status.md) gives the
@@ -15,7 +15,7 @@ evidence, not a claim that every local trial/launcher succeeded.
 ## Exact failure and cause
 
 Checkpoint `8617565373db9f7cd351ab13db2ca456a63d0fff` failed the GitHub
-[GDS run 40797631740](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40797631740).
+[GDS run 40797631740](https://github.com/shanebri/Dioscuri/actions/runs/40797631740).
 The frozen local clean production build independently reproduced nine LVS
 errors after passing native route DRC, antenna and the strict timing checks.
 Both compared circuits contain 25,642 devices. The layout has 25,506 nets,
@@ -114,6 +114,6 @@ metric fields are zero, and Netgen reports that circuits match uniquely.
 `timing/20261029-lvs-closure/repaired-lvs.rpt` retains the report. This early
 independent check does not substitute for the ongoing full production checks.
 Repair commit `bb7c5ef3c54a7ae2733bbfae82aa940016375007` completed successfully in
-[Tiny Tapeout Actions](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430),
+[Tiny Tapeout Actions](https://github.com/shanebri/Dioscuri/actions/runs/40938542430),
 including the previously pending precheck job. Preserve the exact artifacts;
 qualify subsequent ASIC implementation changes independently.

@@ -16,8 +16,8 @@ The next implementation is a measured sequence: establish a reset/host timing co
 
 ## Evidence and scope
 
-- [GitHub Actions build 39495891524](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39495891524), [physical job](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39495891524/job/118880709112).
-- [GDS_logs artifact 12307955521](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39495891524/artifacts/12307955521), 251,285,023 bytes. Download SHA-256 verified as `a81d874ee1a4e65360ed533e6b86530e3d685aa13a0d4e6434cf035e7f517e23`.
+- [GitHub Actions build 39495891524](https://github.com/shanebri/Dioscuri/actions/runs/39495891524), [physical job](https://github.com/shanebri/Dioscuri/actions/runs/39495891524/job/118880709112).
+- [GDS_logs artifact 12307955521](https://github.com/shanebri/Dioscuri/actions/runs/39495891524/artifacts/12307955521), 251,285,023 bytes. Download SHA-256 verified as `a81d874ee1a4e65360ed533e6b86530e3d685aa13a0d4e6434cf035e7f517e23`.
 - LibreLane `3.1.0.dev3`; IHP SG13CMOS5L PDK `2bbec755dc67ca3db0261c3d6163e15735d66710`; clock target 20 ns.
 - Examined all three post-route corners' `max.rpt`, the slow-corner checks/violator list, effective SDC, resolved configuration, and routed netlist. Parsed 1,000 detailed setup paths per corner and mapped the worst endpoint back to its RTL state.
 - Compact source evidence and arithmetic are retained in [timing/37c74dc](../archive/timing/37c74dc/README.md). The full ZIP and extracted reports are local ignored build products under `test/sim_build/timing_review_37c74dc/`.

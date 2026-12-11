@@ -31,7 +31,7 @@ covering the required corner is needed before proceeding with physical promotion
 ## Passing parent and change limits
 
 The passing physical parent is `bb7c5ef3c54a7ae2733bbfae82aa940016375007`,
-[production run 40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430).
+[production run 40938542430](https://github.com/shanebri/Dioscuri/actions/runs/40938542430).
 The working checkout starts at `51be3fe`; its submitted ASIC RTL, constraints,
 configuration, source list and flow Python/Tcl match that qualified parent.
 Pre-existing bytecode and historical LVS work products are unrelated local changes.

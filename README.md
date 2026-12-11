@@ -101,7 +101,7 @@ The submission layout is [release `imem64-20261209`](releases/imem64-20261209/RE
 three-corner extracted timing and electrical checks, routing and Magic DRC, antenna,
 actual-GDS LVS, all nine Tiny Tapeout prechecks and **49 functional gate-level tests**
 on the exact netlist. It is held to the six setup/hold floors of the original CI
-release ([run 40938542430](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/40938542430)):
+release ([run 40938542430](https://github.com/shanebri/Dioscuri/actions/runs/40938542430)):
 worst slow-corner setup margin is **0.864 ns** against a **0.303 ns** floor.
 
 See [project status](docs/project_status.md) for the full per-corner table, the
@@ -136,7 +136,7 @@ December 2 engine-link release (revision 0x21) remains archived for rollback in
 
 The [release workflow](.github/workflows/gds.yaml) packages the archived views
 with the March shuttle action and checks their hashes after precheck. See the
-[release runs](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/workflows/gds.yaml) for the submission artifact.
+[release runs](https://github.com/shanebri/Dioscuri/actions/workflows/gds.yaml) for the submission artifact.
 
 Codex assisted with comparing the shuttle configuration and drafting the
 submission documentation. The timing-closure work plan records how AI was

@@ -85,7 +85,7 @@ functional simulations do not prove setup/hold closure or CDC reliability.
 
 The upstream `TinyTapeout/tt-gds-action/gl_test@ihp-cmos5l` action checks results
 with `! grep failure results.xml`, including testcase metadata. In
-[run 39379346181](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39379346181/job/118519148257),
+[run 39379346181](https://github.com/shanebri/Dioscuri/actions/runs/39379346181/job/118519148257),
 all 27 tests passed, but the name
 `i2c_reset_mid_byte_and_permanent_scl_clear_failure` triggered that check. It is
 now named `i2c_reset_mid_byte_and_permanent_scl_clear_rejected`; its assertions,

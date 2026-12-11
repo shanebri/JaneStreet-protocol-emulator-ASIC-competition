@@ -19,8 +19,8 @@ repair is a credible next experiment, not a demonstrated solution.
 
 Candidate commit: `85506c60783641f7f0a14e13a7e099c9a9b9603f`,
 "slow corner fix #1".
-[GDS run 39707891759](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39707891759),
-[failed job 119592122597](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39707891759/job/119592122597).
+[GDS run 39707891759](https://github.com/shanebri/Dioscuri/actions/runs/39707891759),
+[failed job 119592122597](https://github.com/shanebri/Dioscuri/actions/runs/39707891759/job/119592122597).
 
 The `Build GDS` action completed the physical implementation and reached
 LibreLane's final deferred-error handling. It failed on:
@@ -36,7 +36,7 @@ flow configuration; its missing-metric warning was not the fatal error.
 The new standalone `check_signoff.py` workflow step was **skipped**, because the
 preceding action had already failed. The downstream gate-level test, precheck
 and viewer jobs were also skipped. Separately, the RTL test workflow passed:
-[test run 39707891680](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39707891680).
+[test run 39707891680](https://github.com/shanebri/Dioscuri/actions/runs/39707891680).
 Passing RTL tests does not establish routed timing or gate-level correctness.
 
 Running the standalone checker locally against the downloaded candidate
@@ -47,7 +47,7 @@ alone would still leave the fanout gate to satisfy.
 ## 2. Evidence and like-for-like comparison
 
 Baseline commit: `37c74dc17c3803d30d7b225aa51da10f0809330c`.
-[Successful baseline GDS run 39495891524](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39495891524).
+[Successful baseline GDS run 39495891524](https://github.com/shanebri/Dioscuri/actions/runs/39495891524).
 
 Both runs used the same resolved Tiny Tapeout action commit
 `3412659307918422f3f0727917cf9b499aaca588`, LibreLane `3.1.0.dev3`, and Yosys
