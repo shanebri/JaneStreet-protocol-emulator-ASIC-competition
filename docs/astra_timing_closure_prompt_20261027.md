@@ -21,8 +21,8 @@ Read in this order:
 
 1. `docs/timing_handoff_20261027.md`
 2. `docs/timing_critical_path_experiments_20261027.md`
-3. `docs/timing/20261027-data-critical-path/comparison.json` and `directed_endpoint_comparison.json`
-4. `docs/timing_data_integration_experiments_20261027.md` and its comparison under `docs/timing/20261027-data-integration/`
+3. `archive/timing/20261027-data-critical-path/comparison.json` and `directed_endpoint_comparison.json`
+4. `docs/timing_data_integration_experiments_20261027.md` and its comparison under `archive/timing/20261027-data-integration/`
 5. `docs/timing_data_eco_experiments_20261027.md`
 6. `docs/timing_clock_factor_experiments_20261026.md`
 7. `docs/timing_closure_repairs_20261026.md`
@@ -144,8 +144,8 @@ Useful initial checks inside the working environment:
 git status --short
 git log -5 --oneline
 python3 -m unittest discover -s test -p test_timing_tools.py -v
-sha256sum -c docs/timing/20261027-data-critical-path/SHA256SUMS
-sha256sum -c docs/timing/20261027-data-integration/SHA256SUMS
+sha256sum -c archive/timing/20261027-data-critical-path/SHA256SUMS
+sha256sum -c archive/timing/20261027-data-integration/SHA256SUMS
 ```
 
 Do not blindly rerun completed suites. Gather missing cone/hold/electrical evidence first, then run only justified new comparisons.

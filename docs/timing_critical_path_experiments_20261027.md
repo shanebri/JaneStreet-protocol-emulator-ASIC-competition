@@ -16,8 +16,8 @@ The fresh control exactly reproduces the preceding integration candidate's
 WS/TNS, setup endpoints, slew/fanout/cap counts, all-corner hold and filtered
 annotation counts. All three share the same prepared input and execution settings.
 The validated full comparison is retained in
-[`comparison.md`](timing/20261027-data-critical-path/comparison.md) and
-[`comparison.json`](timing/20261027-data-critical-path/comparison.json).
+[`comparison.md`](../archive/timing/20261027-data-critical-path/comparison.md) and
+[`comparison.json`](../archive/timing/20261027-data-critical-path/comparison.json).
 
 | Case | Slow WS ns | WS delta vs control ns | Slow TNS ns | Setup endpoints | Slow slew | Fanout/corner | Fast hold ns |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -63,7 +63,7 @@ for all three cases, with reset and enable dynamic. These are separate from the
 setup/hold agreement with the extracted state and an empty coverage report.
 The best candidate's explicit new-endpoint slack reproduces its global worst
 slack. Exact commands, environments, full paths and results are retained in
-[`directed_endpoint_comparison.json`](timing/20261027-data-critical-path/directed_endpoint_comparison.json).
+[`directed_endpoint_comparison.json`](../archive/timing/20261027-data-critical-path/directed_endpoint_comparison.json).
 
 | Case | Setup `_31996_/D` ns | Setup `_31995_/D` ns | Hold `_31996_/D` ns | Hold `_31995_/D` ns |
 | --- | ---: | ---: | ---: | ---: |
@@ -152,16 +152,16 @@ python3 "$repo/tools/timing/data_eco_suite.py" --suite critical_path \
   --archive-root /home/shane/eda/timing-20261024/current \
   --pdk-root /home/shane/eda/pdk-2bbec755 \
   --root "$repo/test/sim_build/data_critical_path_20261027" \
-  --evidence "$repo/docs/timing/20261027-data-critical-path" --jobs 3
+  --evidence "$repo/archive/timing/20261027-data-critical-path" --jobs 3
 
 python3 "$repo/tools/timing/summarize_data_eco.py" --suite critical_path \
   --root "$repo/test/sim_build/data_critical_path_20261027" \
-  --evidence "$repo/docs/timing/20261027-data-critical-path" \
-  --reference-metrics "$repo/docs/timing/20261026-clock-factors/clock_split8-01/sta/metrics.json"
+  --evidence "$repo/archive/timing/20261027-data-critical-path" \
+  --reference-metrics "$repo/archive/timing/20261026-clock-factors/clock_split8-01/sta/metrics.json"
 ```
 
 Use new physical/evidence directories for new experiments. The exact detached
 launcher, suite selection, runner and audit snapshots, compact extracted
 evidence, comparison and checksums are retained under
-`docs/timing/20261027-data-critical-path/`. Large physical artifacts remain in
+`archive/timing/20261027-data-critical-path/`. Large physical artifacts remain in
 the ignored build directories.

@@ -247,15 +247,15 @@ repair or guarantee that RTL changes will be unnecessary.
 
 ## Evidence retained in the repository
 
-See [comparison JSON](timing/85506c6/comparison.json),
-[worst slow path](timing/85506c6/worst_slow_setup.rpt),
-[remaining ui_in[2] path](timing/85506c6/worst_ui2_setup.rpt),
-[register mapping](timing/85506c6/register_mapping.json),
-[slow electrical checks](timing/85506c6/nom_slow_1p08V_125C_electrical.rpt),
-[typical electrical checks](timing/85506c6/nom_typ_1p20V_25C_electrical.rpt),
-[fast electrical checks](timing/85506c6/nom_fast_1p32V_m40C_electrical.rpt),
-[STA summary](timing/85506c6/summary.rpt), and
-[failure log excerpt](timing/85506c6/job_failure_excerpt.log).
+See [comparison JSON](../archive/timing/85506c6/comparison.json),
+[worst slow path](../archive/timing/85506c6/worst_slow_setup.rpt),
+[remaining ui_in[2] path](../archive/timing/85506c6/worst_ui2_setup.rpt),
+[register mapping](../archive/timing/85506c6/register_mapping.json),
+[slow electrical checks](../archive/timing/85506c6/nom_slow_1p08V_125C_electrical.rpt),
+[typical electrical checks](../archive/timing/85506c6/nom_typ_1p20V_25C_electrical.rpt),
+[fast electrical checks](../archive/timing/85506c6/nom_fast_1p32V_m40C_electrical.rpt),
+[STA summary](../archive/timing/85506c6/summary.rpt), and
+[failure log excerpt](../archive/timing/85506c6/job_failure_excerpt.log).
 
 Candidate `GDS_logs` artifact: ID `12401887733`, 246839328 bytes; SHA-256
 `cadefda210b3853e4c90882acfd9b80a17bed253aab08dc146f21a114952a3c4`.

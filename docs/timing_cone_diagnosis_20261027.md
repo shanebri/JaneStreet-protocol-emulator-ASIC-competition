@@ -97,12 +97,12 @@ records are retained. The unchanged strict gate decides acceptance.
 ## Reproduction
 
 From the repository in Ubuntu-24.04, `python3
-docs/timing/20261027-cone-diagnosis/launch_upstream.py` launches the fixed pair
+archive/timing/20261027-cone-diagnosis/launch_upstream.py` launches the fixed pair
 inside `/home/shane/eda/librelane-3.1.0.dev3` using `nix develop --offline`.
 It refuses an existing output root; completed runs must be reused, not
 overwritten. The launcher records exact commands and the worker PID under
 `test/sim_build/data_upstream_20261027/`. Compact comparison evidence is under
-`docs/timing/20261027-data-upstream/`.
+`archive/timing/20261027-data-upstream/`.
 
 Extended cone diagnostics use `tools/timing/diagnose_cones.py --trial <trial>
 --synthesis <exact-yosys-json> --out <fresh-output>` in the same Nix environment.

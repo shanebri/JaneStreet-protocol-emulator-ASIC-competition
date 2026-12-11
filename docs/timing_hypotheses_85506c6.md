@@ -54,7 +54,7 @@ patch; design RTL is unchanged.
 Source: run 39707891759, artifact 12401887733. Full archive is in
 `test/sim_build/gds_failure_85506c6/GDS_logs.zip`; its SHA-256 was revalidated:
 `cadefda210b3853e4c90882acfd9b80a17bed253aab08dc146f21a114952a3c4`.
-All nine files in `docs/timing/85506c6/SHA256SUMS.txt` matched their hashes.
+All nine files in `archive/timing/85506c6/SHA256SUMS.txt` matched their hashes.
 Running `tools/timing/check_signoff.py` against the actual archived
 `55-openroad-stapostpnr/state_out.json` reproduced rejection, with eight failed
 metric checks. See `test/sim_build/timing_hypothesis_signoff.log`.
@@ -86,9 +86,9 @@ Required analyzed corners remain nominal-RC slow 1.08 V/125 C, typical
 
 ## Current path diagnosis
 
-The [worst slow path](timing/85506c6/worst_slow_setup.rpt) starts at
+The [worst slow path](../archive/timing/85506c6/worst_slow_setup.rpt) starts at
 `_33835_/Q` falling and ends at `_33839_/D` rising. The archived
-[mapping](timing/85506c6/register_mapping.json) identifies engine 1 synthesized
+[mapping](../archive/timing/85506c6/register_mapping.json) identifies engine 1 synthesized
 IMEM read-address state bits 0 and 4. Arrival is 26.707644 ns and required time
 19.897840 ns. This is a register-to-register feedback path, with no external
 input delay in its data budget.

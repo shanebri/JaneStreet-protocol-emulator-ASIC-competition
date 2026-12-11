@@ -12,8 +12,8 @@ remains open and no implementation is adopted.
 ## Results and decision
 
 The complete evidence is in
-[`comparison.md`](timing/20261027-data-integration/comparison.md) and
-[`comparison.json`](timing/20261027-data-integration/comparison.json).
+[`comparison.md`](../archive/timing/20261027-data-integration/comparison.md) and
+[`comparison.json`](../archive/timing/20261027-data-integration/comparison.json).
 The fresh no-ECO and critical-buffer controls reproduce their earlier WS/TNS,
 endpoint and electrical counts exactly. Deltas below use this fresh no-ECO
 control, not the older splitting-only routed reference.
@@ -69,7 +69,7 @@ startpoints to that same mapped pin, with reset and enable dynamic and the exact
 extracted views/constraints from each case. These sessions are separate from
 the 45-session replay matrix. Input/model/script hashes, global setup/hold
 agreement and empty coverage reports are checked. Results are in
-[`critical_endpoint_comparison.json`](timing/20261027-data-integration/critical_endpoint_comparison.json).
+[`critical_endpoint_comparison.json`](../archive/timing/20261027-data-integration/critical_endpoint_comparison.json).
 
 | Same endpoint `_31996_/D` | Setup slack ns | Target hold slack ns |
 | --- | ---: | ---: |
@@ -164,18 +164,18 @@ python3 tools/timing/data_eco_suite.py --suite integration \
   --archive-root /home/shane/eda/timing-20261024/current \
   --pdk-root /home/shane/eda/pdk-2bbec755 \
   --root test/sim_build/data_integration_20261027 \
-  --evidence docs/timing/20261027-data-integration --jobs 4
+  --evidence archive/timing/20261027-data-integration --jobs 4
 
 python3 tools/timing/summarize_data_eco.py --suite integration \
   --root test/sim_build/data_integration_20261027 \
-  --evidence docs/timing/20261027-data-integration \
-  --reference-metrics docs/timing/20261026-clock-factors/clock_split8-01/sta/metrics.json
+  --evidence archive/timing/20261027-data-integration \
+  --reference-metrics archive/timing/20261026-clock-factors/clock_split8-01/sta/metrics.json
 ```
 
 Use new physical and compact evidence directories for a new comparison; never
 overwrite prior evidence. Keep the physical batch detached. The exact launcher,
 selection, runner snapshots, logical audits, extracted STA evidence and final
-comparison are retained in `docs/timing/20261027-data-integration/`. Large
+comparison are retained in `archive/timing/20261027-data-integration/`. Large
 physical views remain in ignored `test/sim_build/data_integration_20261027/`.
 
 For an independently mapped critical endpoint, `replay.py --target <pin>` now

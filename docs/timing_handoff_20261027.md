@@ -18,11 +18,11 @@ qualified physical implementation has been adopted. Timing closure remains open.
 Read these first:
 
 - [Latest critical-cone buffer report](timing_critical_path_experiments_20261027.md)
-- [Three-case matched buffer comparison](timing/20261027-data-critical-path/comparison.md)
+- [Three-case matched buffer comparison](../archive/timing/20261027-data-critical-path/comparison.md)
 - [Integration ladder report](timing_data_integration_experiments_20261027.md)
-- [Five-case integration comparison](timing/20261027-data-integration/comparison.md)
+- [Five-case integration comparison](../archive/timing/20261027-data-integration/comparison.md)
 - [Isolated data ECO report](timing_data_eco_experiments_20261027.md)
-- [Fifteen-case comparison](timing/20261027-data-eco/comparison.md)
+- [Fifteen-case comparison](../archive/timing/20261027-data-eco/comparison.md)
 - [Clock factor report](timing_clock_factor_experiments_20261026.md)
 - [Connectivity and earlier rejected trials](timing_closure_repairs_20261026.md)
 
@@ -161,11 +161,11 @@ Existing physical runs:
 - `test/sim_build/data_eco_20261027/`
 - Shared prepared input: `test/sim_build/data_eco_20261027/input/`
 - Completed integration ladder: `test/sim_build/data_integration_20261027/`
-- Integration compact evidence: `docs/timing/20261027-data-integration/`
+- Integration compact evidence: `archive/timing/20261027-data-integration/`
 - Critical-cone buffer runs: `test/sim_build/data_critical_path_20261027/`
-- Critical-cone evidence: `docs/timing/20261027-data-critical-path/`
+- Critical-cone evidence: `archive/timing/20261027-data-critical-path/`
 - Selected successful attempts are named in
-  `docs/timing/20261027-data-eco/comparison.json`; several are attempt 02.
+  `archive/timing/20261027-data-eco/comparison.json`; several are attempt 02.
 
 Relevant tools: `data_eco_trial.py`, `prepare_data_eco.py`, `audit_data_eco.py`,
 `closure_collect.py`, `audit_clock_tree.py`, `summarize_data_eco.py` under

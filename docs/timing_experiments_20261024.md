@@ -21,7 +21,7 @@ repair recipes and evidence are retained for review.
 
 PDK Git HEAD is `2bbec755dc67ca3db0261c3d6163e15735d66710`.
 All six original standard-cell/IO slow, typical and fast Liberty files are
-present; hashes are in [environment.json](timing/20261024/environment.json).
+present; hashes are in [environment.json](../archive/timing/20261024/environment.json).
 Each installed Liberty file also byte-matches its Git blob at the pinned PDK
 revision, ruling out uncommitted local model changes.
 LibreLane is 3.1.0.dev3, OpenSTA 2.7.0, OpenROAD
@@ -77,7 +77,7 @@ slew justify the first physical repair trial. Every data/OE output setup query
 passes in the current archive; no new output pipeline is indicated.
 
 All-corner per-port and register results, with endpoints, are preserved in
-[targeted_paths.json](timing/20261024/targeted_paths.json). Replay manifests and
+[targeted_paths.json](../archive/timing/20261024/targeted_paths.json). Replay manifests and
 representative full path reports are beside it. Full reports remain in the WSL
 `replay-baseline-v2` and `replay-current` directories.
 
@@ -269,7 +269,7 @@ endpoints to **927**. Slew counts became **86 / 16 / 0**, capacitance counts
 to **366710 um2** (about 0.73% smaller); that area reduction is not a timing win.
 The strict gate rejected this result, and the source change was reverted.
 The reviewable patch remains at
-[failed_parallel_fetch.patch](timing/20261024/failed_parallel_fetch.patch).
+[failed_parallel_fetch.patch](../archive/timing/20261024/failed_parallel_fetch.patch).
 
 All nine targeted sessions were repeated on this candidate's actual routed
 netlist/SPEF/SDC. Slow register-only setup improved only from -6.809803 to
@@ -277,7 +277,7 @@ netlist/SPEF/SDC. Slow register-only setup improved only from -6.809803 to
 -1.072275/-1.576801 ns. The worst path moved to rising `ui_in[0]` through
 host/control logic to `_33300_/D`, mapped to engine 0 RX FIFO word 1, bit 25.
 The mapping was verified against the synthesis JSON using cell type and D/Q
-bit connections; see [mapping evidence](timing/20261024/failed_register_mapping.json).
+bit connections; see [mapping evidence](../archive/timing/20261024/failed_register_mapping.json).
 
 That failing input path arrives at 30.061180 ns against 20.574280 ns required.
 Its 41 combinational output arcs include 13 buffers. Loaded wide gates remain
@@ -286,7 +286,7 @@ and 3.884255 ns slew; `_20566_/Y` (`nand4_1`) contributes 2.118000 ns with
 0.133304 pF load. Improving one source-level selection structure did not improve
 the full distributed command/control network. No shifter diagnosis is inferred.
 
-The complete [three-corner comparison](timing/20261024/comparison.md) includes
+The complete [three-corner comparison](../archive/timing/20261024/comparison.md) includes
 setup/hold WS, setup TNS/counts, electrical counts, area and utilization for all
 six routed runs. All have nonnegative hold WS and zero hold TNS/counts, but none
 meets setup and electrical acceptance together. Remaining Magic checks were

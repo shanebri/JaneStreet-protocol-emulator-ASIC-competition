@@ -1,6 +1,11 @@
 # Timing qualification evidence
 
-This tree contains frozen reports, metrics, scripts and experiment manifests
+This tree now holds only the two evidence folders that release manifests
+and tools read directly (`20261030-control-refactor` and `20261104-headroom`).
+The earlier October experiment dumps moved to [archive/timing](../../archive/timing/)
+on December 11, 2026.
+
+It contains frozen reports, metrics, scripts and experiment manifests
 for the revisions/dates named by their directories. Failed trial results and
 old status summaries are retained as evidence, not current release guidance.
 Some local build paths are machine-specific and generated files may require the

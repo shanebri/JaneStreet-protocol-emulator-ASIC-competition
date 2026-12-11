@@ -20,7 +20,7 @@ The next implementation is a measured sequence: establish a reset/host timing co
 - [GDS_logs artifact 12307955521](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39495891524/artifacts/12307955521), 251,285,023 bytes. Download SHA-256 verified as `a81d874ee1a4e65360ed533e6b86530e3d685aa13a0d4e6434cf035e7f517e23`.
 - LibreLane `3.1.0.dev3`; IHP SG13CMOS5L PDK `2bbec755dc67ca3db0261c3d6163e15735d66710`; clock target 20 ns.
 - Examined all three post-route corners' `max.rpt`, the slow-corner checks/violator list, effective SDC, resolved configuration, and routed netlist. Parsed 1,000 detailed setup paths per corner and mapped the worst endpoint back to its RTL state.
-- Compact source evidence and arithmetic are retained in [timing/37c74dc](timing/37c74dc/README.md). The full ZIP and extracted reports are local ignored build products under `test/sim_build/timing_review_37c74dc/`.
+- Compact source evidence and arithmetic are retained in [timing/37c74dc](../archive/timing/37c74dc/README.md). The full ZIP and extracted reports are local ignored build products under `test/sim_build/timing_review_37c74dc/`.
 - These are **analyses of the completed build's STA**, not a new STA run. This machine has no OpenSTA/OpenROAD/Docker executable on PATH and WSL is not installed. The diagnostic [replay script](../tools/timing/report_io_paths.tcl) was prepared and syntax/control-flow checked, but not executed by a timing engine. No altered-constraint slack, RTL fix, new physical result, or timing closure is claimed.
 - The 39 functional gate-level tests passed using `FUNCTIONAL` models. They do not check analog delay or reset release metastability.
 
@@ -120,7 +120,7 @@ rst_n rising
 
 The routed netlist establishes `input7` is `ui_in[4]` (WR), `input8` is `ui_in[5]` (RD), `_17300_` combines `ena` and `rst_n`, `_17317_` includes `host.armed`, and `_17320_` qualifies WR. `_17347_` incorporates engine selection. The remaining gates combine command/execute control before the ISR data mux. This trace does not pass through the variable shifter as its dominant serial chain. Flattened intermediate gates are shared; the high-level trace describes the logic cone, not a one-to-one naming of every gate as an RTL expression.
 
-See the complete [worst-path excerpt](timing/37c74dc/worst_reset_setup.rpt), [netlist excerpt](timing/37c74dc/netlist_excerpt.v.txt), and [host](../src/host_interface.sv), [subsystem](../src/pio_subsystem.sv), [core](../src/protocol_core.sv) RTL.
+See the complete [worst-path excerpt](../archive/timing/37c74dc/worst_reset_setup.rpt), [netlist excerpt](../archive/timing/37c74dc/netlist_excerpt.v.txt), and [host](../src/host_interface.sv), [subsystem](../src/pio_subsystem.sv), [core](../src/protocol_core.sv) RTL.
 
 ### Timing budget
 
@@ -153,7 +153,7 @@ The 821 failing endpoint winners include both engines' scratch/shift registers, 
 
 ## 3. Electrical violations are separate work
 
-The slow-corner [electrical excerpt](timing/37c74dc/electrical_checks.rpt) contains:
+The slow-corner [electrical excerpt](../archive/timing/37c74dc/electrical_checks.rpt) contains:
 
 - **19 slew checks**. Worst pin `fanout1733/A`: 3.159569 ns against 2.507400 ns, a 0.652169 ns excess. Several entries are different pins on the same slow net, not 19 independent logic cones. Sources include `_24087_/Y` (host address decode) and `_23157_/Y` / `_23287_/Y` (engine 1 TX FIFO write-selection logic).
 - **One capacitance check in every corner**. `_17109_/Y`: 0.310998 pF versus 0.300000 pF, excess 0.010998 pF. It is an inverter downstream of `uio_in[0]`, not the package output pad. Trace and localize its internal distribution before changing the external load model.

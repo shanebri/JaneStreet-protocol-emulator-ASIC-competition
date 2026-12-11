@@ -198,7 +198,7 @@ Functional verification completed successfully:
 These checks establish functional behavior for the candidate RTL; they do not
 replace extracted electrical/timing acceptance or final gate-level checks.
 The exact candidate diff is retained as
-`docs/timing/20261026-closure/host_pending_word.patch` regardless of its physical
+`archive/timing/20261026-closure/host_pending_word.patch` regardless of its physical
 accept/reject decision.
 
 ### Extracted result and rollback
@@ -290,7 +290,7 @@ applied; the working checkout has been restored after rejection.
 Collect a completed screen with `closure_collect.py --trial <trial-directory>
 --pdk-root <pdk> --out <new-evidence-directory>`. This uses the actual state
 views, requires all nine STA sessions, and verifies replay timing against the
-native post-route values. Compact evidence is under `docs/timing/20261026-closure/`;
+native post-route values. Compact evidence is under `archive/timing/20261026-closure/`;
 large physical views remain in the ignored run directories.
 
 Two initial collector attempts failed on SDK SPEF-key handling and an existing
@@ -301,7 +301,7 @@ ambiguous corner maps, and is covered by the tooling tests. These were
 collection failures, not new physical experiments or passing signoff results.
 
 The complete comparison is indexed in
-[`comparison.md`](timing/20261026-closure/comparison.md). Each of its seven rows
+[`comparison.md`](../archive/timing/20261026-closure/comparison.md). Each of its seven rows
 has nine completed replay sessions with no constraint coverage issues.
 `runners/` preserves the exact clock-era and final driver/fresh-RTL runner
 versions; their bytes match the corresponding invocation hashes. Earlier

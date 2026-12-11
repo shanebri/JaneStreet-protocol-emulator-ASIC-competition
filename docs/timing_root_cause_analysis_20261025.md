@@ -42,9 +42,9 @@ The complete native slow report is in the ignored local archive at `test/sim_bui
 
 Portable evidence retained in the repository:
 
-- [Current corner summary](timing/85506c6/summary.rpt), [worst internal path](timing/85506c6/worst_slow_setup.rpt), and [original register-mapping evidence](timing/85506c6/register_mapping.json).
-- [Per-port and mode results](timing/20261024/targeted_paths.json), [current replay manifest](timing/20261024/current_replay_manifest.json), and [environment provenance](timing/20261024/environment.json).
-- [Routed experiment comparison](timing/20261024/comparison.md) and [experiment record](timing_experiments_20261024.md).
+- [Current corner summary](../archive/timing/85506c6/summary.rpt), [worst internal path](../archive/timing/85506c6/worst_slow_setup.rpt), and [original register-mapping evidence](../archive/timing/85506c6/register_mapping.json).
+- [Per-port and mode results](../archive/timing/20261024/targeted_paths.json), [current replay manifest](../archive/timing/20261024/current_replay_manifest.json), and [environment provenance](../archive/timing/20261024/environment.json).
+- [Routed experiment comparison](../archive/timing/20261024/comparison.md) and [experiment record](timing_experiments_20261024.md).
 - [Prior implementation hypotheses](timing_hypotheses_20261025.md). These provide context; proposed improvements there are not measured successes.
 
 The assessment concerns the archived **nominal-RC** slow, typical, and fast cell corners. It is not a new signoff run, an assessment of unprovided RC corners, or a functional/CDC proof.

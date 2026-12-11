@@ -116,7 +116,7 @@ Pinned versions remain LibreLane 3.1.0.dev3
 The environment was checked again: all six original Liberty hashes match and
 every production source/configuration byte matches the prior verified regression.
 Current version query outputs are preserved in
-[`environment.json`](timing/20261026-implementation/environment.json).
+[`environment.json`](../archive/timing/20261026-implementation/environment.json).
 
 ## Functional validation
 
@@ -167,7 +167,7 @@ and fall setup pass at 5.836616 / 5.958825 ns. Slow `ui_in[0/1/2]` setup remains
 remaining host-input deficit must stay visible alongside register-only results.
 
 Full required-corner table and audit:
-[`placement_timing_comparison.md`](timing/20261026-implementation/placement_timing_comparison.md).
+[`placement_timing_comparison.md`](../archive/timing/20261026-implementation/placement_timing_comparison.md).
 Nine targeted sessions per design completed and independently reproduced the
 fresh extracted setup/hold values within 0.001 ns. Constraint coverage reports
 contain no reported issues. Case-analysis sessions are not production signoff.
@@ -212,7 +212,7 @@ with physical connectivity/LVS and extraction checks; the diagnostic alone
 does not prove which is responsible. No coverage filter was changed.
 
 Full table and configuration audit:
-[`placement_corners_comparison.md`](timing/20261026-implementation/placement_corners_comparison.md).
+[`placement_corners_comparison.md`](../archive/timing/20261026-implementation/placement_corners_comparison.md).
 All nine independent replay sessions reproduced the reported dynamic-reset
 setup/hold values; constraint coverage reported no issues. Constraint coverage
 and parasitic annotation are separate checks: the latter fails.
@@ -254,7 +254,7 @@ but the runtime-enable input path remains -1.825343 ns. The mapping evidence
 is in `delay4_register_mapping.json`.
 
 Full all-corner table and audit:
-[`mapping_delay4_comparison.md`](timing/20261026-implementation/mapping_delay4_comparison.md).
+[`mapping_delay4_comparison.md`](../archive/timing/20261026-implementation/mapping_delay4_comparison.md).
 `DELAY 0` is implemented as an optional separate recipe but was not run; no
 measured result or benefit is claimed for it. No synthesis-corner change or
 combined mapping/placement trial was performed.
@@ -289,7 +289,7 @@ penalties and the remaining clock/data fanout, while retaining all existing
 functional and acceptance requirements. No production file was changed here.
 
 The complete overview and per-pair reports are indexed in
-[`comparison.md`](timing/20261026-implementation/comparison.md). Exact source,
+[`comparison.md`](../archive/timing/20261026-implementation/comparison.md). Exact source,
 runner, libraries, netlists/SPEFs/SDCs, state hashes and commands are preserved
 in the experiment/replay/source manifests and `suite.log`. Parent commit is
 `3b93d70`; the new implementation is reviewable on the dedicated branch.
@@ -301,4 +301,4 @@ Local run directories:
 `test/sim_build/{placement_control_01,placement_timing_01}.log` and
 `test/sim_build/implementation/{placement-corners-01,mapping-control-01,mapping-delay4-01}.log`.
 Complete physical states and full reports remain in these ignored local build
-directories; compact evidence is retained under `docs/timing/20261026-implementation/`.
+directories; compact evidence is retained under `archive/timing/20261026-implementation/`.

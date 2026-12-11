@@ -78,8 +78,8 @@ hold margin is **12.811 ps**, still narrow. The global minimum remains the
 engine-1 ISR[6] feedback path, with competing hold paths included in every
 baseline replay. Route success is not a claim of comfortable hold headroom.
 
-Evidence: [comparison](timing/20261028-data-fixed-routes/comparison.json),
-[table](timing/20261028-data-fixed-routes/comparison.md).
+Evidence: [comparison](../archive/timing/20261028-data-fixed-routes/comparison.json),
+[table](../archive/timing/20261028-data-fixed-routes/comparison.md).
 
 The original references remain separate: older routed clock splitting had
 -1.184760767 ns slow setup/23 failing endpoints; its matched no-ECO full reroute
@@ -138,7 +138,7 @@ FPGA wrapper changed. The exact final gate-netlist regression is still required.
 ## Reproduction and retained work
 
 The durable launcher is
-`docs/timing/20261027-cone-diagnosis/launch_production.py`. It records frozen
+`archive/timing/20261027-cone-diagnosis/launch_production.py`. It records frozen
 source hashes, process identity, every actual command and a completion/failure
 state. It uses a fresh output directory and consumes no archived physical state.
 Its current root must not be reused or deleted to start another run.

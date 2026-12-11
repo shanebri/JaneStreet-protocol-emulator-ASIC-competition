@@ -2,7 +2,7 @@
 
 These small files retain source excerpts and derived arithmetic from the completed
 [build](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39495891524).
-Read the [report](../../io_timing_report.md) and [implementation plan](../../io_timing_implementation_plan.md)
+Read the [report](../../../docs/io_timing_report.md) and [implementation plan](../../../docs/io_timing_implementation_plan.md)
 for interpretation and limitations.
 
 Source artifact: [GDS_logs, ID 12307955521](https://github.com/shanebri/JaneStreet-protocol-emulator-ASIC-competition/actions/runs/39495891524/artifacts/12307955521).

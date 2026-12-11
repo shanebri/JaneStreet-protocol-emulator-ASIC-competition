@@ -167,7 +167,7 @@ this rejected NOR ECO into their control. If electrical ECO work continues,
 approved as a useful isolated fix by the present result.
 
 All-corner comparison and compact evidence are in
-[`timing/20261026/comparison.md`](timing/20261026/comparison.md). Actual local run directories are
+[`timing/20261026/comparison.md`](../archive/timing/20261026/comparison.md). Actual local run directories are
 `test/sim_build/phase_c/{nor-control-01,nor-size-01}/`; their strict outputs are
 `post_route_signoff.log`. Independent register/per-port/reset-mode replays
 completed **18 sessions** (three corners, three reset modes, two designs), with
@@ -177,7 +177,7 @@ reset paths remain positive: rise/fall 2.933042 / 3.106177 ns for the candidate.
 Host input paths still fail: `ui_in[0/1/2]` are -3.379167 / -4.265632 /
 -3.860059 ns. These improvements do not establish host timing closure.
 The session summaries and endpoint evidence are in
-[`targeted_paths.json`](timing/20261026/targeted_paths.json); original
+[`targeted_paths.json`](../archive/timing/20261026/targeted_paths.json); original
 netlist/SPEF/SDC and six cell-library hashes are in each replay manifest.
 Source hashes and the production-diff check are in `source_provenance.json`.
 DRC/LVS/GDS/precheck and final gate-level tests

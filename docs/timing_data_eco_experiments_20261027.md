@@ -150,7 +150,7 @@ reports and is not counted as a same-endpoint setup measurement.
 ## Completed electrical comparison and decision
 
 The complete fifteen-row matrix is indexed in
-[`comparison.md`](timing/20261027-data-eco/comparison.md), with actual measured
+[`comparison.md`](../archive/timing/20261027-data-eco/comparison.md), with actual measured
 values and deltas in `comparison.json`. Every row has a passing declared-ECO
 logical audit and nine completed replay sessions. Inputs, effective configuration
 and PDK model hashes match the common control; generated applied scripts match
@@ -208,7 +208,7 @@ qualification remain required after strict extracted signoff is achieved.
 ## Reproduction and evidence
 
 Physical runs and scheduler state: `test/sim_build/data_eco_20261027/`.
-Compact evidence: `docs/timing/20261027-data-eco/`.
+Compact evidence: `archive/timing/20261027-data-eco/`.
 Initial critical launch logs: `test/sim_build/data_eco_<name>_01.log`.
 The remaining launch/collection logs are inside the physical suite root.
 

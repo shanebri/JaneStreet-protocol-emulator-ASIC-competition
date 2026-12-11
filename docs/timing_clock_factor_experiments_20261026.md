@@ -152,7 +152,7 @@ address the remaining data/input fanout and slow slew/setup paths independently.
 
 Physical runs: `test/sim_build/clock_factors/<trial>`.
 Logs: `test/sim_build/clock_factor_<recipe>_01.log`.
-Compact evidence: `docs/timing/20261026-clock-factors/<trial>`.
+Compact evidence: `archive/timing/20261026-clock-factors/<trial>`.
 Prior closure evidence remains unchanged.
 
 ```sh
@@ -176,7 +176,7 @@ audits each final routed clock tree, and preserves all-corner native clock and
 setup/hold skew reports.
 
 The compact index is
-[`comparison.md`](timing/20261026-clock-factors/comparison.md), with measured
+[`comparison.md`](../archive/timing/20261026-clock-factors/comparison.md), with measured
 rows/effects in `comparison.json`, exact invocation runners and applied scripts,
 native reports, logical insertion and routed topology audits, the tooling test
 log and `SHA256SUMS`. Large DEF/ODB/netlist/SPEF views remain in the ignored
